@@ -157,6 +157,91 @@
       border-color: var(--slate-border);
     }
 
+    /* Plain-language Guide */
+    .plain-guide {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid #2563eb;
+      border-radius: var(--radius);
+      padding: 11px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      font-size: 0.88rem;
+    }
+
+    .plain-guide summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #1e3a8a;
+      font-size: 0.93rem;
+      user-select: none;
+    }
+
+    .plain-guide-body {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      color: #334155;
+      line-height: 1.65;
+    }
+
+    .plain-guide-body ul {
+      margin: 4px 0 0;
+      padding-left: 20px;
+    }
+
+    .plain-guide-body li {
+      margin-bottom: 4px;
+    }
+
+    /* Step Header & Multi-select Toggle */
+    .step-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .step-header-row .section-title {
+      margin: 0;
+    }
+
+    .multi-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #1e293b;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .multi-toggle:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .multi-toggle.is-on {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .multi-toggle input {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      accent-color: var(--primary);
+    }
+
     /* Mode Tabs */
     .tabs {
       display: flex;
@@ -530,7 +615,6 @@
 
     /* Results Table */
     .table-wrap {
-      overflow-x: auto;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -538,9 +622,15 @@
       margin-bottom: 18px;
     }
 
+    .table-wrap.is-wide-scroll {
+      max-height: 78vh;
+      overflow: auto;
+    }
+
     table {
       width: 100%;
-      border-collapse: collapse;
+      border-collapse: separate;
+      border-spacing: 0;
       font-size: 0.91rem;
     }
 
@@ -552,13 +642,23 @@
     }
 
     th {
-      background: var(--surface-alt);
+      background: #eef2f7;
       font-weight: 700;
-      color: var(--text-muted);
+      color: #334155;
       font-size: 0.85rem;
       white-space: nowrap;
       position: sticky;
       top: 0;
+      z-index: 10;
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    th:first-child {
+      border-top-left-radius: var(--radius);
+    }
+
+    th:last-child {
+      border-top-right-radius: var(--radius);
     }
 
     tr:last-child td {
@@ -570,14 +670,14 @@
     }
 
     .col-group {
-      width: 82px;
+      width: 9%;
       color: var(--text-muted);
       font-size: 0.83rem;
       font-weight: 700;
     }
 
     .col-no {
-      width: 64px;
+      width: 6%;
       text-align: center;
       color: var(--text-muted);
       font-weight: 700;
@@ -585,32 +685,33 @@
     }
 
     .col-cat {
-      width: 165px;
+      width: 15%;
       font-weight: 700;
     }
 
     .col-sub {
-      min-width: 175px;
+      width: 18%;
       font-weight: 600;
     }
 
     .col-status {
-      min-width: 230px;
+      width: 24%;
     }
 
     .col-zone-multi {
-      min-width: 165px;
+      min-width: 155px;
     }
 
     .col-combined {
-      min-width: 125px;
+      min-width: 120px;
     }
 
     .col-note {
-      min-width: 260px;
+      width: 28%;
       font-size: 0.86rem;
       color: #334155;
       white-space: pre-line;
+      word-break: break-word;
     }
 
     .status-box {
@@ -817,19 +918,201 @@
       border-radius: 2px;
     }
 
-    @media (max-width: 720px) {
+    /* Mode 2 Category Lock Pill & Unlock Prompt */
+    .active-cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1e40af;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .active-cat-pill button {
+      background: #1d4ed8;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-primary-action {
+      margin-top: 12px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.25);
+    }
+
+    .btn-primary-action:hover {
+      background: #1e40af;
+    }
+
+    .zone-style-note {
+      margin-top: 9px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .syn-match-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      vertical-align: middle;
+    }
+
+    .inline-switch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .inline-switch-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid #7dd3fc;
+      background: #fff;
+      color: #0369a1;
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .inline-switch-btn:hover {
+      background: #e0f2fe;
+    }
+
+    /* Back to Top Floating Button */
+    .back-to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      z-index: 60;
+      padding: 10px 15px;
+      border-radius: 999px;
+      border: 1px solid #1e40af;
+      background: #1d4ed8;
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: #1e3a8a;
+    }
+
+    @media (max-width: 768px) {
       header h1 {
-        font-size: 1.2rem;
+        font-size: 1.18rem;
       }
-      .col-cat {
-        width: auto;
+
+      .table-wrap,
+      .table-wrap.is-wide-scroll {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        max-height: none;
+        overflow: visible;
+      }
+
+      .responsive-table,
+      .responsive-table tbody {
+        display: block;
+        width: 100%;
+      }
+
+      .responsive-table thead {
+        display: none;
+      }
+
+      .responsive-table tr {
+        display: block;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 12px;
+        box-shadow: var(--shadow);
+      }
+
+      .responsive-table td {
+        display: block;
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 6px 0;
+        border-bottom: 1px dashed #e2e8f0;
+        text-align: left !important;
+      }
+
+      .responsive-table td:last-child {
+        border-bottom: none;
+        padding-bottom: 2px;
+      }
+
+      .responsive-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        margin-bottom: 2px;
+      }
+
+      .back-to-top {
+        right: 14px;
+        bottom: 16px;
+        padding: 9px 13px;
+        font-size: 0.84rem;
       }
     }
 
     @media print {
       body { background: #fff; }
-      .tabs, .controls-bar, .quick-tags, .btn-ghost, .no-print { display: none !important; }
+      .tabs, .controls-bar, .quick-tags, .btn-ghost, .no-print, .back-to-top, .multi-toggle { display: none !important; }
       header { background: #1e3a8a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .table-wrap, .table-wrap.is-wide-scroll { max-height: none !important; overflow: visible !important; }
+      .responsive-table { display: table !important; }
+      .responsive-table thead { display: table-header-group !important; }
+      .responsive-table tbody { display: table-row-group !important; }
+      .responsive-table tr { display: table-row !important; border: none !important; box-shadow: none !important; }
+      .responsive-table td { display: table-cell !important; padding: 8px !important; border-bottom: 1px solid #dce2ea !important; }
+      .responsive-table td::before { display: none !important; }
     }
   </style>
 </head>
@@ -863,6 +1146,17 @@
       </div>
     </div>
 
+    <details class="plain-guide" open>
+      <summary>民眾必讀白話說明：什麼是「依第三條第一項規定註記之○○用地」？（點此收合／展開）</summary>
+      <div class="plain-guide-body">
+        <ul>
+          <li><strong>「依第三條第一項規定註記之○○用地」＝ 您土地謄本上「原本舊制編定的用地類別」</strong>（例如：原本就是甲／乙／丙／丁種建築用地、農牧用地、林業用地、遊憩用地等）。</li>
+          <li><strong>看到綠底數字圈 <span class="sym-pill sym-exempt" style="padding:0 5px;font-size:0.8rem;">❶</span> 或複合 <span class="sym-pill sym-conditional" style="padding:0 5px;font-size:0.8rem;">❶/②</span> 請務必看右邊「備註」</strong>：例如「農1」的住宅標示 <code>❶/②</code>，意思是<strong>原本就是甲／乙／丙建（❶）才可免經同意蓋住宅、原本是丁建（②）應經申請同意</strong>；若您原本是「農牧用地」，兩者皆不符合，其實<strong>禁止蓋一般住宅</strong>（僅能依 1-11 規定看是否符合農舍條件）。</li>
+          <li><strong>「免經申請同意使用（●／❶）」≠ 免辦建照或目的事業許可</strong>：此處僅指免向「國土計畫主管機關」申請使用同意；若涉及建築行為、農業設施、露營場、水土保持或特定工廠等，仍須依《建築法》、農業發展條例等各目的事業主管法令申辦（第 4 條），且各縣市政府得另定因地制宜管制規定。</li>
+        </ul>
+      </div>
+    </details>
+
     <div class="tabs">
       <button class="tab-btn active" data-tab="mode1">
         <div>
@@ -893,19 +1187,26 @@
             </div>
           </div>
           <div class="lookup-paste-row">
-            <input id="zonePasteInput" class="search-input" type="text" placeholder="貼上從官方查詢到的分區文字（例：農業發展地區第二類、國土保育地區第2類與農業發展地區第3類、城2-1...）" />
+            <input id="zonePasteInput" class="search-input" type="text" placeholder="貼上從官方查詢到的新制分區文字（例：農業發展地區第二類、國土保育地區第2類與農業發展地區第3類、城2-1...）" />
             <button id="zonePasteApplyBtn" class="btn-ghost" type="button" style="font-weight:700; color:#0369a1; border-color:#7dd3fc;">自動帶入分區</button>
-            <button id="zonePasteClearBtn" class="btn-ghost" type="button">清除</button>
+            <button id="zonePasteClearBtn" class="btn-ghost" type="button">清除文字</button>
           </div>
           <div id="zonePasteFeedback" class="lookup-feedback">提示：貼上後會自動辨識並勾選對應分區（支援同時跨多個分區；若查得「農4」未註明原民／非原民，將一併勾選供對照）。</div>
         </div>
 
-        <h2 class="section-title">步驟 1：請點選您的國土功能分區分類（可複選，再點一次可取消）</h2>
+        <div class="step-header-row">
+          <h2 class="section-title" id="m1StepTitle">步驟 1：請點選您的國土功能分區分類（目前為單選切換）</h2>
+          <label class="multi-toggle" id="multiToggleLabel">
+            <input type="checkbox" id="multiSelectToggle" />
+            我的土地跨多個分區（開啟複選比較）
+          </label>
+        </div>
         <div id="zoneGroups" class="zone-groups"></div>
+        <div class="zone-style-note no-print">註：<strong>實線按鈕</strong>為直接適用附表一／附表二容許使用表之分區；<strong>虛線按鈕</strong>（國3、國4、農5、城1、城2-2、城2-3）屬依《國家公園法》、《都市計畫法》或本規則第 6、7 條專案／分階段管制之分區（點選「城2-3」將一併列出開發前可申請之容許項目對照表）。</div>
         <div id="selectedZonesBar" class="selected-zones-bar"></div>
 
         <div class="controls-bar">
-          <input id="m1Search" class="search-input" type="text" placeholder="在結果中篩選使用項目、細目或備註（例：農舍、露營、太陽能、丁種、水深）..." />
+          <input id="m1Search" class="search-input" type="text" placeholder="篩選項目或輸入白話關鍵字（例：餐廳、超商、倉庫、農舍、露營、太陽能、診所、長照）..." />
           <select id="m1CatSelect" class="select-input">
             <option value="">全部使用項目（附表一 1-1～10-3／附表二 1～13）</option>
           </select>
@@ -926,24 +1227,27 @@
           <select id="m2CatSelect" class="select-input">
             <option value="">請選擇使用項目（附表一 1-1～10-3／附表二 1～13）...</option>
           </select>
-          <input id="m2Search" class="search-input" type="text" placeholder="或輸入細目／關鍵字查詢（例：住宅、民宿、餐飲、農作、露營、太陽能、光電、特定工業、風力發電）..." />
+          <input id="m2Search" class="search-input" type="text" placeholder="或輸入白話／細目關鍵字（例：餐廳、咖啡廳、超商、倉庫、工廠、魚塭、養雞、宮廟、診所、長照）..." />
           <button id="m2ClearBtn" class="btn-ghost" type="button">清除</button>
         </div>
+        <div id="m2ActiveCatBar"></div>
 
         <div class="quick-tags" id="m2QuickTags">
           <span style="font-size:0.83rem; color:var(--text-muted); align-self:center;">常用查詢：</span>
           <button class="quick-tag" data-q="農舍">農舍</button>
-          <button class="quick-tag" data-q="民宿">民宿</button>
           <button class="quick-tag" data-q="住宅">住宅</button>
-          <button class="quick-tag" data-q="餐飲">餐飲</button>
+          <button class="quick-tag" data-q="民宿">民宿</button>
+          <button class="quick-tag" data-q="餐廳">餐廳/咖啡廳</button>
+          <button class="quick-tag" data-q="超商">超商/零售</button>
           <button class="quick-tag" data-q="露營">露營</button>
           <button class="quick-tag" data-q="太陽能">太陽能/光電</button>
+          <button class="quick-tag" data-q="工廠">工廠/特登</button>
+          <button class="quick-tag" data-q="倉庫">倉庫/倉儲</button>
           <button class="quick-tag" data-q="停車場">停車場</button>
-          <button class="quick-tag" data-q="倉儲">倉儲</button>
-          <button class="quick-tag" data-q="特定工業">特定工業</button>
-          <button class="quick-tag" data-q="寵物">寵物設施</button>
-          <button class="quick-tag" data-q="宗教">宗教建築</button>
-          <button class="quick-tag" data-q="漁業">海洋漁業/遊憩</button>
+          <button class="quick-tag" data-q="長照">長照/安養</button>
+          <button class="quick-tag" data-q="宗教">宮廟/宗教</button>
+          <button class="quick-tag" data-q="漁業">海洋漁業</button>
+          <button class="quick-tag" data-q="水域遊憩">海域遊憩</button>
         </div>
 
         <div class="controls-bar">
@@ -964,6 +1268,8 @@
       <div id="m2Output"></div>
     </section>
   </div>
+
+  <button id="backToTopBtn" class="back-to-top" type="button" title="回到頁面上方重選分區或搜尋">↑ 回到頂端</button>
 
   <script>
     // =========================================================================
@@ -1054,11 +1360,11 @@
       { gNo: 1, gName: "農業", no: "1-3", cat: "林業設施", sub: "國有林經營管理之職工辦公室及宿舍", vals: ["①","①","●","●","●","●","●","●","●"], note: "①：使用面積限二公頃以下。" },
       { gNo: 1, gName: "農業", no: "1-3", cat: "林業設施", sub: "其他林業設施", vals: ["●","●","●","●","●","●","●","●","●"], note: "" },
 
-      { gNo: 1, gName: "農業", no: "1-4", cat: "森林遊樂設施", sub: "管理服務設施", vals: ["❶/○","②","╳","╳","②","╳","╳","╳","╳"], note: "❶：限於森林遊樂區設置管理辦法核定之森林遊樂區範圍內設置，且限於依第三條第一項規定註記之丙種建築用地、林業用地、遊憩用地及依該森林遊樂設施興辦事業計畫變更編定之特定目的事業用地。\n②：限於森林遊樂區設置管理辦法核定之森林遊樂區範圍內設置。" },
-      { gNo: 1, gName: "農業", no: "1-4", cat: "森林遊樂設施", sub: "遊憩服務設施", vals: ["❶/○","②","╳","╳","②","╳","╳","╳","╳"], note: "❶：限於森林遊樂區設置管理辦法核定之森林遊樂區範圍內設置，且限於依第三條第一項規定註記之丙種建築用地、林業用地、遊憩用地及依該森林遊樂設施興辦事業計畫變更編定之特定目的事業用地。\n②：限於森林遊樂區設置管理辦法核定之森林遊樂區範圍內設置。" },
-      { gNo: 1, gName: "農業", no: "1-4", cat: "森林遊樂設施", sub: "環境資源維護設施", vals: ["❶/○","②","╳","╳","②","╳","╳","╳","╳"], note: "❶：限於森林遊樂區設置管理辦法核定之森林遊樂區範圍內設置，且限於依第三條第一項規定註記之丙種建築用地、林業用地、遊憩用地及依該森林遊樂設施興辦事業計畫變更編定之特定目的事業用地。\n②：限於森林遊樂區設置管理辦法核定之森林遊樂區範圍內設置。" },
-      { gNo: 1, gName: "農業", no: "1-4", cat: "森林遊樂設施", sub: "住宿及附屬設施", vals: ["❶/②","①/②","╳","╳","❶/②","╳","╳","╳","╳"], note: "❶（國2為①）：限於森林遊樂區設置管理辦法核定之森林遊樂區範圍內設置，且限於依第三條第一項規定註記之丙種建築用地、遊憩用地及依該森林遊樂設施興辦事業計畫變更編定之特定目的事業用地。\n②：使用面積限二公頃以下。" },
-      { gNo: 1, gName: "農業", no: "1-4", cat: "森林遊樂設施", sub: "其他森林遊樂設施", vals: ["❶/○","②","╳","╳","②","╳","╳","╳","╳"], note: "❶：限於森林遊樂區設置管理辦法核定之森林遊樂區範圍內設置，且限於依第三條第一項規定註記之丙種建築用地、林業用地、遊憩用地及依該森林遊樂設施興辦事業計畫變更編定之特定目的事業用地。\n②：限於森林遊樂區設置管理辦法核定之森林遊樂區範圍內設置。" },
+      { gNo: 1, gName: "農業", no: "1-4", cat: "森林遊樂設施", sub: "管理服務設施", vals: ["❶/○","❷","╳","╳","❷","╳","╳","╳","╳"], note: "❶：限於森林遊樂區設置管理辦法核定之森林遊樂區範圍內設置，且限於依第三條第一項規定註記之丙種建築用地、林業用地、遊憩用地及依該森林遊樂設施興辦事業計畫變更編定之特定目的事業用地。\n❷：限於森林遊樂區設置管理辦法核定之森林遊樂區範圍內設置。" },
+      { gNo: 1, gName: "農業", no: "1-4", cat: "森林遊樂設施", sub: "遊憩服務設施", vals: ["❶/○","❷","╳","╳","❷","╳","╳","╳","╳"], note: "❶：限於森林遊樂區設置管理辦法核定之森林遊樂區範圍內設置，且限於依第三條第一項規定註記之丙種建築用地、林業用地、遊憩用地及依該森林遊樂設施興辦事業計畫變更編定之特定目的事業用地。\n❷：限於森林遊樂區設置管理辦法核定之森林遊樂區範圍內設置。" },
+      { gNo: 1, gName: "農業", no: "1-4", cat: "森林遊樂設施", sub: "環境資源維護設施", vals: ["❶/○","❷","╳","╳","❷","╳","╳","╳","╳"], note: "❶：限於森林遊樂區設置管理辦法核定之森林遊樂區範圍內設置，且限於依第三條第一項規定註記之丙種建築用地、林業用地、遊憩用地及依該森林遊樂設施興辦事業計畫變更編定之特定目的事業用地。\n❷：限於森林遊樂區設置管理辦法核定之森林遊樂區範圍內設置。" },
+      { gNo: 1, gName: "農業", no: "1-4", cat: "森林遊樂設施", sub: "住宿及附屬設施", vals: ["❶/②","❶/②","╳","╳","❶/②","╳","╳","╳","╳"], note: "❶：限於森林遊樂區設置管理辦法核定之森林遊樂區範圍內設置，且限於依第三條第一項規定註記之丙種建築用地、遊憩用地及依該森林遊樂設施興辦事業計畫變更編定之特定目的事業用地。\n②：使用面積限二公頃以下。" },
+      { gNo: 1, gName: "農業", no: "1-4", cat: "森林遊樂設施", sub: "其他森林遊樂設施", vals: ["❶/○","❷","╳","╳","❷","╳","╳","╳","╳"], note: "❶：限於森林遊樂區設置管理辦法核定之森林遊樂區範圍內設置，且限於依第三條第一項規定註記之丙種建築用地、林業用地、遊憩用地及依該森林遊樂設施興辦事業計畫變更編定之特定目的事業用地。\n❷：限於森林遊樂區設置管理辦法核定之森林遊樂區範圍內設置。" },
 
       { gNo: 1, gName: "農業", no: "1-5", cat: "農作使用", sub: "農作使用", vals: ["❶","❶","●","●","●","●","●","●","●"], note: "❶：限於依第三條第一項規定註記之農牧用地、養殖用地、窯業用地、遊憩用地。" },
 
@@ -1097,9 +1403,9 @@
       { gNo: 1, gName: "農業", no: "1-12", cat: "休閒農業設施", sub: "休閒農業安全及管理設施", vals: ["❶","❶","●","●","●","●","●","●","●"], note: "❶：限於依第三條第一項規定註記之農牧用地、林業用地、養殖用地、丙種建築用地、特定目的事業用地。" },
       { gNo: 1, gName: "農業", no: "1-12", cat: "休閒農業設施", sub: "其他設施", vals: ["❶","❶","●","●","●","●","●","●","●"], note: "❶：限於依第三條第一項規定註記之農牧用地、林業用地、養殖用地、丙種建築用地、特定目的事業用地。" },
 
-      { gNo: 1, gName: "農業", no: "1-13", cat: "動物保護相關設施", sub: "動物保護、收容、照護相關設施", vals: ["╳","①","●","●","●","●","●","●","●"], note: "①、②（農1～農3為❷）：限於依第三條第一項規定註記之甲種建築用地、乙種建築用地、丙種建築用地、農牧用地、特定目的事業用地，其中農牧用地限零點五公頃以下。" },
-      { gNo: 1, gName: "農業", no: "1-13", cat: "動物保護相關設施", sub: "寵物繁殖（買賣）、寄養、訓練設施", vals: ["╳","①","❷/○","❷/○","❷/○","●","●","●","●"], note: "①、②（農1～農3為❷）：限於依第三條第一項規定註記之甲種建築用地、乙種建築用地、丙種建築用地、農牧用地、特定目的事業用地，其中農牧用地限零點五公頃以下。" },
-      { gNo: 1, gName: "農業", no: "1-13", cat: "動物保護相關設施", sub: "其他動物保護設施", vals: ["╳","①","❷/○","❷/○","❷/○","●","●","●","●"], note: "①、②（農1～農3為❷）：限於依第三條第一項規定註記之甲種建築用地、乙種建築用地、丙種建築用地、農牧用地、特定目的事業用地，其中農牧用地限零點五公頃以下。" },
+      { gNo: 1, gName: "農業", no: "1-13", cat: "動物保護相關設施", sub: "動物保護、收容、照護相關設施", vals: ["╳","①","●","●","●","●","●","●","●"], note: "①、❷：限於依第三條第一項規定註記之甲種建築用地、乙種建築用地、丙種建築用地、農牧用地、特定目的事業用地，其中農牧用地限零點五公頃以下。" },
+      { gNo: 1, gName: "農業", no: "1-13", cat: "動物保護相關設施", sub: "寵物繁殖（買賣）、寄養、訓練設施", vals: ["╳","①","❷/○","❷/○","❷/○","●","●","●","●"], note: "①、❷：限於依第三條第一項規定註記之甲種建築用地、乙種建築用地、丙種建築用地、農牧用地、特定目的事業用地，其中農牧用地限零點五公頃以下。" },
+      { gNo: 1, gName: "農業", no: "1-13", cat: "動物保護相關設施", sub: "其他動物保護設施", vals: ["╳","①","❷/○","❷/○","❷/○","●","●","●","●"], note: "①、❷：限於依第三條第一項規定註記之甲種建築用地、乙種建築用地、丙種建築用地、農牧用地、特定目的事業用地，其中農牧用地限零點五公頃以下。" },
 
       { gNo: 1, gName: "農業", no: "1-14", cat: "寵物生命紀念設施", sub: "寵物骨灰灑葬區", vals: ["╳","①","╳","○","○","○","○","○","○"], note: "①：限於依第三條第一項規定註記之殯葬用地，且使用面積限零點二五公頃以下。" },
       { gNo: 1, gName: "農業", no: "1-14", cat: "寵物生命紀念設施", sub: "寵物生命紀念設施", vals: ["╳","╳","╳","○","○","○","○","○","○"], note: "" },
@@ -1115,7 +1421,7 @@
       { gNo: 1, gName: "農業", no: "1-16", cat: "水土保持設施", sub: "保育水土資源之職工辦公室、宿舍及相關構造物", vals: ["①","①","●","●","●","●","●","●","●"], note: "①：使用面積限二公頃以下。" },
       { gNo: 1, gName: "農業", no: "1-16", cat: "水土保持設施", sub: "其他水土保持設施", vals: ["①","①","①","①","①","①","①","①","①"], note: "①：使用面積限二公頃以下。" },
 
-      { gNo: 1, gName: "農業", no: "1-17", cat: "農業改良試驗設施", sub: "農業改良試驗機構場地及設施", vals: ["①","❷/○","❷/○","❷/○","○","●","●","●","●"], note: "①、②（國2、農1、農2為❷）：限於原依該農業改良物、試驗場地及設施興辦事業計畫變更編定且依第三條第一項規定註記之特定目的事業用地，並限於供農業部所屬試驗研究機構相關設施使用。" },
+      { gNo: 1, gName: "農業", no: "1-17", cat: "農業改良試驗設施", sub: "農業改良試驗機構場地及設施", vals: ["①","❷/○","❷/○","❷/○","○","●","●","●","●"], note: "①、❷：限於原依該農業改良物、試驗場地及設施興辦事業計畫變更編定且依第三條第一項規定註記之特定目的事業用地，並限於供農業部所屬試驗研究機構相關設施使用。" },
 
       // 2 住商
       { gNo: 2, gName: "住商", no: "2-1", cat: "住宅", sub: "住宅", vals: ["❶/②","❶/②","❶/②","❶/②","❶/②","❶/○","❶/○","❶/○","❶/○"], note: "❶：限於依第三條第一項規定註記之甲種建築用地、乙種建築用地、丙種建築用地。\n②：限於依第三條第一項規定註記之丁種建築用地。" },
@@ -1162,7 +1468,6 @@
       { gNo: 3, gName: "觀光", no: "3-3", cat: "運動或遊憩設施", sub: "垂釣設施", vals: ["❶/②","❶/②","❶/②","❶/②","❶/②","❶/○","❶/○","❶/○","❶/○"], note: "❶：限於依第三條第一項規定註記之乙種建築用地、丙種建築用地、遊憩用地、特定目的事業用地。\n②：限於依第三條第一項規定註記之丁種建築用地。" },
       { gNo: 3, gName: "觀光", no: "3-3", cat: "運動或遊憩設施", sub: "小型遊憩船艇停泊設施", vals: ["❶/②","❶/②","❶/②","❶/②","❶/②","❶/○","❶/○","❶/○","❶/○"], note: "❶：限於依第三條第一項規定註記之乙種建築用地、丙種建築用地、遊憩用地、特定目的事業用地。\n②：限於依第三條第一項規定註記之丁種建築用地。" },
       { gNo: 3, gName: "觀光", no: "3-3", cat: "運動或遊憩設施", sub: "超輕型載具起降場", vals: ["❶/②","❶/②","❶/②","❶/②","❶/②","❶/○","❶/○","❶/○","❶/○"], note: "❶：限於依第三條第一項規定註記之乙種建築用地、丙種建築用地、交通用地、水利用地、遊憩用地、特定目的事業用地。\n②：限於依第三條第一項規定註記之丁種建築用地。" },
-      { gNo: 3, gName: "觀光", no: "3-3", cat: "運動或遊憩設施", sub: "滑翔設施（另見無動力飛行運動相關設施）", vals: ["❶/②","❶/②","❶/②","❶/②","❶/②","❶/○","❶/○","❶/○","❶/○"], note: "註：本項在113年11月附表一已調整併入「無動力飛行運動相關設施」與「其他運動或遊憩設施」項目。", deprecated: true },
       { gNo: 3, gName: "觀光", no: "3-3", cat: "運動或遊憩設施", sub: "野外健身訓練設施", vals: ["❶/②","❶/②","❶/②","❶/②","❶/②","❶/○","❶/○","❶/○","❶/○"], note: "❶：限於依第三條第一項規定註記之乙種建築用地、丙種建築用地、遊憩用地、特定目的事業用地。\n②：限於依第三條第一項規定註記之丁種建築用地。" },
       { gNo: 3, gName: "觀光", no: "3-3", cat: "運動或遊憩設施", sub: "綜合運動場", vals: ["❶/②","❶/②","❶/②","❶/②","❶/②","❶/○","❶/○","❶/○","❶/○"], note: "❶：限於依第三條第一項規定註記之乙種建築用地、丙種建築用地、遊憩用地、特定目的事業用地。\n②：限於依第三條第一項規定註記之丁種建築用地。" },
       { gNo: 3, gName: "觀光", no: "3-3", cat: "運動或遊憩設施", sub: "運動場館及其附屬設施", vals: ["❶/②","❶/②","❶/②","❶/②","❶/②","❶/○","❶/○","❶/○","❶/○"], note: "❶：限於依第三條第一項規定註記之乙種建築用地、丙種建築用地、遊憩用地、特定目的事業用地。\n②：限於依第三條第一項規定註記之丁種建築用地。" },
@@ -1178,7 +1483,7 @@
 
       { gNo: 3, gName: "觀光", no: "3-4", cat: "戶外公共遊憩設施", sub: "人行步道、自行車道", vals: ["○","○","○","○","○","●","●","●","●"], note: "" },
       { gNo: 3, gName: "觀光", no: "3-4", cat: "戶外公共遊憩設施", sub: "涼亭、公廁設施、遊客服務設施", vals: ["①","①","①","①","①","●","●","●","●"], note: "①：使用面積限六百六十平方公尺以下。" },
-      { gNo: 3, gName: "觀光", no: "3-4", cat: "戶外公共遊憩設施", sub: "山屋", vals: ["①/○","①/○","╳","╳","╳","╳","╳","╳","╳"], note: "①：使用面積限六百六十平方公尺以下。" },
+      { gNo: 3, gName: "觀光", no: "3-4", cat: "戶外公共遊憩設施", sub: "山屋", vals: ["❶/○","❶/○","╳","╳","╳","╳","╳","╳","╳"], note: "❶：使用面積限六百六十平方公尺以下。" },
 
       { gNo: 3, gName: "觀光", no: "3-5", cat: "水岸遊憩設施", sub: "水岸遊憩建築及構造物", vals: ["❶/②","❶/②","❶/②","❶/②","❶/②","❶/○","❶/○","❶/○","❶/○"], note: "❶：限於依第三條第一項規定註記之遊憩用地、水利用地。\n②：限於依第三條第一項規定註記之丁種建築用地。" },
       { gNo: 3, gName: "觀光", no: "3-5", cat: "水岸遊憩設施", sub: "水上遊憩器材租售店", vals: ["❶/②","❶/②","❶/②","❶/②","❶/②","❶/○","❶/○","❶/○","❶/○"], note: "❶：限於依第三條第一項規定註記之遊憩用地、水利用地。\n②：限於依第三條第一項規定註記之丁種建築用地。" },
@@ -1417,7 +1722,7 @@
       { gNo: 8, gName: "能源", no: "8-3", cat: "再生能源設施", sub: "風能發電設施及其附屬設施", vals: ["❶/○","❶/○","❶/○","❶/○","❶/○","❶/○","❶/○","❶/○","❶/○"], note: "❶：使用面積限六百六十平方公尺以下。" },
       { gNo: 8, gName: "能源", no: "8-3", cat: "再生能源設施", sub: "小水力發電設施及其附屬設施", vals: ["❶/○","❶/○","❶/○","❶/○","❶/○","❶/○","❶/○","❶/○","❶/○"], note: "❶：使用面積限六百六十平方公尺以下。" },
       { gNo: 8, gName: "能源", no: "8-3", cat: "再生能源設施", sub: "地熱能發電設施及其附屬設施", vals: ["❶/○","❶/○","❶/○","❶/○","❶/○","❶/○","❶/○","❶/○","❶/○"], note: "❶：使用面積限六百六十平方公尺以下。" },
-      { gNo: 8, gName: "能源", no: "8-3", cat: "再生能源設施", sub: "再生能源衍生燃料發電及其相關設施", vals: ["❶","❶","❶","❶","❶","❶","❶","❶/②","❶/②"], note: "❶：限於依第三條第一項規定註記之甲種建築用地、乙種建築用地、丙種建築用地、丁種建築用地、交通用地。\n②：使用面積限六百六十平方公尺以下。" },
+      { gNo: 8, gName: "能源", no: "8-3", cat: "再生能源設施", sub: "再生能源衍生燃料發電及其相關設施", vals: ["❶","❶","❶","❶","❶","❶","❶","❶/❷/○","❶/❷/○"], note: "❶：限於依第三條第一項規定註記之甲種建築用地、乙種建築用地、丙種建築用地、丁種建築用地、交通用地。\n❷：使用面積限六百六十平方公尺以下。" },
       { gNo: 8, gName: "能源", no: "8-3", cat: "再生能源設施", sub: "其他再生能源及相關設施", vals: ["❶/○","❶/○","❶/○","❶/○","❶/○","❶/○","❶/○","❶/○","❶/○"], note: "❶：使用面積限六百六十平方公尺以下。" },
 
       // 9 特殊
@@ -1536,25 +1841,41 @@
         };
       }
       if (sym.includes("/")) {
-        const [top, bot] = sym.split("/");
-        const topIsSolid = top === "●" || SOLID_NUMS.has(top);
-        const botIsHollow = bot === "○" || HOLLOW_NUMS.has(bot);
-        if (topIsSolid && botIsHollow) {
-          const botText = bot === "○" ? "其餘應經申請同意使用（達一定規模須申請許可）" : `符合「${bot}」條件者應經申請同意使用`;
+        const parts = sym.split("/");
+        const solidParts = parts.filter(p => p === "●" || SOLID_NUMS.has(p));
+        const hollowParts = parts.filter(p => p === "○" || HOLLOW_NUMS.has(p));
+        if (solidParts.length > 0 && hollowParts.length > 0) {
+          const solidDesc = solidParts.includes("●")
+            ? "免經申請同意使用"
+            : `符合「${solidParts.join("」或「")}」條件者免經申請同意使用`;
+          const hollowNums = hollowParts.filter(p => HOLLOW_NUMS.has(p));
+          const hasPlainHollow = hollowParts.includes("○");
+          let botText = "";
+          let shortBot = "";
+          if (hollowNums.length > 0 && !hasPlainHollow) {
+            botText = `符合「${hollowNums.join("」或「")}」條件者應經申請同意使用`;
+            shortBot = `符「${hollowNums.join("、")}」應經同意`;
+          } else if (hollowNums.length === 0 && hasPlainHollow) {
+            botText = "其餘應經申請同意使用（達一定規模須申請許可）";
+            shortBot = "其餘應經同意";
+          } else {
+            botText = `符合「${hollowNums.join("、")}」或其餘情形應經申請同意使用（達一定規模須申請許可）`;
+            shortBot = `符「${hollowNums.join("、")}」或其餘應經同意`;
+          }
           return {
             type: "conditional",
             cssPill: "sym-conditional",
             cssCard: "is-conditional",
-            label: `條件式：符合「${top}」條件者免經申請同意使用；${botText}`,
-            shortLabel: `符「${top}」免經同意／符「${bot}」應經同意`
+            label: `條件式：${solidDesc}；${botText}`,
+            shortLabel: `符「${solidParts.join("、")}」免經同意／${shortBot}`
           };
         }
         return {
           type: "consent",
           cssPill: "sym-consent",
           cssCard: "is-consent",
-          label: `應經申請同意使用（須符合「${top}」或「${bot}」條件）`,
-          shortLabel: `應經申請同意（符「${top}」或「${bot}」）`
+          label: `應經申請同意使用（須符合「${parts.join("」或「")}」條件）`,
+          shortLabel: `應經申請同意（符「${parts.join("、")}」）`
         };
       }
       if (sym === "●") {
@@ -1622,48 +1943,212 @@
     }
 
     // =========================================================================
-    // 4-B. 官方分區文字解析工具（方案 A）
+    // 4-A. 民眾白話／口語同義詞庫（細目級精準對應，分頁 1 與分頁 2 共用）
     // =========================================================================
+    const ITEM_SYNONYMS_BY_NO = {
+      "1-2": "造林 種樹 林業 森林經營",
+      "1-4": "森林遊樂區 國家森林遊樂區",
+      "1-5": "種菜 種田 種稻 種果樹 果園 稻田 菜園 耕作 農耕 牧草 務農",
+      "1-6": "灌溉 水圳 農田排水 溝渠",
+      "1-8": "魚塭 養魚 養蝦 養蛤 養牡蠣 養殖池 水產養殖 漁產",
+      "1-9": "牧場 畜牧場",
+      "1-11": "農地蓋房子 農民住宅 自建農舍",
+      "1-12": "休閒農場 觀光果園 體驗農場 農莊 市民農園",
+      "1-14": "寵物殯葬 寵物墓園 寵物火化 寵物塔位 毛小孩紀念",
+      "2-2": "超商 便利商店 7-11 全家 商店 店面 門市 超市 賣場 百貨 雜貨店 購物 買賣 零售店",
+      "2-3": "批發場 大盤商 中盤商",
+      "2-4": "倉庫 貨倉 物流 物流中心 儲藏室 囤貨 冷凍庫 冷鏈倉儲",
+      "2-7": "餐廳 咖啡廳 咖啡店 小吃 小吃店 飲食店 飲料店 手搖飲 早餐店 便當店 食堂 火鍋 燒烤 美食",
+      "3-1": "飯店 旅店 商旅 汽車旅館 摩鐵 渡假村 住宿 觀光飯店",
+      "3-2": "紀念品店 伴手禮 特產店",
+      "3-5": "遊艇碼頭 水岸活動 船隻停泊",
+      "4-1": "採礦 礦場 礦區",
+      "4-2": "砂石場 採砂石 預拌混凝土 瀝青廠",
+      "4-6": "土資場 廢土 棄土 剩餘土石方",
+      "5-1": "礦泉水廠 山泉水 包裝水",
+      "5-2": "工廠 小型工廠 家庭工廠 加工廠 作業廠房 低污染製造",
+      "5-5": "生技廠 生物科技",
+      "5-6": "工廠 特登工廠 特定工廠 農地工廠 臨時工廠 工廠輔導合法化",
+      "6-5": "自來水廠 水塔 配水池",
+      "6-6": "抽水站 滯洪池 排水溝 堤防",
+      "6-8": "污水廠 汙水處理 水資源中心",
+      "7-2": "郵局",
+      "7-4": "停車位 收費停車場 平面停車場 立體停車場",
+      "7-5": "公家機關 區公所 鄉公所 鎮公所 市公所 縣政府 市政府 村辦公室 里辦公室 集會所",
+      "8-2": "變電所 電塔 高壓電 輸配電 儲能站 儲能系統 充電樁",
+      "9-2": "貨櫃場",
+      "9-3": "職訓場 考照場 技術士檢定 堆高機考照",
+      "9-4": "泡湯 溫泉水 溫泉露頭",
+      "9-5": "軍營 營區 軍事設施",
+      "10-1": "私設道路 通行道路 袋地出入 建築線出入 巷道",
+      "海2": "漁業 捕魚 海洋漁業 定置網 箱網 海上養殖",
+      "海3": "離岸風電 海上風電 海洋能 潮汐發電 波浪發電 海上光電",
+      "海6": "海淡廠 海洋深層水",
+      "海7": "衝浪 潛水 浮潛 獨木舟 立槳 SUP 賞鯨 水上活動 海域遊憩",
+      "海8": "商港 漁港 航運 船隻通行"
+    };
+
+    function getSubSynonyms(row) {
+      let s = ITEM_SYNONYMS_BY_NO[row.no] || "";
+      const sub = row.sub;
+      // 1 農業細目
+      if (row.no === "1-4" && sub.includes("住宿")) s += " 林間小木屋 森林山莊";
+      if (sub === "農作生產設施") s += " 溫室 網室 菇舍 育苗場";
+      if (sub === "農作管理設施") s += " 資材室 農業資材室 農機具室 曬場 管理室 農路";
+      if (sub === "農作加工設施") s += " 碾米廠 烘乾機 農產加工 製茶廠";
+      if (sub === "農作集運設施" || sub === "農產品製儲銷設施") s += " 集貨場 冷藏庫 冷凍庫 包裝場";
+      if (sub === "農產品批發市場") s += " 果菜市場 拍賣市場";
+      if (sub.includes("養畜")) s += " 養豬 養牛 養羊 養鹿 豬舍 牛舍 羊舍";
+      if (sub.includes("養禽")) s += " 養雞 養鴨 養鵝 雞舍 鴨舍 鵝舍 蛋雞 肉雞";
+      if (sub.includes("孵化")) s += " 孵蛋 孵小雞";
+      if (sub.includes("糞尿")) s += " 堆肥 禽畜堆肥";
+      if (row.no === "1-11" && sub === "民宿") s += " 農舍民宿 鄉村民宿";
+      if (sub.includes("動物保護、收容")) s += " 流浪動物 收容所 動物之家 狗園";
+      if (sub.includes("寵物繁殖")) s += " 狗場 貓舍 寵物店 寵物旅館 寵物寄宿 寵物美容 訓犬";
+      // 2 住商細目
+      if (row.no === "2-1" && sub === "住宅") s += " 蓋房子 住家 自住 自宅 透天 集合住宅 公寓 大樓 建案";
+      if (row.no === "2-1" && sub === "民宿") s += " 旅宿 包棟民宿 青年旅館";
+      if (sub === "事務所") s += " 辦公室 公司行號 企業社 服務處 代書 地政士 會計師 律師 建築師 工作室";
+      if (sub.includes("農(漁)團體")) s += " 農會 漁會 水利會 合作社";
+      if (sub === "一般服務設施") s += " 美容 美髮 理髮 洗車 洗衣 攝影 按摩 服務業";
+      if (sub === "金融保險設施") s += " 銀行 信用合作社 農會信用部 保險公司 證券 金融機構";
+      if (sub === "健身服務設施") s += " 健身房 運動中心 瑜珈 體適能 重訓";
+      if (sub === "娛樂服務設施") s += " KTV 卡拉OK 網咖 電子遊戲場 遊藝場 桌遊 撞球場 保齡球館 釣蝦場";
+      if (sub === "特種服務設施" || sub === "特種零售設施") s += " 八大 八大行業 酒店 舞廳 夜店 三溫暖 視聽歌唱 特種營業";
+      // 3 觀光細目
+      if (sub.includes("兒童或青少年")) s += " 兒童遊戲場 親子公園 遊樂場";
+      if (sub === "球場" || sub.includes("運動場")) s += " 籃球場 棒球場 網球場 羽球場 足球場 壘球場 排球場 匹克球 桌球 體育館";
+      if (sub.includes("游泳池")) s += " 泳池 戲水池";
+      if (sub.includes("海水浴場")) s += " 沙灘 海灘";
+      if (sub.includes("垂釣")) s += " 釣魚場 釣魚池 海釣場";
+      if (sub.includes("高爾夫")) s += " 高爾夫 練習場";
+      if (sub.includes("露營")) s += " 露營區 露營場 野營 車宿 帳篷";
+      if (sub.includes("無動力飛行")) s += " 滑翔 滑翔翼 飛行傘 輕航";
+      if (sub.includes("超輕型載具")) s += " 輕航機";
+      if (sub.includes("人行步道")) s += " 步道 單車道 腳踏車道";
+      if (sub.includes("涼亭、公廁")) s += " 公廁 廁所 遊客中心 觀景台";
+      if (sub === "山屋") s += " 登山山屋 避難山屋";
+      if (sub.includes("船舶")) s += " 船泊 船隻加油";
+      // 5 工業細目
+      if (row.no === "5-3" && sub === "廠房或相關生產設施") s += " 工廠 廠房 加工廠 製造業 工業廠房 低污染工廠 生產線";
+      if (sub.includes("汽車修理")) s += " 修車廠 保養廠 汽修 機車行 車行 輪胎行 鈑金 烤漆";
+      if (sub === "企業營運總部") s += " 總公司 企業總部 營運總部";
+      if (row.no === "5-3" && sub.includes("倉儲")) s += " 倉庫 貨倉 物流 儲藏";
+      // 6 維生公設細目
+      if (sub.includes("道路與公路")) s += " 公路 馬路 國道 省道";
+      if (sub.includes("鐵路")) s += " 台鐵 高鐵 火車站";
+      if (sub.includes("大眾捷運")) s += " 捷運 輕軌 捷運站";
+      if (sub.includes("機場") || sub === "飛行場") s += " 機場 停機坪 直升機";
+      if (row.no === "6-4" && sub.includes("營業場所")) s += " 電視台 廣播電台 電信局";
+      if (row.no === "6-4" && sub.includes("通訊傳播系統")) s += " 基地台 大哥大基地台 電信機房 轉播站";
+      // 7 一般公設細目
+      if (sub.includes("回收貯存")) s += " 資源回收 回收場 回收站 廢五金";
+      if (sub.includes("廢棄物清除處理") || sub.includes("事業廢棄物")) s += " 垃圾場 垃圾處理 焚化爐 掩埋場 廢棄物";
+      if (sub.includes("汽車運輸業") || sub.includes("客運業")) s += " 客運站 公車站 轉運站 遊覽車場 計程車";
+      if (sub.includes("汽車貨運業")) s += " 貨運站 物流車隊 貨櫃車場 砂石車場 拖車場";
+      if (sub === "駕駛訓練班") s += " 駕訓班 考駕照 教練場";
+      if (sub === "藝文展演場所" || sub === "博物館") s += " 展覽館 美術館 文化中心 音樂廳 演藝廳";
+      if (sub === "電影放映場所") s += " 電影院 戲院 影城";
+      if (sub === "學校") s += " 國小 國中 高中 高職 大學 專科 實驗學校";
+      if (sub.includes("幼兒園")) s += " 幼稚園 托兒所";
+      if (sub.includes("課後照顧")) s += " 安親班 課輔班";
+      if (sub === "圖書館") s += " 圖書室 閱覽室";
+      if (sub === "其他教育設施") s += " 補習 社教館 學習中心";
+      if (sub.includes("醫事")) s += " 診所 醫院 醫療 醫療院所 牙醫 中醫 西醫 復健科";
+      if (sub.includes("護理機構")) s += " 護理之家 產後護理 坐月子中心 月子中心 精神復健";
+      if (sub === "老人福利機構") s += " 安養院 養老院 養護中心 老人安養 長照";
+      if (sub === "長期照顧服務機構") s += " 長照 長照中心 日照中心 日間照顧 失智照顧 安養院";
+      if (sub === "托嬰中心") s += " 托嬰 育嬰";
+      if (sub.includes("兒童少年婦女身心障礙")) s += " 育幼院 教養院 身障福利 庇護工場";
+      if (sub === "社區活動中心") s += " 里民活動中心 村民活動中心 關懷據點";
+      if (sub === "警政設施") s += " 警察局 派出所 分駐所";
+      if (sub === "消防設施") s += " 消防隊 消防局 消防分隊";
+      if (sub.includes("海防")) s += " 海巡署 岸巡 安檢所";
+      if (sub === "公墓") s += " 墓地 墓園 土葬 樹葬";
+      if (sub.includes("骨灰")) s += " 納骨塔 靈骨塔 生命紀念館 塔位";
+      if (sub === "火化場") s += " 火葬場";
+      if (sub === "殯儀館" || sub.includes("禮廳")) s += " 殯葬會館 告別式";
+      // 8 能源 & 9 特殊細目
+      if (sub === "石油相關設施") s += " 加油站 油庫 儲油";
+      if (sub === "液化石油氣相關設施") s += " 加氣站 瓦斯行 瓦斯分裝 桶裝瓦斯";
+      if (sub === "天然氣相關設施") s += " 天然氣 瓦斯管線 整壓站";
+      if (sub === "加氫站") s += " 加氫 氫能";
+      if (sub.includes("太陽能")) s += " 光電 太陽光電 太陽能板 種電 綠能 再生能源 漁電共生 農電共生";
+      if (sub.includes("風能")) s += " 風力發電 風機 陸域風電";
+      if (sub.includes("小水力")) s += " 水力發電 微水力";
+      if (sub.includes("地熱能")) s += " 地熱發電";
+      if (sub.includes("衍生燃料")) s += " 生質能 廢棄物發電 SRF 沼氣發電";
+      if (sub === "寺廟") s += " 宮廟 廟宇 佛寺 神壇 土地公廟 媽祖廟 道觀 精舍 拜拜 宗祠 祠堂";
+      if (sub.includes("教會")) s += " 教堂 天主堂 基督教 禮拜堂";
+      if (sub === "其他宗教建築物") s += " 清真寺 宗教設施";
+      return s;
+    }
+
+    function isSynonymOnlyMatch(row, q) {
+      if (!q) return false;
+      const rawHay = `${row.no} ${row.dispNo || ""} ${row.gName || ""} ${row.cat} ${row.sub} ${row.note || ""}`.toLowerCase();
+      return !rawHay.includes(q) && getSubSynonyms(row).toLowerCase().includes(q);
+    }
+
+    // 回傳比對分數：0 = 不符合；分數越高代表越核心的主項目（讓「倉儲設施」排在「附屬倉庫」前面）
+    function scoreRowMatch(row, q) {
+      if (!q) return 1;
+      const subLower = row.sub.toLowerCase();
+      const catLower = row.cat.toLowerCase();
+      const noLower = `${row.no} ${row.dispNo || ""}`.toLowerCase();
+      const synLower = getSubSynonyms(row).toLowerCase();
+      const noteLower = (row.note || "").toLowerCase();
+      const gLower = (row.gName || "").toLowerCase();
+
+      if (catLower === q || subLower === q) return 100;
+      const isAuxiliary = subLower.startsWith("附屬") || subLower.includes("兼營") || subLower.includes("對外通路");
+      if (catLower.includes(q)) return 90;
+      if (subLower.includes(q)) return isAuxiliary ? 55 : 85;
+      if (synLower.includes(q)) return isAuxiliary ? 50 : 75;
+      if (noLower.includes(q) || gLower.includes(q)) return 60;
+      if (noteLower.includes(q)) return 40;
+      return 0;
+    }
+
+    // =========================================================================
+    // 4-B. 官方分區文字解析工具（方案 A ＋ 舊制謄本用語智慧提醒）
+    // =========================================================================
+    const OLD_ZONING_REGEX = /特定農業區|一般農業區|鄉村區|工業區|森林區|山坡地保育區|風景區|特定專用區|農牧用地|甲種建築用地|乙種建築用地|丙種建築用地|丁種建築用地|[甲乙丙丁]建|林業用地|養殖用地|鹽業用地|礦業用地|窯業用地|交通用地|水利用地|遊憩用地|古蹟保存用地|生態保護用地|國土保安用地|殯葬用地|特定目的事業用地/g;
+
     function parseZonesFromText(rawText) {
       if (!rawText || !rawText.trim()) {
-        return { ids: [], ambiguousNong4: false };
+        return { ids: [], ambiguousNong4: false, oldTerms: [] };
       }
 
-      // 全形轉半形並正規化空白與連接號
       let text = rawText
         .replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
         .replace(/[－—–−]/g, "-")
         .replace(/\s+/g, " ");
 
-      // 將中文數字類別轉為標準格式以便比對
+      const oldMatches = [...new Set(text.match(OLD_ZONING_REGEX) || [])];
+
+      const cnMap = { "一": "1", "二": "2", "三": "3", "四": "4", "五": "5" };
+      const toNum = s => cnMap[s] || s;
+
       const norm = text
-        .replace(/第一類之一|第1類之1|第1類之一|一之一/g, "1-1")
-        .replace(/第一類之二|第1類之2|第1類之二|一之二/g, "1-2")
-        .replace(/第一類之三|第1類之3|第1類之三|一之三/g, "1-3")
-        .replace(/第二類之一|第2類之1|第2類之一|二之一/g, "2-1")
-        .replace(/第二類之二|第2類之2|第2類之二|二之二/g, "2-2")
-        .replace(/第二類之三|第2類之3|第2類之三|二之三/g, "2-3")
-        .replace(/第一類|第1類/g, "1")
-        .replace(/第二類|第2類/g, "2")
-        .replace(/第三類|第3類/g, "3")
-        .replace(/第四類|第4類/g, "4")
-        .replace(/第五類|第5類/g, "5");
+        .replace(/第?\s*([12一二])\s*類?\s*(?:之|-)\s*([123一二三])\s*類?/g, (_, a, b) => `${toNum(a)}-${toNum(b)}`)
+        .replace(/第\s*([1-5一二三四五])\s*類/g, (_, a) => toNum(a))
+        .replace(/(國土保育地區|國保區?|海洋資源地區|海洋|農業發展地區|農發區?|城鄉發展地區|城鄉|(?:^|[^a-zA-Z0-9\u4e00-\u9fa5])[國海農城])\s*(?:功能分區分類|分區分類|分類)?\s*[:：/／(（【\[]*\s*([一二三四五])(?![-\d])/g,
+          (_, pre, cn) => `${pre}${toNum(cn)}`);
 
       const found = new Set();
       let ambiguousNong4 = false;
+      const SEP = String.raw`(?:\s*(?:功能分區分類|分區分類|分類)?\s*[:：/／(（【\[]*\s*)`;
 
-      // 國土保育地區
-      for (const m of norm.matchAll(/(?:國土保育地區|國保|國)\s*([1-4])(?![-\d])/g)) {
+      for (const m of norm.matchAll(new RegExp(String.raw`(?:國土保育地區|國保區?|國(?![土家有道防際民]))${SEP}([1-4])(?![-\d])`, "g"))) {
         found.add(`國${m[1]}`);
       }
 
-      // 海洋資源地區
-      for (const m of norm.matchAll(/(?:海洋資源地區|海洋|海)\s*(1-1|1-2|1-3|2|3)(?![-\d])/g)) {
+      for (const m of norm.matchAll(new RegExp(String.raw`(?:海洋資源地區|海洋|海(?![洋岸堤防巡外水象]))${SEP}(1-1|1-2|1-3|2|3)(?![-\d])`, "g"))) {
         found.add(`海${m[1]}`);
       }
 
-      // 農業發展地區
-      for (const m of norm.matchAll(/(?:農業發展地區|農發|農)\s*([1-5])(?![-\d])(\s*[（(]?(?:非原住民族?土地|非原民|非原|原住民族?土地|原民|原)[)）]?)?/g)) {
+      for (const m of norm.matchAll(new RegExp(String.raw`(?:農業發展地區|農發區?|農(?![業牧舍村會民作田林產]))${SEP}([1-5])(?![-\d])(?:\s*[)）】\]]*)?(\s*[（(【\[]?(?:非原住民族?土地|非原民|非原|原住民族?土地|原民|原)[)）】\]]?)?`, "g"))) {
         const num = m[1];
         if (num === "4") {
           const tail = (m[2] || "");
@@ -1683,18 +2168,16 @@
         }
       }
 
-      // 城鄉發展地區
-      for (const m of norm.matchAll(/(?:城鄉發展地區|城鄉|城)\s*(2-1|2-2|2-3|1|3)(?![-\d])/g)) {
+      for (const m of norm.matchAll(new RegExp(String.raw`(?:城鄉發展地區|城鄉|城(?![鄉市鎮區]))${SEP}(2-1|2-2|2-3|1|3)(?![-\d])`, "g"))) {
         found.add(`城${m[1]}`);
       }
 
-      // 依 ALL_ZONE_GROUPS 順序排序
       const ordered = [];
       ALL_ZONE_GROUPS.forEach(g => g.items.forEach(z => {
         if (found.has(z.id)) ordered.push(z.id);
       }));
 
-      return { ids: ordered, ambiguousNong4 };
+      return { ids: ordered, ambiguousNong4, oldTerms: oldMatches };
     }
 
     function applyPastedZoneText() {
@@ -1704,15 +2187,24 @@
 
       if (!raw.trim()) {
         fbEl.className = "lookup-feedback is-error";
-        fbEl.textContent = "請先貼上或輸入國土功能分區名稱（例：農業發展地區第二類）。";
+        fbEl.textContent = "請先貼上或輸入新制國土功能分區名稱（例：農業發展地區第二類）。";
         return;
       }
 
-      const { ids, ambiguousNong4 } = parseZonesFromText(raw);
+      const { ids, ambiguousNong4, oldTerms } = parseZonesFromText(raw);
       if (ids.length === 0) {
         fbEl.className = "lookup-feedback is-error";
-        fbEl.textContent = "未能辨識出國土功能分區名稱，請確認內容包含如「國土保育地區第1類」、「農業發展地區第二類」、「城鄉發展地區第2-1類」或簡稱「農2」、「城2-1」等。";
+        if (oldTerms.length > 0) {
+          fbEl.textContent = `提醒：您輸入的「${oldTerms.join("、")}」屬於現行（舊制區域計畫）的土地分區／編定用地名稱，並非新制「國土功能分區」！請先點右上角按鈕開啟國土署系統查出新制分區（如：農業發展地區第二類）再貼回此處；並請記下您原本的「○○用地」以便核對下方表格備註中的 ❶、① 用地條件。（下方表格目前仍維持先前選取的分區）`;
+        } else {
+          fbEl.textContent = "未能辨識出國土功能分區名稱，請確認內容包含如「國土保育地區第1類」、「農業發展地區第二類」、「城鄉發展地區第2-1類」或簡稱「農2」、「城2-1」等。（下方表格目前仍維持先前選取的分區）";
+        }
         return;
+      }
+
+      // 若貼上文字包含 2 個以上分區，自動開啟複選比較模式
+      if (ids.length >= 2 && !isMultiSelectMode) {
+        isMultiSelectMode = true;
       }
 
       selectedZoneIds = ids;
@@ -1721,14 +2213,16 @@
 
       const names = ids.map(id => ZONE_LOOKUP[id]?.label || id).join("、");
       fbEl.className = "lookup-feedback";
-      fbEl.textContent = `已自動勾選（${ids.length} 個分區）：${names}` +
-        (ambiguousNong4 ? "（註：文字未區分原民／非原民土地，已一併勾選農4非原民與農4原民供對照，可依實際情形點掉其一）" : "");
+      fbEl.textContent = `已自動帶入（${ids.length} 個分區）：${names}` +
+        (ambiguousNong4 ? "（註：文字未區分原民／非原民土地，已自動開啟複選並勾選農4非原民與農4原民供對照，可依實際情形點掉其一）" : "") +
+        (oldTerms.length > 0 ? `；另偵測到原編定「${oldTerms.join("、")}」，請留意核對下方備註欄條件。` : "");
     }
 
     // =========================================================================
-    // 5. 初始化介面與狀態
+    // 5. 初始化介面與狀態（預設單選切換，可開啟複選比較）
     // =========================================================================
     let selectedZoneIds = ["農1"];
+    let isMultiSelectMode = false;
     let m1Filter = "allowed";
     let m1SearchQuery = "";
     let m1CatFilter = "";
@@ -1754,7 +2248,21 @@
       }
     });
 
+    const ALL_CAT_LOOKUP = {};
+    landCategories.forEach(c => { ALL_CAT_LOOKUP[c.no] = `${c.no} ${c.cat}`; });
+    marineCategories.forEach(c => { ALL_CAT_LOOKUP[c.no] = `海${c.dispNo} ${c.cat}`; });
+
     function syncZoneSelectionUI() {
+      const toggleEl = document.getElementById("multiSelectToggle");
+      const toggleLabelEl = document.getElementById("multiToggleLabel");
+      const stepTitleEl = document.getElementById("m1StepTitle");
+
+      toggleEl.checked = isMultiSelectMode;
+      toggleLabelEl.classList.toggle("is-on", isMultiSelectMode);
+      stepTitleEl.textContent = isMultiSelectMode
+        ? "步驟 1：請點選您的國土功能分區分類（複選比較模式：可點選多個分區，再點一次取消）"
+        : "步驟 1：請點選您的國土功能分區分類（單選模式：點擊按鈕直接切換分區）";
+
       const groupsEl = document.getElementById("zoneGroups");
       groupsEl.querySelectorAll(".zone-btn").forEach(b => {
         b.classList.toggle("active", selectedZoneIds.includes(b.dataset.zone));
@@ -1762,32 +2270,86 @@
 
       const barEl = document.getElementById("selectedZonesBar");
       if (selectedZoneIds.length === 0) {
-        barEl.innerHTML = `<span style="color:var(--text-muted);">尚未選擇任何分區，請點選上方分區按鈕（可複選）。</span>`;
+        barEl.innerHTML = `<span style="color:var(--text-muted);">尚未選擇任何分區，請點選上方分區按鈕。</span>`;
       } else {
         const tagsHtml = selectedZoneIds.map(id => {
           const z = ZONE_LOOKUP[id];
           return `
             <span class="selected-zone-tag">
               ${escapeHtml(z ? z.label : id)}
-              <button type="button" data-remove-zone="${escapeHtml(id)}" title="移除此分區">×</button>
+              ${isMultiSelectMode ? `<button type="button" data-remove-zone="${escapeHtml(id)}" title="移除此分區">×</button>` : ""}
             </span>
           `;
         }).join("");
         barEl.innerHTML = `
-          <strong style="color:#1e3a8a;">已選分區（${selectedZoneIds.length} 個）：</strong>
+          <strong style="color:#1e3a8a;">目前檢視分區${isMultiSelectMode ? `（已複選 ${selectedZoneIds.length} 個）` : ""}：</strong>
           ${tagsHtml}
-          <button type="button" class="btn-ghost" id="clearZonesBtn" style="margin-left:auto; padding:3px 10px; font-size:0.82rem;">清除重選</button>
+          ${isMultiSelectMode ? `<button type="button" class="btn-ghost" id="clearZonesBtn" style="margin-left:auto; padding:3px 10px; font-size:0.82rem;">清除重選</button>` : ""}
         `;
       }
 
+      syncM1CatSelectOptions();
       renderFilterChips();
+    }
+
+    function syncM1CatSelectOptions() {
+      const selectEl = document.getElementById("m1CatSelect");
+      if (!selectEl) return;
+
+      const selectedZones = selectedZoneIds.map(id => ZONE_LOOKUP[id]).filter(Boolean);
+      const hasLandZones = selectedZones.some(z => z.table === "land");
+      const hasMarineZones = selectedZones.some(z => z.table === "marine");
+      const hasC23Only = !hasLandZones && selectedZoneIds.includes("城2-3");
+
+      const showLand = hasLandZones || hasC23Only || (!hasLandZones && !hasMarineZones);
+      const showMarine = hasMarineZones || (!hasLandZones && !hasMarineZones && !hasC23Only);
+
+      const landList = hasC23Only
+        ? landCategories.filter(c => c.gNo === 6 || c.gNo === 7 || c.no === "5-6")
+        : landCategories;
+
+      let defaultLabel = "全部使用項目（附表一 1-1～10-3／附表二 1～13）";
+      if (hasC23Only && !hasMarineZones) {
+        defaultLabel = "全部開發前可申請項目（城2-3：5-6、6-1～6-8、7-1～7-11）";
+      } else if (showLand && !showMarine) {
+        defaultLabel = "全部使用項目（附表一：陸域 1-1～10-3）";
+      } else if (!showLand && showMarine) {
+        defaultLabel = "全部使用項目（附表二：海域 1～13）";
+      }
+
+      const validValues = new Set([""]);
+      let html = `<option value="">${escapeHtml(defaultLabel)}</option>`;
+      if (showLand) {
+        html += `<optgroup label="${hasC23Only ? "城2-3 第七條第二項開發前可申請項目" : "附表一：陸域（國土保育／農業發展／城鄉發展地區）"}">`;
+        landList.forEach(c => {
+          validValues.add(c.no);
+          html += `<option value="${escapeHtml(c.no)}">${escapeHtml(c.no)} ${escapeHtml(c.cat)}（${escapeHtml(c.gName)}）</option>`;
+        });
+        html += `</optgroup>`;
+      }
+      if (showMarine) {
+        html += `<optgroup label="附表二：海域（海洋資源地區）">`;
+        marineCategories.forEach(c => {
+          validValues.add(c.no);
+          html += `<option value="${escapeHtml(c.no)}">海${escapeHtml(c.dispNo)} ${escapeHtml(c.cat)}</option>`;
+        });
+        html += `</optgroup>`;
+      }
+
+      if (m1CatFilter && !validValues.has(m1CatFilter)) {
+        m1CatFilter = "";
+      }
+      selectEl.innerHTML = html;
+      selectEl.value = m1CatFilter;
     }
 
     function renderFilterChips() {
       const tableZones = selectedZoneIds
         .map(id => ZONE_LOOKUP[id])
         .filter(z => z && z.table);
+      const hasC23Compare = tableZones.filter(z => z.table === "land").length === 0 && selectedZoneIds.includes("城2-3");
       const isMultiSameTable =
+        hasC23Compare ||
         tableZones.filter(z => z.table === "land").length >= 2 ||
         tableZones.filter(z => z.table === "marine").length >= 2;
 
@@ -1838,10 +2400,23 @@
         const btn = e.target.closest(".zone-btn");
         if (!btn) return;
         const id = btn.dataset.zone;
-        if (selectedZoneIds.includes(id)) {
-          selectedZoneIds = selectedZoneIds.filter(x => x !== id);
+        if (!isMultiSelectMode) {
+          selectedZoneIds = [id];
         } else {
-          selectedZoneIds = [...selectedZoneIds, id];
+          if (selectedZoneIds.includes(id)) {
+            selectedZoneIds = selectedZoneIds.filter(x => x !== id);
+          } else {
+            selectedZoneIds = [...selectedZoneIds, id];
+          }
+        }
+        syncZoneSelectionUI();
+        renderMode1();
+      });
+
+      document.getElementById("multiSelectToggle").addEventListener("change", (e) => {
+        isMultiSelectMode = e.target.checked;
+        if (!isMultiSelectMode && selectedZoneIds.length > 1) {
+          selectedZoneIds = [selectedZoneIds[0]];
         }
         syncZoneSelectionUI();
         renderMode1();
@@ -1871,17 +2446,28 @@
           ${marineCategories.map(c => `<option value="${escapeHtml(c.no)}">海${escapeHtml(c.dispNo)} ${escapeHtml(c.cat)}</option>`).join("")}
         </optgroup>
       `;
-      document.getElementById("m1CatSelect").insertAdjacentHTML("beforeend", catOptionsHtml);
       document.getElementById("m2CatSelect").insertAdjacentHTML("beforeend", catOptionsHtml);
 
       syncZoneSelectionUI();
     }
 
     // =========================================================================
-    // 6. Mode 1 渲染（依土地分區查容許使用：支援單選／複選／附表一與附表二）
+    // 6. Mode 1 渲染（依土地分區查容許使用：支援單選／複選／白話篩選／RWD卡片）
     // =========================================================================
     function renderTableSection(zones, dataset, tableTitle, q, isLandTable) {
       if (zones.length === 0) return "";
+
+      const rawQ = m1SearchQuery.trim();
+      const catAppliesToThisTable = !m1CatFilter || (isLandTable ? !m1CatFilter.startsWith("海") : m1CatFilter.startsWith("海"));
+      if (!catAppliesToThisTable) {
+        const catName = ALL_CAT_LOOKUP[m1CatFilter] || m1CatFilter;
+        return `
+          <div class="summary-banner">
+            <h2>${escapeHtml(tableTitle)}</h2>
+            <span style="font-size:0.85rem; color:var(--text-muted);">目前下拉選單限定於「${escapeHtml(catName)}」（屬另一附表項目），點「清除篩選」即可恢復顯示本表。</span>
+          </div>
+        `;
+      }
 
       // 若為單一分區
       if (zones.length === 1) {
@@ -1905,16 +2491,17 @@
           if (m1Filter === "consent" && info.type !== "consent") return false;
 
           if (m1CatFilter && row.no !== m1CatFilter) return false;
-          if (q) {
-            const hay = `${row.no} ${row.gName || ""} ${row.cat} ${row.sub} ${row.note}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
+          if (q && scoreRowMatch(row, q) === 0) return false;
           return true;
         });
 
+        if (q) {
+          filteredRows.sort((a, b) => scoreRowMatch(b, q) - scoreRowMatch(a, q));
+        }
+
         let html = `
           <div class="summary-banner">
-            <h2>${escapeHtml(tableTitle)}：${escapeHtml(zone.group)} － ${escapeHtml(zone.label)}</h2>
+            <h2>${escapeHtml(tableTitle)}：${escapeHtml(zone.group)} － ${escapeHtml(zone.label)} <span style="font-size:0.88rem; font-weight:600; color:#334155;">（目前顯示 ${filteredRows.length} 筆細目）</span></h2>
             <div class="summary-stats">
               <span class="stat-badge sym-exempt">免經同意 ●/❶：${exemptCount} 項</span>
               <span class="stat-badge sym-conditional">複合條件：${condCount} 項</span>
@@ -1926,12 +2513,12 @@
         `;
 
         if (filteredRows.length === 0) {
-          return html + `<div class="empty-state" style="margin-bottom:16px;">找不到符合篩選條件的使用項目，請調整關鍵字或篩選狀態。</div>`;
+          return html + `<div class="empty-state" style="margin-bottom:16px;">在此分區目前篩選條件下找不到符合「${escapeHtml(m1SearchQuery || "所選條件")}」的項目，可點「清除篩選」或切換至「全部（含 ╳ 禁止使用）」檢視。</div>`;
         }
 
         html += `
           <div class="table-wrap">
-            <table>
+            <table class="responsive-table">
               <thead>
                 <tr>
                   ${isLandTable ? `<th class="col-group">群組</th>` : ""}
@@ -1947,6 +2534,9 @@
                   const sym = row.vals[idx];
                   const info = classifySymbol(sym);
                   const starred = needsRemark(sym);
+                  const synBadge = isSynonymOnlyMatch(row, q)
+                    ? `<span class="syn-match-badge">白話對應：「${escapeHtml(rawQ)}」</span>`
+                    : "";
                   const noteHtml = row.note
                     ? (starred
                         ? `<span class="note-tag">※ 本欄（${escapeHtml(sym)}）須符合備註條件</span><div style="margin-top:4px;">${highlightText(row.note, q)}</div>`
@@ -1955,17 +2545,17 @@
 
                   return `
                     <tr>
-                      ${isLandTable ? `<td class="col-group">${row.gNo} ${escapeHtml(row.gName)}</td>` : ""}
-                      <td class="col-no">${escapeHtml(row.dispNo || row.no)}</td>
-                      <td class="col-cat">${highlightText(row.cat, q)}</td>
-                      <td class="col-sub">${highlightText(row.sub, q)}</td>
-                      <td class="col-status">
+                      ${isLandTable ? `<td class="col-group" data-label="群組">${row.gNo} ${escapeHtml(row.gName)}</td>` : ""}
+                      <td class="col-no" data-label="項次">${escapeHtml(row.dispNo || row.no)}</td>
+                      <td class="col-cat" data-label="使用項目">${highlightText(row.cat, q)}</td>
+                      <td class="col-sub" data-label="使用細目">${highlightText(row.sub, q)}${synBadge}</td>
+                      <td class="col-status" data-label="是否應經申請同意使用">
                         <div class="status-box">
                           <span class="sym-pill ${info.cssPill}">${escapeHtml(sym)}</span>
                           <span class="status-desc">${escapeHtml(info.label)}</span>
                         </div>
                       </td>
-                      <td class="col-note">${noteHtml}</td>
+                      <td class="col-note" data-label="備註">${noteHtml}</td>
                     </tr>
                   `;
                 }).join("")}
@@ -2003,32 +2593,34 @@
         if (m1Filter === "consent" && !hasConsent) return false;
 
         if (m1CatFilter && row.no !== m1CatFilter) return false;
-        if (q) {
-          const hay = `${row.no} ${row.gName || ""} ${row.cat} ${row.sub} ${row.note}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
+        if (q && scoreRowMatch(row, q) === 0) return false;
         return true;
       });
 
+      if (q) {
+        filteredRows.sort((a, b) => scoreRowMatch(b, q) - scoreRowMatch(a, q));
+      }
+
       const titleLabels = zones.map(z => z.label).join(" ＋ ");
+      const wideScrollClass = zones.length >= 3 ? "is-wide-scroll" : "";
       let html = `
         <div class="summary-banner">
-          <h2>${escapeHtml(tableTitle)} 複選比較（${zones.length} 個分區）：${escapeHtml(titleLabels)}</h2>
+          <h2>${escapeHtml(tableTitle)}（${zones.length} 欄對照）：${escapeHtml(titleLabels)} <span style="font-size:0.88rem; font-weight:600; color:#334155;">（目前顯示 ${filteredRows.length} 筆細目）</span></h2>
           <div class="summary-stats">
             <span class="stat-badge sym-exempt">全部皆可容許（交集）：${allAllowedCount} 項</span>
-            <span class="stat-badge sym-conditional">部分分區可容許：${partialAllowedCount} 項</span>
+            <span class="stat-badge sym-conditional">部分可容許：${partialAllowedCount} 項</span>
             <span class="stat-badge sym-forbidden">皆禁止 ╳：${allForbiddenCount} 項</span>
           </div>
         </div>
       `;
 
       if (filteredRows.length === 0) {
-        return html + `<div class="empty-state" style="margin-bottom:16px;">找不到符合篩選條件的使用項目，請調整關鍵字或篩選狀態。</div>`;
+        return html + `<div class="empty-state" style="margin-bottom:16px;">找不到符合篩選條件的使用項目，請調整關鍵字或點「清除篩選」。</div>`;
       }
 
       html += `
-        <div class="table-wrap">
-          <table>
+        <div class="table-wrap ${wideScrollClass}">
+          <table class="responsive-table">
             <thead>
               <tr>
                 ${isLandTable ? `<th class="col-group">群組</th>` : ""}
@@ -2060,6 +2652,9 @@
                   combinedBadge = `<span class="sym-pill sym-forbidden">皆禁止</span>`;
                 }
 
+                const synBadge = isSynonymOnlyMatch(row, q)
+                  ? `<span class="syn-match-badge">白話對應：「${escapeHtml(rawQ)}」</span>`
+                  : "";
                 const anyNeedRemark = infos.some(x => needsRemark(x.sym));
                 const noteHtml = row.note
                   ? (anyNeedRemark
@@ -2069,20 +2664,20 @@
 
                 return `
                   <tr>
-                    ${isLandTable ? `<td class="col-group">${row.gNo} ${escapeHtml(row.gName)}</td>` : ""}
-                    <td class="col-no">${escapeHtml(row.dispNo || row.no)}</td>
-                    <td class="col-cat">${highlightText(row.cat, q)}</td>
-                    <td class="col-sub">${highlightText(row.sub, q)}</td>
-                    <td class="col-combined">${combinedBadge}</td>
+                    ${isLandTable ? `<td class="col-group" data-label="群組">${row.gNo} ${escapeHtml(row.gName)}</td>` : ""}
+                    <td class="col-no" data-label="項次">${escapeHtml(row.dispNo || row.no)}</td>
+                    <td class="col-cat" data-label="使用項目">${highlightText(row.cat, q)}</td>
+                    <td class="col-sub" data-label="使用細目">${highlightText(row.sub, q)}${synBadge}</td>
+                    <td class="col-combined" data-label="綜合判定">${combinedBadge}</td>
                     ${infos.map(x => `
-                      <td class="col-zone-multi">
+                      <td class="col-zone-multi" data-label="${escapeHtml(x.zone.label)}">
                         <div class="status-box">
                           <span class="sym-pill ${x.info.cssPill}">${escapeHtml(x.sym)}</span>
                           <span class="status-desc">${escapeHtml(x.info.shortLabel)}</span>
                         </div>
                       </td>
                     `).join("")}
-                    <td class="col-note">${noteHtml}</td>
+                    <td class="col-note" data-label="備註">${noteHtml}</td>
                   </tr>
                 `;
               }).join("")}
@@ -2096,7 +2691,7 @@
     function renderMode1() {
       const output = document.getElementById("m1Output");
       if (selectedZoneIds.length === 0) {
-        output.innerHTML = `<div class="empty-state">請在上方點選一個或多個國土功能分區分類（若土地跨越多個分區，可同時複選）。</div>`;
+        output.innerHTML = `<div class="empty-state">請在上方點選一個國土功能分區分類（若土地跨越多個分區，可勾選右上角「開啟複選比較」）。</div>`;
         return;
       }
 
@@ -2107,66 +2702,132 @@
 
       let noticesHtml = "";
       specialZones.forEach(z => {
+        let extraBtns = "";
+        if (z.id === "城2-2") {
+          extraBtns = `
+            <div class="inline-switch-row no-print">
+              <button type="button" class="inline-switch-btn" data-quick-zones="農2">檢視計畫外平地（比照農2）→</button>
+              <button type="button" class="inline-switch-btn" data-quick-zones="農3">檢視計畫外山坡地（比照農3）→</button>
+              <button type="button" class="inline-switch-btn" data-quick-zones="農2,農3">並列比對「農2 ＋ 農3」→</button>
+            </div>
+          `;
+        } else if (z.id === "城2-3" && landZones.length > 0) {
+          extraBtns = `
+            <div class="inline-switch-row no-print">
+              <button type="button" class="inline-switch-btn" data-quick-zones="城2-3">單獨檢視「城2-3 開發前可申請項目對照表」→</button>
+            </div>
+          `;
+        }
         noticesHtml += `
           <div class="special-notice">
             <h3>${escapeHtml(z.group)} － ${escapeHtml(z.label)}</h3>
             <p>${escapeHtml(z.special)}</p>
+            ${extraBtns}
           </div>
         `;
       });
 
       [...landZones, ...marineZones].filter(z => z.ruleNote).forEach(z => {
-        noticesHtml += `<div class="rule-note"><strong>${escapeHtml(z.label)} 條文提醒：</strong>\n${escapeHtml(z.ruleNote)}</div>`;
+        const needsArt5Switch = ["農4非", "農4原", "城2-1", "城3"].includes(z.id);
+        const switchBtn = needsArt5Switch
+          ? `<div class="inline-switch-row no-print"><button type="button" class="inline-switch-btn" data-quick-zones="農2,農3">非屬原鄉村區／工業區／特定專用區？點此並列比對「農2（平地）＋ 農3（山坡地）」→</button></div>`
+          : "";
+        noticesHtml += `<div class="rule-note"><strong>${escapeHtml(z.label)} 條文提醒：</strong>\n${escapeHtml(z.ruleNote)}${switchBtn}</div>`;
       });
 
+      if ((landZones.length > 0 || selectedZoneIds.includes("城2-3")) && marineZones.length > 0) {
+        noticesHtml += `<div class="rule-note"><strong>陸域與海域分區同時檢視提醒：</strong>下方分別列出「附表一（陸域部分）」與「附表二（海洋資源地區）」之容許使用表，兩表係依各自適用範圍獨立統計與對照。</div>`;
+      }
+
       const q = m1SearchQuery.trim().toLowerCase();
-      const landHtml = renderTableSection(landZones, OFFICIAL_LAND_DATA, "附表一（陸域部分）", q, true);
+      let landHtml = renderTableSection(landZones, OFFICIAL_LAND_DATA, "附表一（陸域部分）", q, true);
+
+      // 若單獨檢視「城2-3」（未同時混選其他附表一陸域分區），自動展開第 7 條第 2 項開發前可申請之容許項目對照表
+      if (landZones.length === 0 && selectedZoneIds.includes("城2-3")) {
+        const c23Dataset = OFFICIAL_LAND_DATA.filter(r => r.gNo === 6 || r.gNo === 7 || r.no === "5-6");
+        const c23CompareZones = [
+          { id: "農2", label: "非山坡地（比照農2）", activeIdx: 3 },
+          { id: "農3", label: "山坡地（比照農3）", activeIdx: 4 }
+        ];
+        landHtml = renderTableSection(c23CompareZones, c23Dataset, "城2-3 開發前過渡期可申請項目（第7條第2項：5-6、6-1～6-8、7-1～7-11）", q, true);
+      }
+
       const marineHtml = renderTableSection(marineZones, MARINE_DATA, "附表二（海洋資源地區）", q, false);
 
       output.innerHTML = noticesHtml + landHtml + marineHtml;
     }
 
     // =========================================================================
-    // 7. Mode 2 渲染（依使用項目查適用分區：支援附表一與附表二）
+    // 7. Mode 2 渲染（依使用項目查適用分區：支援白話詞庫、相關度排序與防鎖死提示）
     // =========================================================================
     function renderMode2() {
       const output = document.getElementById("m2Output");
+      const activeCatBar = document.getElementById("m2ActiveCatBar");
       const q = m2SearchQuery.trim().toLowerCase();
       const showForbidden = document.getElementById("m2ShowForbidden").checked;
       const showSpecial = document.getElementById("m2ShowSpecial").checked;
+
+      if (m2CatFilter) {
+        const catName = ALL_CAT_LOOKUP[m2CatFilter] || m2CatFilter;
+        activeCatBar.innerHTML = `
+          <div class="active-cat-pill">
+            <span>目前限定項目範圍：${escapeHtml(catName)}</span>
+            <button type="button" id="m2UnlockCatBtn">× 解除限定（改搜全部項目）</button>
+          </div>
+        `;
+      } else {
+        activeCatBar.innerHTML = "";
+      }
 
       if (!q && !m2CatFilter) {
         output.innerHTML = `
           <div class="empty-state">
             請在上方從「使用項目」下拉選單中選擇，<br/>
-            或輸入想做的細目／關鍵字（如「住宅」、「民宿」、「露營」、「太陽能」、「特定工業」、「風力發電」），系統將列出可使用的陸域／海域功能分區、是否應經申請同意使用及完整備註。
+            或直接輸入日常白話／細目關鍵字（如「餐廳」、「咖啡廳」、「超商」、「倉庫」、「工廠」、「魚塭」、「養雞」、「宮廟」、「診所」、「長照」、「露營」、「太陽能」），<br/>
+            系統將自動對應法規項目，列出可使用的功能分區、是否應經申請同意使用及完整備註。
           </div>
         `;
         return;
       }
 
       const allItems = [
-        ...OFFICIAL_LAND_DATA.map(r => ({ ...r, tableType: "land" })),
-        ...MARINE_DATA.map(r => ({ ...r, tableType: "marine" }))
+        ...OFFICIAL_LAND_DATA.map((r, i) => ({ ...r, tableType: "land", origIdx: i })),
+        ...MARINE_DATA.map((r, i) => ({ ...r, tableType: "marine", origIdx: 1000 + i }))
       ];
 
-      const matched = allItems.filter(row => {
-        if (m2CatFilter && row.no !== m2CatFilter) return false;
-        if (q) {
-          let alias = "";
-          if (row.cat.includes("再生能源") || row.sub.includes("太陽能")) alias += " 光電 太陽光電 太陽能板 太陽能發電 再生能源";
-          if (row.sub.includes("無動力飛行")) alias += " 滑翔 飛行傘";
-          if (row.sub.includes("露營")) alias += " 露營區 露營場";
-          if (row.sub.includes("船舶")) alias += " 船泊";
-          if (row.cat.includes("漁業")) alias += " 漁業";
-          const hay = `${row.no} ${row.dispNo || ""} ${row.gName || ""} ${row.cat} ${row.sub} ${row.note}${alias}`.toLowerCase();
-          if (!hay.includes(q)) return false;
+      const scored = [];
+      allItems.forEach(row => {
+        if (m2CatFilter && row.no !== m2CatFilter) return;
+        const score = q ? scoreRowMatch(row, q) : 1;
+        if (score > 0) {
+          scored.push({ row, score });
         }
-        return true;
       });
 
+      // 若有關鍵字，將最核心符合的主項目排在附屬項目之前
+      if (q) {
+        scored.sort((a, b) => (b.score - a.score) || (a.row.origIdx - b.row.origIdx));
+      }
+      const matched = scored.map(x => x.row);
+
       if (matched.length === 0) {
-        output.innerHTML = `<div class="empty-state">查無符合「${escapeHtml(m2SearchQuery)}」的使用項目，請嘗試其他關鍵字或從下拉選單選取。</div>`;
+        if (m2CatFilter && q) {
+          const globalHits = allItems.filter(r => scoreRowMatch(r, q) > 0);
+          const catName = ALL_CAT_LOOKUP[m2CatFilter] || m2CatFilter;
+          if (globalHits.length > 0) {
+            output.innerHTML = `
+              <div class="empty-state">
+                <div>在目前限定的「<strong>${escapeHtml(catName)}</strong>」中沒有符合「<strong>${escapeHtml(m2SearchQuery)}</strong>」的細目，</div>
+                <div style="margin-top:4px; color:#1e3a8a; font-weight:700;">但在全部使用項目中共有 ${globalHits.length} 筆符合結果！</div>
+                <button type="button" class="btn-primary-action" id="m2SearchGlobalBtn">
+                  解除項目限定，顯示全部「${escapeHtml(m2SearchQuery)}」結果（共 ${globalHits.length} 筆）
+                </button>
+              </div>
+            `;
+            return;
+          }
+        }
+        output.innerHTML = `<div class="empty-state">查無符合「<strong>${escapeHtml(m2SearchQuery)}</strong>」的使用項目。<br/><span style="font-size:0.86rem;">建議改用較簡短的日常詞彙（例如：餐廳、超商、工廠、倉庫、農舍、露營、太陽能），或直接點選上方「常用查詢」標籤與左側「使用項目」下拉選單瀏覽。</span></div>`;
         return;
       }
 
@@ -2242,11 +2903,14 @@
         const catBadge = isLand
           ? `附表一・${escapeHtml(row.gName)}｜項次 ${escapeHtml(row.no)}：${highlightText(row.cat, q)}`
           : `附表二・海洋資源地區｜項次 ${escapeHtml(row.dispNo)}：${highlightText(row.cat, q)}`;
+        const synBadge = isSynonymOnlyMatch(row, q)
+          ? `<span class="syn-match-badge">白話對應：「${escapeHtml(m2SearchQuery.trim())}」</span>`
+          : "";
 
         return `
           <div class="use-result-card">
             <div class="use-result-header">
-              <div class="use-result-title">${highlightText(row.sub, q)}</div>
+              <div class="use-result-title">${highlightText(row.sub, q)}${synBadge}</div>
               <div class="use-result-cat">${catBadge}</div>
             </div>
             ${zoneCards
@@ -2270,6 +2934,17 @@
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
         document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === btn.dataset.tab));
       });
+    });
+
+    document.getElementById("m1Output").addEventListener("click", (e) => {
+      const quickBtn = e.target.closest("[data-quick-zones]");
+      if (!quickBtn) return;
+      const ids = quickBtn.dataset.quickZones.split(",").filter(Boolean);
+      if (ids.length === 0) return;
+      isMultiSelectMode = ids.length >= 2;
+      selectedZoneIds = ids;
+      syncZoneSelectionUI();
+      renderMode1();
     });
 
     document.getElementById("m1FilterChips").addEventListener("click", (e) => {
@@ -2327,6 +3002,22 @@
       renderMode2();
     });
 
+    document.getElementById("m2ActiveCatBar").addEventListener("click", (e) => {
+      if (e.target.id === "m2UnlockCatBtn") {
+        m2CatFilter = "";
+        document.getElementById("m2CatSelect").value = "";
+        renderMode2();
+      }
+    });
+
+    document.getElementById("m2Output").addEventListener("click", (e) => {
+      if (e.target.id === "m2SearchGlobalBtn") {
+        m2CatFilter = "";
+        document.getElementById("m2CatSelect").value = "";
+        renderMode2();
+      }
+    });
+
     document.getElementById("m2QuickTags").addEventListener("click", (e) => {
       const btn = e.target.closest(".quick-tag");
       if (!btn) return;
@@ -2347,6 +3038,15 @@
 
     document.getElementById("m2ShowForbidden").addEventListener("change", renderMode2);
     document.getElementById("m2ShowSpecial").addEventListener("change", renderMode2);
+
+    // 回到頂端按鈕
+    const backToTopBtn = document.getElementById("backToTopBtn");
+    window.addEventListener("scroll", () => {
+      backToTopBtn.classList.toggle("visible", window.scrollY > 360);
+    }, { passive: true });
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 
     // 啟動初始化
     initSelectors();
