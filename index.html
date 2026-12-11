@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>國土計畫土地使用管制規則（113年11月）容許使用查詢小程式</title>
+  <title>國土計畫土地使用管制規則（113年11月）容許使用查詢小程式｜南投縣申辦窗口指引版</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -36,6 +36,10 @@
       --slate-text: #475569;
       --slate-border: #cbd5e1;
 
+      --teal-bg: #f0fdfa;
+      --teal-text: #115e59;
+      --teal-border: #99f6e4;
+
       --radius: 10px;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
     }
@@ -50,6 +54,10 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
+    }
+
+    body.modal-open {
+      overflow: hidden;
     }
 
     .container {
@@ -67,17 +75,40 @@
       margin-bottom: 14px;
     }
 
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
     header h1 {
-      margin: 0 0 6px;
-      font-size: 1.42rem;
+      margin: 0;
+      font-size: 1.4rem;
       font-weight: 700;
       letter-spacing: 0.02em;
     }
 
+    .edition-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
     header p {
       margin: 0;
-      font-size: 0.92rem;
-      opacity: 0.92;
+      font-size: 0.91rem;
+      opacity: 0.93;
     }
 
     .disclaimer-banner {
@@ -413,7 +444,7 @@
       background: rgba(255, 255, 255, 0.4);
     }
 
-    /* Official Lookup Helper (方案 A) */
+    /* Official Lookup Helper */
     .lookup-helper {
       background: #f0f9ff;
       border: 1px solid #bae6fd;
@@ -685,17 +716,17 @@
     }
 
     .col-cat {
-      width: 15%;
+      width: 14%;
       font-weight: 700;
     }
 
     .col-sub {
-      width: 18%;
+      width: 20%;
       font-weight: 600;
     }
 
     .col-status {
-      width: 24%;
+      width: 23%;
     }
 
     .col-zone-multi {
@@ -712,6 +743,75 @@
       color: #334155;
       white-space: pre-line;
       word-break: break-word;
+    }
+
+    /* Clickable Sub-item Trigger */
+    .sub-detail-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      width: 100%;
+      padding: 4px 6px;
+      margin: -4px -6px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: transparent;
+      text-align: left;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: 700;
+      color: #0f172a;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .sub-detail-btn:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+    }
+
+    .sub-detail-btn:hover .sub-guide-pill {
+      background: #1d4ed8;
+      color: #fff;
+      border-color: #1d4ed8;
+    }
+
+    .sub-guide-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--teal-bg);
+      color: var(--teal-text);
+      border: 1px solid var(--teal-border);
+      font-size: 0.76rem;
+      font-weight: 700;
+      transition: all 0.14s ease;
+    }
+
+    .card-guide-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--teal-bg);
+      color: var(--teal-text);
+      border: 1px solid #5eead4;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+
+    .card-guide-btn:hover {
+      background: #0f766e;
+      color: #fff;
+      border-color: #0f766e;
     }
 
     .status-box {
@@ -780,17 +880,35 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       gap: 8px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
       margin-bottom: 12px;
     }
 
-    .use-result-title {
+    .use-result-title-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      font-family: inherit;
       font-size: 1.06rem;
       font-weight: 700;
       color: #0f172a;
+      cursor: pointer;
+    }
+
+    .use-result-title-btn:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .use-result-header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
     .use-result-cat {
@@ -918,7 +1036,6 @@
       border-radius: 2px;
     }
 
-    /* Mode 2 Category Lock Pill & Unlock Prompt */
     .active-cat-pill {
       display: inline-flex;
       align-items: center;
@@ -1037,9 +1154,326 @@
       background: #1e3a8a;
     }
 
+    /* =====================================================================
+       Detail Modal (南投縣目的事業主管機關與申辦文件指引彈窗)
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 860px;
+      max-height: 90vh;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: modalSlideIn 0.18s ease-out;
+    }
+
+    @keyframes modalSlideIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, #0f4c81 0%, #0f766e 100%);
+      color: #fff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .modal-header-title h2 {
+      margin: 0 0 4px;
+      font-size: 1.2rem;
+      line-height: 1.35;
+    }
+
+    .modal-header-meta {
+      font-size: 0.84rem;
+      opacity: 0.92;
+    }
+
+    .modal-close-btn {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close-btn:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .modal-body {
+      padding: 18px 20px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .modal-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .modal-section {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #fff;
+    }
+
+    .modal-section.is-highlight {
+      border-color: #99f6e4;
+      background: #f7fffe;
+    }
+
+    .modal-section.is-landuse {
+      border-color: #bfdbfe;
+      background: #f8fbff;
+    }
+
+    .modal-section.is-warning {
+      border-color: #fcd34d;
+      background: #fffbeb;
+    }
+
+    .modal-section-title {
+      margin: 0 0 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .section-step-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: #0f766e;
+      color: #fff;
+    }
+
+    .section-step-tag.is-blue {
+      background: #1d4ed8;
+    }
+
+    .section-step-tag.is-slate {
+      background: #475569;
+    }
+
+    .agency-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: #fff;
+      margin-bottom: 10px;
+    }
+
+    .agency-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .agency-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .agency-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f4c81;
+    }
+
+    .agency-role-tag {
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .agency-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 6px 14px;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+
+    .agency-info-item strong {
+      color: #0f172a;
+    }
+
+    .agency-info-item a {
+      color: #1d4ed8;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .agency-info-item a:hover {
+      text-decoration: underline;
+    }
+
+    .agency-duty {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px dashed #e2e8f0;
+      font-size: 0.85rem;
+      color: #475569;
+    }
+
+    .flow-banner {
+      border-radius: 8px;
+      padding: 10px 13px;
+      font-size: 0.87rem;
+      line-height: 1.6;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+    }
+
+    .flow-banner.is-consent {
+      background: #fff7ed;
+      border-color: #fed7aa;
+      color: #9a3412;
+    }
+
+    .flow-banner.is-exempt {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+
+    .flow-banner.is-forbidden {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+
+    .doc-list {
+      margin: 6px 0 0;
+      padding-left: 20px;
+      font-size: 0.88rem;
+      color: #1e293b;
+      line-height: 1.65;
+    }
+
+    .doc-list li {
+      margin-bottom: 4px;
+    }
+
+    .doc-subhead {
+      margin: 10px 0 4px;
+      font-size: 0.89rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .doc-subhead:first-of-type {
+      margin-top: 2px;
+    }
+
+    .attach-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .attach-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .modal-disclaimer {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      border-left: 5px solid #d97706;
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 0.84rem;
+      color: #78350f;
+      line-height: 1.65;
+    }
+
+    .modal-zone-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .modal-zone-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
     @media (max-width: 768px) {
       header h1 {
-        font-size: 1.18rem;
+        font-size: 1.15rem;
       }
 
       .table-wrap,
@@ -1100,11 +1534,53 @@
         padding: 9px 13px;
         font-size: 0.84rem;
       }
+
+      .modal-backdrop {
+        padding: 8px;
+      }
+
+      .modal-dialog {
+        max-height: 94vh;
+      }
+
+      .modal-header {
+        padding: 13px 14px;
+      }
+
+      .modal-body {
+        padding: 13px 14px 18px;
+      }
     }
 
     @media print {
       body { background: #fff; }
-      .tabs, .controls-bar, .quick-tags, .btn-ghost, .no-print, .back-to-top, .multi-toggle { display: none !important; }
+      body.printing-modal .container,
+      body.printing-modal .back-to-top { display: none !important; }
+      body.printing-modal .modal-backdrop {
+        position: static !important;
+        background: none !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      body.printing-modal .modal-dialog {
+        max-width: none !important;
+        max-height: none !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      body.printing-modal .modal-body {
+        overflow: visible !important;
+        padding: 12px 0 !important;
+      }
+      body.printing-modal .modal-close-btn,
+      body.printing-modal .modal-footer { display: none !important; }
+      body.printing-modal .modal-header {
+        background: #0f4c81 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .tabs, .controls-bar, .quick-tags, .btn-ghost, .no-print, .back-to-top, .multi-toggle, .sub-guide-pill, .card-guide-btn { display: none !important; }
       header { background: #1e3a8a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .table-wrap, .table-wrap.is-wide-scroll { max-height: none !important; overflow: visible !important; }
       .responsive-table { display: table !important; }
@@ -1119,12 +1595,15 @@
 <body>
   <div class="container">
     <header>
-      <h1>國土計畫土地使用管制規則（113年11月）容許使用查詢小程式</h1>
-      <p>依據《國土計畫土地使用管制規則》附表一（陸域部分：73 項次）及附表二（海洋資源地區：13 項次）建置</p>
+      <div class="header-top-row">
+        <h1>國土計畫土地使用管制規則（113年11月）容許使用查詢小程式</h1>
+        <span class="edition-badge">南投縣・目的事業主管機關申辦窗口指引版</span>
+      </div>
+      <p>依據《國土計畫土地使用管制規則》附表一（陸域 73 項次）及附表二（海域 13 項次）建置｜<strong>點選任一使用細目即可查看南投縣對應主管機關、電話地址與應備資料</strong></p>
     </header>
 
     <div class="disclaimer-banner">
-      ※本系統係依據目前公開之《國土計畫土地使用管制規則（草案）》及相關容許使用情形表建置。因國土計畫法尚未正式施行，相關法規與管制內容仍可能調整，本查詢結果僅供參考，實際土地使用規定請以內政部國土管理署及各縣市政府最終正式公告為準。
+      ※本系統係依據目前公開之《國土計畫土地使用管制規則（草案）》及相關容許使用情形表建置。因國土計畫法尚未正式施行，相關法規與管制內容仍可能調整，本查詢結果僅供參考，實際土地使用規定請以內政部國土管理署及各縣市政府最終正式公告為準。另，各使用細目之目的事業主管機關窗口、聯絡方式及應備文件亦請以各該目的事業主管機關最新公告為主。
     </div>
 
     <div class="legend">
@@ -1147,12 +1626,13 @@
     </div>
 
     <details class="plain-guide" open>
-      <summary>民眾必讀白話說明：什麼是「依第三條第一項規定註記之○○用地」？（點此收合／展開）</summary>
+      <summary>民眾必讀白話說明：用地註記、申請流程與南投縣目的事業主管機關查詢方式（點此收合／展開）</summary>
       <div class="plain-guide-body">
         <ul>
           <li><strong>「依第三條第一項規定註記之○○用地」＝ 您土地謄本上「原本舊制編定的用地類別」</strong>（例如：原本就是甲／乙／丙／丁種建築用地、農牧用地、林業用地、遊憩用地等）。</li>
           <li><strong>看到綠底數字圈 <span class="sym-pill sym-exempt" style="padding:0 5px;font-size:0.8rem;">❶</span> 或複合 <span class="sym-pill sym-conditional" style="padding:0 5px;font-size:0.8rem;">❶/②</span> 請務必看右邊「備註」</strong>：例如「農1」的住宅標示 <code>❶/②</code>，意思是<strong>原本就是甲／乙／丙建（❶）才可免經同意蓋住宅、原本是丁建（②）應經申請同意</strong>；若您原本是「農牧用地」，兩者皆不符合，其實<strong>禁止蓋一般住宅</strong>（僅能依 1-11 規定看是否符合農舍條件）。</li>
           <li><strong>「免經申請同意使用（●／❶）」≠ 免辦建照或目的事業許可</strong>：此處僅指免向「國土計畫主管機關」申請使用同意；若涉及建築行為、農業設施、露營場、水土保持或特定工廠等，仍須依《建築法》、農業發展條例等各目的事業主管法令申辦（第 4 條），且各縣市政府得另定因地制宜管制規定。</li>
+          <li><strong>如何查「要找哪個單位申請、帶什麼資料」？</strong>在下方任一查詢結果中，直接<strong>點選「使用細目」或「申辦窗口與文件 ▸」按鈕</strong>，即可展開<strong>南投縣政府對應局處（含承辦科別、電話、分機、地址）、國土計畫主管機關窗口、中央主管機關及應備書件參考清單</strong>！</li>
         </ul>
       </div>
     </details>
@@ -1161,13 +1641,13 @@
       <button class="tab-btn active" data-tab="mode1">
         <div>
           1. 依「土地分區」查容許使用
-          <small>點選國土功能分區（支援複選），列出可做的使用項目、同意需求與備註</small>
+          <small>點選國土功能分區（支援複選），列出可做的使用項目、同意需求、備註與南投縣申辦窗口</small>
         </div>
       </button>
       <button class="tab-btn" data-tab="mode2">
         <div>
           2. 依「使用項目」查適用分區
-          <small>選擇使用項目或輸入細目／關鍵字，列出符合的陸域／海域分區、同意需求與備註</small>
+          <small>選擇使用項目或輸入細目／關鍵字，列出符合分區、備註並點擊查南投縣目的事業主管機關</small>
         </div>
       </button>
     </div>
@@ -1271,6 +1751,27 @@
 
   <button id="backToTopBtn" class="back-to-top" type="button" title="回到頁面上方重選分區或搜尋">↑ 回到頂端</button>
 
+  <!-- Detail Modal: 南投縣目的事業主管機關與應備資料指引 -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-header-title">
+          <h2 id="modalTitle">使用細目申辦指引</h2>
+          <div id="modalMeta" class="modal-header-meta"></div>
+        </div>
+        <button id="modalCloseTopBtn" class="modal-close-btn" type="button" aria-label="關閉視窗">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <span style="font-size:0.81rem; color:var(--text-muted);">提示：點擊電話可直接撥號（手機）、點擊地址可開啟地圖，或按「列印本申辦指引」帶去洽公。</span>
+        <div style="display:flex; gap:8px;">
+          <button id="modalPrintBtn" class="btn-ghost" type="button" style="font-weight:700; color:#0f4c81; border-color:#93c5fd;">列印本申辦指引 / 存成 PDF</button>
+          <button id="modalCloseBottomBtn" class="btn-ghost" type="button">關閉視窗</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // 1. 分區定義 (Zone Metadata - 113年11月版)
@@ -1344,9 +1845,9 @@
     }));
 
     // =========================================================================
-    // 2. 附表一（陸域部分：群組 1～10，項次 1-1～10-3，共 73 項次）
+    // 2. 附表一（陸域部分：群組 1～10，項次 1-1～10-3，共 73 項次、265 細目）
     // vals 順序: [國1, 國2, 農1, 農2, 農3, 農4非, 農4原, 城2-1, 城3]
-    // 符號規範: ●, ❶, ❷, ○, ①, ②, ③, ╳, 以及複合 "❶/○", "❶/②", "❶/③", "①/②", "①/○", "❷/○"
+    // 符號規範: ●, ❶, ❷, ○, ①, ②, ③, ╳, 以及複合 "❶/○", "❶/②", "❶/③", "❷/○", "❶/❷/○"
     // =========================================================================
     const LAND_DATA = [
       // 1 農業
@@ -1750,11 +2251,10 @@
       { gNo: 10, gName: "其他", no: "10-3", cat: "隔離綠帶", sub: "隔離設施", vals: ["❶","❶","❶","❶","❶","❶","❶","❶","❶"], note: "❶：限於依本規則及國土計畫使用許可審議規則核准使用計畫所設置，或符合目的事業法令規定者。" }
     ];
 
-    // 過濾掉輔助別名項目（只保留113年11月正式表格中的列）
-    const OFFICIAL_LAND_DATA = LAND_DATA.filter(r => !r.deprecated);
+    const OFFICIAL_LAND_DATA = LAND_DATA;
 
     // =========================================================================
-    // 3. 附表二（海洋資源地區容許使用情形表，項次 1～13）
+    // 3. 附表二（海洋資源地區容許使用情形表，項次 1～13，44 細目）
     // vals 順序: [海1-1, 海1-2, 海1-3, 海2, 海3]
     // =========================================================================
     const MARINE_DATA = [
@@ -1814,6 +2314,19 @@
       { no: "海12", dispNo: "12", cat: "國防使用", sub: "軍事用海及其設施", vals: ["○","○","依計畫","○","○"], note: "" },
       { no: "海13", dispNo: "13", cat: "原住民族傳統海域使用", sub: "原住民族傳統海域使用", vals: ["○","○","依計畫","○","○"], note: "" }
     ];
+
+    // 為每一筆細目建立唯一索引，供點擊彈窗查詢使用
+    const ROW_BY_ID = {};
+    OFFICIAL_LAND_DATA.forEach((r, i) => {
+      r._rowId = `L${i}`;
+      r._tableType = "land";
+      ROW_BY_ID[r._rowId] = r;
+    });
+    MARINE_DATA.forEach((r, i) => {
+      r._rowId = `M${i}`;
+      r._tableType = "marine";
+      ROW_BY_ID[r._rowId] = r;
+    });
 
     // =========================================================================
     // 4. 符號解析與工具函式
@@ -1948,14 +2461,14 @@
     const ITEM_SYNONYMS_BY_NO = {
       "1-2": "造林 種樹 林業 森林經營",
       "1-4": "森林遊樂區 國家森林遊樂區",
-      "1-5": "種菜 種田 種稻 種果樹 果園 稻田 菜園 耕作 農耕 牧草 務農",
+      "1-5": "種菜 種田 種稻 種果樹 果園 稻田 菜園 耕作 農耕 牧草 務農 茶園 檳榔園 花卉 蔬菜 旱田 水田",
       "1-6": "灌溉 水圳 農田排水 溝渠",
       "1-8": "魚塭 養魚 養蝦 養蛤 養牡蠣 養殖池 水產養殖 漁產",
       "1-9": "牧場 畜牧場",
       "1-11": "農地蓋房子 農民住宅 自建農舍",
       "1-12": "休閒農場 觀光果園 體驗農場 農莊 市民農園",
       "1-14": "寵物殯葬 寵物墓園 寵物火化 寵物塔位 毛小孩紀念",
-      "2-2": "超商 便利商店 7-11 全家 商店 店面 門市 超市 賣場 百貨 雜貨店 購物 買賣 零售店",
+      "2-2": "超商 便利商店 7-11 全家 商店 店面 門市 超市 賣場 百貨 雜貨店 購物 買賣 零售店 檳榔攤 傳統市場 菜市場 攤販",
       "2-3": "批發場 大盤商 中盤商",
       "2-4": "倉庫 貨倉 物流 物流中心 儲藏室 囤貨 冷凍庫 冷鏈倉儲",
       "2-7": "餐廳 咖啡廳 咖啡店 小吃 小吃店 飲食店 飲料店 手搖飲 早餐店 便當店 食堂 火鍋 燒烤 美食",
@@ -1991,10 +2504,9 @@
     function getSubSynonyms(row) {
       let s = ITEM_SYNONYMS_BY_NO[row.no] || "";
       const sub = row.sub;
-      // 1 農業細目
       if (row.no === "1-4" && sub.includes("住宿")) s += " 林間小木屋 森林山莊";
       if (sub === "農作生產設施") s += " 溫室 網室 菇舍 育苗場";
-      if (sub === "農作管理設施") s += " 資材室 農業資材室 農機具室 曬場 管理室 農路";
+      if (sub === "農作管理設施") s += " 資材室 農業資材室 農機具室 曬場 管理室 農路 工寮 農具間 看守小屋";
       if (sub === "農作加工設施") s += " 碾米廠 烘乾機 農產加工 製茶廠";
       if (sub === "農作集運設施" || sub === "農產品製儲銷設施") s += " 集貨場 冷藏庫 冷凍庫 包裝場";
       if (sub === "農產品批發市場") s += " 果菜市場 拍賣市場";
@@ -2005,7 +2517,6 @@
       if (row.no === "1-11" && sub === "民宿") s += " 農舍民宿 鄉村民宿";
       if (sub.includes("動物保護、收容")) s += " 流浪動物 收容所 動物之家 狗園";
       if (sub.includes("寵物繁殖")) s += " 狗場 貓舍 寵物店 寵物旅館 寵物寄宿 寵物美容 訓犬";
-      // 2 住商細目
       if (row.no === "2-1" && sub === "住宅") s += " 蓋房子 住家 自住 自宅 透天 集合住宅 公寓 大樓 建案";
       if (row.no === "2-1" && sub === "民宿") s += " 旅宿 包棟民宿 青年旅館";
       if (sub === "事務所") s += " 辦公室 公司行號 企業社 服務處 代書 地政士 會計師 律師 建築師 工作室";
@@ -2015,7 +2526,6 @@
       if (sub === "健身服務設施") s += " 健身房 運動中心 瑜珈 體適能 重訓";
       if (sub === "娛樂服務設施") s += " KTV 卡拉OK 網咖 電子遊戲場 遊藝場 桌遊 撞球場 保齡球館 釣蝦場";
       if (sub === "特種服務設施" || sub === "特種零售設施") s += " 八大 八大行業 酒店 舞廳 夜店 三溫暖 視聽歌唱 特種營業";
-      // 3 觀光細目
       if (sub.includes("兒童或青少年")) s += " 兒童遊戲場 親子公園 遊樂場";
       if (sub === "球場" || sub.includes("運動場")) s += " 籃球場 棒球場 網球場 羽球場 足球場 壘球場 排球場 匹克球 桌球 體育館";
       if (sub.includes("游泳池")) s += " 泳池 戲水池";
@@ -2029,19 +2539,16 @@
       if (sub.includes("涼亭、公廁")) s += " 公廁 廁所 遊客中心 觀景台";
       if (sub === "山屋") s += " 登山山屋 避難山屋";
       if (sub.includes("船舶")) s += " 船泊 船隻加油";
-      // 5 工業細目
       if (row.no === "5-3" && sub === "廠房或相關生產設施") s += " 工廠 廠房 加工廠 製造業 工業廠房 低污染工廠 生產線";
       if (sub.includes("汽車修理")) s += " 修車廠 保養廠 汽修 機車行 車行 輪胎行 鈑金 烤漆";
       if (sub === "企業營運總部") s += " 總公司 企業總部 營運總部";
       if (row.no === "5-3" && sub.includes("倉儲")) s += " 倉庫 貨倉 物流 儲藏";
-      // 6 維生公設細目
       if (sub.includes("道路與公路")) s += " 公路 馬路 國道 省道";
       if (sub.includes("鐵路")) s += " 台鐵 高鐵 火車站";
       if (sub.includes("大眾捷運")) s += " 捷運 輕軌 捷運站";
       if (sub.includes("機場") || sub === "飛行場") s += " 機場 停機坪 直升機";
       if (row.no === "6-4" && sub.includes("營業場所")) s += " 電視台 廣播電台 電信局";
       if (row.no === "6-4" && sub.includes("通訊傳播系統")) s += " 基地台 大哥大基地台 電信機房 轉播站";
-      // 7 一般公設細目
       if (sub.includes("回收貯存")) s += " 資源回收 回收場 回收站 廢五金";
       if (sub.includes("廢棄物清除處理") || sub.includes("事業廢棄物")) s += " 垃圾場 垃圾處理 焚化爐 掩埋場 廢棄物";
       if (sub.includes("汽車運輸業") || sub.includes("客運業")) s += " 客運站 公車站 轉運站 遊覽車場 計程車";
@@ -2068,7 +2575,6 @@
       if (sub.includes("骨灰")) s += " 納骨塔 靈骨塔 生命紀念館 塔位";
       if (sub === "火化場") s += " 火葬場";
       if (sub === "殯儀館" || sub.includes("禮廳")) s += " 殯葬會館 告別式";
-      // 8 能源 & 9 特殊細目
       if (sub === "石油相關設施") s += " 加油站 油庫 儲油";
       if (sub === "液化石油氣相關設施") s += " 加氣站 瓦斯行 瓦斯分裝 桶裝瓦斯";
       if (sub === "天然氣相關設施") s += " 天然氣 瓦斯管線 整壓站";
@@ -2090,7 +2596,6 @@
       return !rawHay.includes(q) && getSubSynonyms(row).toLowerCase().includes(q);
     }
 
-    // 回傳比對分數：0 = 不符合；分數越高代表越核心的主項目（讓「倉儲設施」排在「附屬倉庫」前面）
     function scoreRowMatch(row, q) {
       if (!q) return 1;
       const subLower = row.sub.toLowerCase();
@@ -2111,7 +2616,7 @@
     }
 
     // =========================================================================
-    // 4-B. 官方分區文字解析工具（方案 A ＋ 舊制謄本用語智慧提醒）
+    // 4-B. 官方分區文字解析工具
     // =========================================================================
     const OLD_ZONING_REGEX = /特定農業區|一般農業區|鄉村區|工業區|森林區|山坡地保育區|風景區|特定專用區|農牧用地|甲種建築用地|乙種建築用地|丙種建築用地|丁種建築用地|[甲乙丙丁]建|林業用地|養殖用地|鹽業用地|礦業用地|窯業用地|交通用地|水利用地|遊憩用地|古蹟保存用地|生態保護用地|國土保安用地|殯葬用地|特定目的事業用地/g;
 
@@ -2143,22 +2648,18 @@
       for (const m of norm.matchAll(new RegExp(String.raw`(?:國土保育地區|國保區?|國(?![土家有道防際民]))${SEP}([1-4])(?![-\d])`, "g"))) {
         found.add(`國${m[1]}`);
       }
-
       for (const m of norm.matchAll(new RegExp(String.raw`(?:海洋資源地區|海洋|海(?![洋岸堤防巡外水象]))${SEP}(1-1|1-2|1-3|2|3)(?![-\d])`, "g"))) {
         found.add(`海${m[1]}`);
       }
-
       for (const m of norm.matchAll(new RegExp(String.raw`(?:農業發展地區|農發區?|農(?![業牧舍村會民作田林產]))${SEP}([1-5])(?![-\d])(?:\s*[)）】\]]*)?(\s*[（(【\[]?(?:非原住民族?土地|非原民|非原|原住民族?土地|原民|原)[)）】\]]?)?`, "g"))) {
         const num = m[1];
         if (num === "4") {
           const tail = (m[2] || "");
           const hasNonIndig = /非原/.test(tail);
           const hasIndig = !hasNonIndig && /原/.test(tail);
-          if (hasNonIndig) {
-            found.add("農4非");
-          } else if (hasIndig) {
-            found.add("農4原");
-          } else {
+          if (hasNonIndig) found.add("農4非");
+          else if (hasIndig) found.add("農4原");
+          else {
             found.add("農4非");
             found.add("農4原");
             ambiguousNong4 = true;
@@ -2167,7 +2668,6 @@
           found.add(`農${num}`);
         }
       }
-
       for (const m of norm.matchAll(new RegExp(String.raw`(?:城鄉發展地區|城鄉|城(?![鄉市鎮區]))${SEP}(2-1|2-2|2-3|1|3)(?![-\d])`, "g"))) {
         found.add(`城${m[1]}`);
       }
@@ -2194,15 +2694,15 @@
       const { ids, ambiguousNong4, oldTerms } = parseZonesFromText(raw);
       if (ids.length === 0) {
         fbEl.className = "lookup-feedback is-error";
+        const keepHint = selectedZoneIds.length > 0 ? "（下方表格目前仍維持先前選取的分區）" : "";
         if (oldTerms.length > 0) {
-          fbEl.textContent = `提醒：您輸入的「${oldTerms.join("、")}」屬於現行（舊制區域計畫）的土地分區／編定用地名稱，並非新制「國土功能分區」！請先點右上角按鈕開啟國土署系統查出新制分區（如：農業發展地區第二類）再貼回此處；並請記下您原本的「○○用地」以便核對下方表格備註中的 ❶、① 用地條件。（下方表格目前仍維持先前選取的分區）`;
+          fbEl.textContent = `提醒：您輸入的「${oldTerms.join("、")}」屬於現行（舊制區域計畫）的土地分區／編定用地名稱，並非新制「國土功能分區」！請先點右上角按鈕開啟國土署系統查出新制分區（如：農業發展地區第二類）再貼回此處；並請記下您原本的「○○用地」以便核對下方表格備註中的 ❶、① 用地條件。${keepHint}`;
         } else {
-          fbEl.textContent = "未能辨識出國土功能分區名稱，請確認內容包含如「國土保育地區第1類」、「農業發展地區第二類」、「城鄉發展地區第2-1類」或簡稱「農2」、「城2-1」等。（下方表格目前仍維持先前選取的分區）";
+          fbEl.textContent = `未能辨識出國土功能分區名稱，請確認內容包含如「國土保育地區第1類」、「農業發展地區第二類」、「城鄉發展地區第2-1類」或簡稱「農2」、「城2-1」等。${keepHint}`;
         }
         return;
       }
 
-      // 若貼上文字包含 2 個以上分區，自動開啟複選比較模式
       if (ids.length >= 2 && !isMultiSelectMode) {
         isMultiSelectMode = true;
       }
@@ -2219,9 +2719,1849 @@
     }
 
     // =========================================================================
+    // 4-C. 南投縣目的事業主管機關、國土計畫主管機關與中央機關聯絡名錄
+    // （資料來源：南投縣政府及各部會公開資訊，僅供查詢參考）
+    // =========================================================================
+    const NT_GOV_ADDR = "540225 南投縣南投市中興路660號";
+    const AGENCY_DIR = {
+      // 國土計畫主管機關（南投縣）
+      nt_land: {
+        name: "南投縣政府 地政處（地用管理科）",
+        role: "國土計畫主管機關（應經申請同意受理窗口）",
+        phone: "049-2222072",
+        ext: "縣府總機 049-2222106 轉 1940～1941",
+        addr: NT_GOV_ADDR,
+        duty: "受理國土計畫土地使用管制規則之「應經申請同意」申請案、使用地編定註記與土地使用管制諮詢。"
+      },
+      // 南投縣政府農業處各科
+      nt_agri_crop: {
+        name: "南投縣政府 農業處（農務發展科）",
+        role: "南投縣目的事業主管機關",
+        phone: "049-2229443",
+        ext: "縣府總機 049-2222106 轉 1720～1723",
+        addr: NT_GOV_ADDR,
+        duty: "農作產銷設施容許使用（溫室、資材室、農產加工集運等）、農舍興建農民資格審查、一般農務管理（註：小型農業設施容許常由土地所在鄉鎮市公所初審轉呈）。"
+      },
+      nt_agri_forest: {
+        name: "南投縣政府 農業處（林務保育科）",
+        role: "南投縣目的事業主管機關",
+        phone: "049-2235556",
+        ext: "縣府總機 049-2222106 轉 1750～1753",
+        addr: NT_GOV_ADDR,
+        duty: "公私有林業使用、林下經濟、林業設施容許、自然生態保育業務及森林遊樂設施地方配合審查。"
+      },
+      nt_agri_guide: {
+        name: "南投縣政府 農業處（農民輔導科）",
+        role: "南投縣目的事業主管機關",
+        phone: "049-2221051",
+        ext: "縣府總機 049-2222106 轉 1730～1732",
+        addr: NT_GOV_ADDR,
+        duty: "休閒農場籌設與休閒農業設施容許、農村再生計畫及設施、農會團體辦公廳舍輔導、農產運銷相關輔導。"
+      },
+      nt_agri_market: {
+        name: "南投縣政府 農業處（行銷企劃科）",
+        role: "南投縣目的事業主管機關",
+        phone: "049-2232582",
+        ext: "縣府總機 049-2222106 轉 1740～1742",
+        addr: NT_GOV_ADDR,
+        duty: "農產品批發市場、農產冷鏈及製儲銷設施興辦事業與農產運銷規劃。"
+      },
+      nt_agri_livestock: {
+        name: "南投縣政府 農業處（農牧防疫科）",
+        role: "南投縣目的事業主管機關",
+        phone: "049-2223844",
+        ext: "縣府總機 049-2222106 轉 1710～1712",
+        addr: NT_GOV_ADDR,
+        duty: "畜牧設施容許及畜牧場登記（養畜、養禽、孵化、糞尿資源化）、內陸水產養殖設施及相關事業審查。"
+      },
+      nt_agri_slope: {
+        name: "南投縣政府 農業處（山坡地管理科／水土保持工程科）",
+        role: "南投縣目的事業主管機關／水保協辦單位",
+        phone: "049-2205926",
+        ext: "山坡地管理科 049-2222106 轉 1770～1772；水土保持工程科 049-2222352（轉 1760～1762）",
+        addr: NT_GOV_ADDR,
+        duty: "水土保持設施、山坡地開發利用之水土保持計畫或簡易水土保持申報書審查與監督管理。"
+      },
+      nt_animal: {
+        name: "南投縣家畜疾病防治所",
+        role: "南投縣目的事業主管機關（動保／寵物業務）",
+        phone: "049-2222542",
+        ext: "直撥專線 049-2222542",
+        addr: "540033 南投縣南投市民族路499號",
+        duty: "動物保護收容照護設施、特定寵物業（繁殖、買賣、寄養）許可及寵物生命紀念設施興辦事業計畫審查。"
+      },
+      // 南投縣政府建設處各科
+      nt_econ: {
+        name: "南投縣政府 建設處（工商管理科／產業發展科）",
+        role: "南投縣目的事業主管機關",
+        phone: "049-2225144",
+        ext: "縣府總機 049-2222106 轉 1410～1413（產業發展及公用能源業務可由總機轉建設處）",
+        addr: NT_GOV_ADDR,
+        duty: "商業登記（零售、批發、倉儲、事務所、營業、餐飲）、工廠登記、低污染事業認定、特定工廠登記及用地計畫審查、工業區／能源及加油站地方管理。"
+      },
+      nt_build: {
+        name: "南投縣政府 建設處（建築管理科／使用管理科）",
+        role: "建築執照與使用執照主管單位",
+        phone: "049-2226724",
+        ext: "建管科轉 1440～1443；使管科 049-2227300（轉 1450～1452）",
+        addr: NT_GOV_ADDR,
+        duty: "建造執照、雜項執照、使用執照核發、建築線指定、私設通路認定及建築物公共安全管理。"
+      },
+      nt_urban: {
+        name: "南投縣政府 建設處（城鄉發展科／都市計畫科）",
+        role: "城鄉規劃與都市計畫主管單位",
+        phone: "049-2220711",
+        ext: "城鄉發展科轉 1430～1432；都市計畫科 049-2222724（轉 1420～1422）",
+        addr: NT_GOV_ADDR,
+        duty: "國土計畫通盤檢討、鄉村地區整體規劃、都市計畫土地分區證明及公園綠地城鄉規劃。"
+      },
+      // 南投縣政府觀光處各科
+      nt_tour_ind: {
+        name: "南投縣政府 觀光處（觀光產業科）",
+        role: "南投縣目的事業主管機關",
+        phone: "049-2232380",
+        ext: "縣府總機 049-2222106 轉 1630～1631（露營場輔導另可洽觀光永續科 049-2242983 轉 1660～1662）",
+        addr: NT_GOV_ADDR,
+        duty: "旅館業登記、民宿登記管理、觀光遊樂業及露營場設置登記輔導。"
+      },
+      nt_tour_dev: {
+        name: "南投縣政府 觀光處（觀光開發科／觀光永續科）",
+        role: "南投縣目的事業主管機關",
+        phone: "049-2201678",
+        ext: "觀光開發科轉 1640～1641；觀光永續科 049-2242983（轉 1660～1662）；觀光企劃科 049-2201789",
+        addr: NT_GOV_ADDR,
+        duty: "風景區管理服務設施、觀光遊憩與戶外公共遊憩設施、水岸遊憩設施及溫泉開發許可審查。"
+      },
+      // 南投縣政府工務處各科
+      nt_pw_civil: {
+        name: "南投縣政府 工務處（土木工程科／道路養護科）",
+        role: "南投縣目的事業主管機關",
+        phone: "049-2246052",
+        ext: "土木科轉 1521～1524；道路養護科 049-2246066（轉 1551～1552）",
+        addr: NT_GOV_ADDR,
+        duty: "縣道／鄉道興建養護、道路相關設施及公共運輸工程建設管理。"
+      },
+      nt_pw_water: {
+        name: "南投縣政府 工務處（水利工程科）",
+        role: "南投縣目的事業主管機關",
+        phone: "049-2222729",
+        ext: "縣府總機 049-2222106 轉 1541～1543",
+        addr: NT_GOV_ADDR,
+        duty: "縣管河川及區域排水、防洪水利設施、水權登記（含自然泉／溫泉水權）、自來水地方協辦及出流管制審查。"
+      },
+      nt_pw_sewer: {
+        name: "南投縣政府 工務處（下水道科）",
+        role: "南投縣目的事業主管機關",
+        phone: "049-2243912",
+        ext: "縣府總機 049-2222106 轉 1511～1512",
+        addr: NT_GOV_ADDR,
+        duty: "雨水與污水下水道系統、公共廢（污）水處理及再生水處理設施業務。"
+      },
+      nt_pw_res: {
+        name: "南投縣政府 工務處（資源開發科）",
+        role: "南投縣目的事業主管機關",
+        phone: "049-2244771",
+        ext: "縣府總機 049-2222106 轉 1531～1532",
+        addr: NT_GOV_ADDR,
+        duty: "土石採取許可管理、營建剩餘土石方資源堆置處理場（土資場）設置審查及礦業地方協辦。"
+      },
+      nt_pw_traffic: {
+        name: "南投縣政府 工務處（交通工程及管理所）",
+        role: "南投縣目的事業主管機關",
+        phone: "049-2244759",
+        ext: "縣府總機 049-2222106 轉 1560～1562",
+        addr: NT_GOV_ADDR,
+        duty: "民營／公營停車場設置審查與停車場登記證核發、市區客運場站、轉運設施及交通運輸服務管理。"
+      },
+      // 南投縣其他獨立局處
+      nt_epb: {
+        name: "南投縣政府 環境保護局",
+        role: "南投縣目的事業主管機關／環保審查單位",
+        phone: "049-2237530",
+        ext: "直撥總機 049-2237530",
+        addr: "540225 南投縣南投市中興路660號（部分科室位於南投市南崗一路300號）",
+        duty: "一般／事業廢棄物回收貯存與清除處理機構許可、環境影響評估、空氣／水污染防治及噪音管制。"
+      },
+      nt_edu: {
+        name: "南投縣政府 教育處（國教科／社教科／幼教科／運發科）",
+        role: "南投縣目的事業主管機關",
+        phone: "049-2203430",
+        ext: "國教科 049-2203429（轉 1320～1322）；社教科 049-2203430（轉 1330～1339）；體健科 049-2203639（轉 1340～1349）；幼教科轉 1360～1369；運動發展科轉 1370～1376",
+        addr: NT_GOV_ADDR,
+        duty: "各級學校、幼兒園、兒童課後照顧服務中心立案審查；球場、運動場館、游泳池、無動力飛行運動等體育運動設施輔導。"
+      },
+      nt_culture: {
+        name: "南投縣政府 文化局",
+        role: "南投縣目的事業主管機關",
+        phone: "049-2231191",
+        ext: "文化資產科轉 408／411；推廣科轉 308",
+        addr: "54064 南投縣南投市建國路135號",
+        duty: "博物館、公立圖書館、藝文展演場所、文化設施興辦事業及古蹟歷史建築文化資產審查。"
+      },
+      nt_health: {
+        name: "南投縣政府 衛生局",
+        role: "南投縣目的事業主管機關",
+        phone: "049-2222473",
+        ext: "直撥總機 049-2222473",
+        addr: "540232 南投縣南投市復興路6號",
+        duty: "醫事（療）機構（醫院、診所）、衛生所、護理機構及精神復健機構開業許可、食品衛生（含餐飲／包裝飲用水）及長照服務協力。"
+      },
+      nt_social: {
+        name: "南投縣政府 社會及勞動局（社會福利科／勞工行政科）",
+        role: "南投縣目的事業主管機關",
+        phone: "049-2243985",
+        ext: "社會福利科 049-2243985／2244221（縣府總機 049-2222106 轉 1840～1842）；勞工行政科 049-2230358／2243667（轉 1820～1824）",
+        addr: NT_GOV_ADDR,
+        duty: "老人福利、身障兒少婦女福利、托嬰中心、社區活動中心、社會救助及長照機構設立審查；勞工行政科負責職安衛訓練與技能檢定地方業務。"
+      },
+      nt_civil: {
+        name: "南投縣政府 民政處（宗教禮俗科／自治事業科）",
+        role: "南投縣目的事業主管機關",
+        phone: "049-2246062",
+        ext: "宗教禮俗科 049-2246062／2221200（轉 1150～1151）；自治事業科 049-2246061（轉 1120～1121）；自治行政科轉 1110～1111",
+        addr: NT_GOV_ADDR,
+        duty: "寺廟登記、宗教建築興辦事業計畫、殯葬設施（公墓、殯儀館、火化場、納骨塔、禮廳靈堂）設置審查，以及鄉鎮市公所、村里集會所行政業務。"
+      },
+      nt_police: {
+        name: "南投縣政府 警察局",
+        role: "南投縣目的事業主管機關",
+        phone: "049-2222111",
+        ext: "直撥總機 049-2222111",
+        addr: "540011 南投縣南投市南崗二路133號",
+        duty: "警政廳舍、派出所、分駐所等警政安全設施規劃與使用。"
+      },
+      nt_fire: {
+        name: "南投縣政府 消防局",
+        role: "南投縣目的事業主管機關／消防審查單位",
+        phone: "049-2225134",
+        ext: "直撥總機 049-2225134",
+        addr: "540018 南投縣南投市民族路494號",
+        duty: "消防分隊廳舍等消防安全設施，以及各類場所消防安全設備圖說審查與危險物品安全查核。"
+      },
+      nt_indig: {
+        name: "南投縣政府 原住民族行政局",
+        role: "原住民族土地業務協辦／諮商輔導單位",
+        phone: "049-2222106",
+        ext: "縣府總機 049-2222106 轉原住民族行政局各科",
+        addr: NT_GOV_ADDR,
+        duty: "原住民保留地利用管理、原住民族基本法第 21 條諮商同意程序輔導及部落相關事務。"
+      },
+      // 南投在地駐點／轄管中央機關
+      local_forest: {
+        name: "農業部林業及自然保育署 南投分署",
+        role: "國有林地／森林遊樂區管理機關",
+        phone: "049-2365226",
+        ext: "直撥總機 049-2365226",
+        addr: "542016 南投縣草屯鎮史館路456號",
+        duty: "南投轄區國有林班地、保安林、自然保護區、國有林職工宿舍、國家森林遊樂區及山屋管理。"
+      },
+      local_irrigation: {
+        name: "農業部農田水利署 南投管理處",
+        role: "農田水利事業管理機關",
+        phone: "049-2338111",
+        ext: "直撥總機 049-2338111",
+        addr: "542011 南投縣草屯鎮草溪路791號",
+        duty: "農田水利灌溉排水設施、水圳管理、搭排及水利建造物使用審查。"
+      },
+      local_dmv: {
+        name: "交通部公路局臺中區監理所 南投監理站",
+        role: "公路監理與運輸業主管窗口",
+        phone: "049-2350923",
+        ext: "直撥總機 049-2350923",
+        addr: "540221 南投縣南投市光明一路301號",
+        duty: "汽車運輸業（公路客運、遊覽車、貨運業場站停車場）、汽車駕駛訓練班籌設與汽車修護相關監理業務。"
+      },
+      local_post: {
+        name: "中華郵政股份有限公司 南投郵局",
+        role: "郵政事業執行單位",
+        phone: "049-2220139",
+        ext: "專線 049-2220139／2220162（中華郵政客服 0800-700-365）",
+        addr: "540018 南投縣南投市三和二路30號",
+        duty: "南投縣轄內郵政局所、郵件處理場所及相關郵政設施規劃設置。"
+      },
+      local_wra_res: {
+        name: "經濟部水利署 中區水資源分署",
+        role: "水庫蓄水範圍管理機關",
+        phone: "04-23320579",
+        ext: "直撥總機 04-23320579",
+        addr: "413210 臺中市霧峰區峰堤路195號",
+        duty: "中部水庫蓄水範圍、水源保護及水庫管理機關核准設施（註：日月潭、霧社等發電水庫另涉台灣電力公司）。"
+      },
+      local_wra_river: {
+        name: "經濟部水利署 第四河川分署",
+        role: "中央管河川管理機關（濁水溪水系）",
+        phone: "04-8897773",
+        ext: "直撥總機 04-8897773（免付費專線 0800-200-699）",
+        addr: "524001 彰化縣溪州鄉中山路三段640號",
+        duty: "濁水溪等中央管河川區域內水利設施、河川公地使用許可及防洪工程管理。"
+      },
+      local_water: {
+        name: "台灣自來水股份有限公司 第四區管理處",
+        role: "自來水事業執行機關（南投轄區）",
+        phone: "04-22218341",
+        ext: "總機 04-22218341～9（24小時客服 1910）",
+        addr: "404402 臺中市北區雙十路二段2號",
+        duty: "南投縣境內取水、導水、淨水、配水等自來水公共事業設施建置與營運。"
+      },
+      // 中央目的事業主管機關
+      c_moa: {
+        name: "農業部",
+        role: "中央目的事業主管機關",
+        phone: "02-23812991",
+        ext: "總機 02-23812991",
+        addr: "100212 臺北市中正區南海路37號",
+        duty: "全國農業、林業、漁業、畜牧、休閒農業、農舍、動保、農村再生及農業科技園區等中央法規主管機關。"
+      },
+      c_moea: {
+        name: "經濟部",
+        role: "中央目的事業主管機關",
+        phone: "02-23212200",
+        ext: "總機 02-23212200",
+        addr: "100210 臺北市中正區福州街15號",
+        duty: "全國商業、工業、工廠管理輔導、產業園區、水利、自來水、標準檢驗（EMC 實驗室）等中央法規主管機關。"
+      },
+      c_gsmma: {
+        name: "經濟部地質調查及礦業管理中心",
+        role: "中央目的事業主管機關（礦業／土石／爆炸物直轄）",
+        phone: "02-29462793",
+        ext: "總機 02-29462793",
+        addr: "235055 新北市中和區華新街109巷2號（本部：臺北市中正區中華路一段53號）",
+        duty: "礦業權核定與礦業用地審查、事業用爆炸物（火藥庫）管理及土石採取專區中央指導。"
+      },
+      c_energy: {
+        name: "經濟部能源署",
+        role: "中央目的事業主管機關（能源／光電／油氣）",
+        phone: "02-27721370",
+        ext: "總機 02-27721370",
+        addr: "104100 臺北市中山區復興北路2號13樓",
+        duty: "電力設施、再生能源（太陽光電、風能、小水力、地熱、生質能）、石油、天然氣及加氫站之中央主管機關。"
+      },
+      c_motc: {
+        name: "交通部（含觀光署／公路局／鐵道局）",
+        role: "中央目的事業主管機關",
+        phone: "02-23492900",
+        ext: "總機 02-23492900",
+        addr: "100299 臺北市中正區仁愛路一段50號",
+        duty: "全國觀光（旅館、民宿、露營場、風景區）、道路公路、鐵路高鐵、大眾捷運、停車場、汽車運輸及郵政中央法規主管機關。"
+      },
+      c_cwa: {
+        name: "交通部中央氣象署",
+        role: "中央目的事業主管機關（氣象直轄）",
+        phone: "02-23491000",
+        ext: "總機 02-23491000",
+        addr: "100006 臺北市中正區公園路64號",
+        duty: "氣象、地震、海象、雨量觀測站、雷達站及天文臺等氣象設施之中央主管機關。"
+      },
+      c_caa: {
+        name: "交通部民用航空局",
+        role: "中央目的事業主管機關（航空直轄）",
+        phone: "02-23496280",
+        ext: "代表號 02-23496280",
+        addr: "105008 臺北市松山區敦化北路340號",
+        duty: "民用機場、飛行場、助導航設施及超輕型載具起降場之籌設審查與飛航安全主管機關。"
+      },
+      c_ncc: {
+        name: "國家通訊傳播委員會（NCC）",
+        role: "中央目的事業主管機關（通訊廣電直轄）",
+        phone: "0800-177-177",
+        ext: "免付費服務窗口 0800-177-177 或 02-33438156",
+        addr: "100299 臺北市中正區仁愛路一段50號（濟南辦公室：臺北市中正區濟南路二段16號）",
+        duty: "電信基地臺、通訊傳播系統、衛星及無線／有線廣播電視電臺設置之中央主管機關。"
+      },
+      c_nlma: {
+        name: "內政部國土管理署（及內政部）",
+        role: "中央國土計畫／建築／營建土資／宗教殯葬主管機關",
+        phone: "02-87712345",
+        ext: "國土管理署總機 02-87712345（內政部宗教及禮制司／民政司可洽 1996 內政服務熱線）",
+        addr: "105404 臺北市松山區八德路二段342號",
+        duty: "國土計畫土地使用管制規則、建築法、下水道法、營建剩餘土石方處理方案等中央主管機關。"
+      },
+      c_moenv: {
+        name: "環境部",
+        role: "中央目的事業主管機關（環保／廢棄物）",
+        phone: "02-23117722",
+        ext: "總機 02-23117722",
+        addr: "100006 臺北市中正區中華路一段83號",
+        duty: "廢棄物清理法、環境影響評估法、水污染防治法及海洋污染防治相關中央主管機關。"
+      },
+      c_edu: {
+        name: "教育部（含體育署）",
+        role: "中央目的事業主管機關（教育／體育）",
+        phone: "02-77366666",
+        ext: "總機 02-77366666",
+        addr: "100217 臺北市中正區中山南路5號",
+        duty: "各級學校、幼兒園、課後照顧、圖書館、運動場館、高爾夫球場及無動力飛行運動之中央法規主管機關。"
+      },
+      c_moc: {
+        name: "文化部",
+        role: "中央目的事業主管機關（文化／影視）",
+        phone: "02-85126000",
+        ext: "總機 02-85126000",
+        addr: "242030 新北市新莊區中平路439號南棟13樓",
+        duty: "博物館、藝文展演場所、電影放映場所及文化資產保存之中央法規主管機關。"
+      },
+      c_mohw: {
+        name: "衛生福利部",
+        role: "中央目的事業主管機關（醫療／社福／長照）",
+        phone: "02-85906666",
+        ext: "總機 02-85906666",
+        addr: "115204 臺北市南港區忠孝東路六段488號",
+        duty: "醫事機構、護理及精神復健機構、老人／兒少／身障福利機構、托嬰中心及長照服務機構之中央主管機關。"
+      },
+      c_mol: {
+        name: "勞動部",
+        role: "中央目的事業主管機關（職安訓練／技能檢定）",
+        phone: "02-89956866",
+        ext: "總機 02-89956866（勞工諮詢專線 1955）",
+        addr: "104472 臺北市中山區松江路207號",
+        duty: "職業安全衛生教育訓練術科場地及技術士技能檢定術科場地之中央主管機關。"
+      },
+      c_mnd: {
+        name: "國防部",
+        role: "中央目的事業主管機關（國防直轄）",
+        phone: "02-23116117",
+        ext: "總機 02-23116117",
+        addr: "104233 臺北市中山區北安路409號",
+        duty: "全國國防軍事設施及軍事用海之中央主管機關。"
+      },
+      c_cip: {
+        name: "原住民族委員會",
+        role: "中央原住民族事務主管機關",
+        phone: "02-89953456",
+        ext: "代表號 02-89953456～8",
+        addr: "242030 新北市新莊區中平路439號北棟14～16樓",
+        duty: "原住民族基本法第 21 條諮商同意、原住民族土地及傳統海域使用管制中央主管機關。"
+      },
+      c_oac: {
+        name: "海洋委員會（含海巡署）",
+        role: "中央海洋事務／海防主管機關",
+        phone: "07-3381810",
+        ext: "總機 07-3381810",
+        addr: "806614 高雄市前鎮區成功二路25號4樓",
+        duty: "海洋保護、海洋科學研究、水域遊憩及海防安全設施之中央主管機關。"
+      },
+      c_fa: {
+        name: "農業部漁業署",
+        role: "中央漁業主管機關",
+        phone: "07-8113288",
+        ext: "署本部 07-8113288；臺北辦公區 02-23835678",
+        addr: "806604 高雄市前鎮區漁港北一路1號（臺北辦公區：臺北市中正區和平西路二段100號6樓）",
+        duty: "海洋漁業（漁撈、定置／區劃／專用漁業權）及水產養殖中央主管機關。"
+      },
+      c_mpb: {
+        name: "交通部航港局",
+        role: "中央港埠航運主管機關",
+        phone: "02-89782900",
+        ext: "總機 02-89782900（免付費專線 0800-369009）",
+        addr: "106248 臺北市大安區和平東路三段1巷1號",
+        duty: "商港、航道、泊地錨地、港區設施及貨櫃集散航運業務之中央主管機關。"
+      }
+    };
+
+    // =========================================================================
+    // 4-D. 全表 73 項陸域 + 13 項海域之「目的事業主管機關、會辦與應備資料」規則庫
+    // =========================================================================
+    const ITEM_GUIDE_RULES = {
+      // 1 農業
+      "1-1": {
+        primary: ["nt_agri_forest", "local_forest"],
+        co: ["nt_agri_slope"],
+        central: ["c_moa"],
+        sectoralDocs: [
+          "自然保育或生態體系保護設施設置計畫書（含設置目的、設施配置與面積）",
+          "土地登記謄本、地籍圖謄本及土地使用同意文件（屬國有林地者應先向林業及自然保育署南投分署申請同意）",
+          "基地現況照片及區位示意圖（涉及野生動物保護區或保安林者，檢附主管機關同意文件）"
+        ],
+        extraTip: "屬國有林事業區、保安林或林業試驗林地範圍，請直接洽農業部林業及自然保育署南投分署辦理。"
+      },
+      "1-2": {
+        primary: ["nt_agri_forest", "local_forest"],
+        co: ["nt_agri_slope"],
+        central: ["c_moa"],
+        sectoralDocs: [
+          "造林或林下經濟經營使用申請書（申請林下經濟須依「林下經濟經營使用審查作業要點」檢附經營計畫）",
+          "土地登記謄本、地籍圖謄本及土地合法使用權源證明（自有或租約／同意書）",
+          "現況照片及位置圖（如為私有林地，實務上請先向土地所在地鄉鎮市公所提出申請轉報縣府）"
+        ],
+        extraTip: "私有林地申請林下經濟（如段木香菇、森林蜂產品等）多先由鄉鎮市公所受理初審；租用國有林地者請洽林業及自然保育署南投分署。"
+      },
+      "1-3": {
+        primary: ["nt_agri_forest", "local_forest"],
+        co: ["nt_build", "nt_agri_slope"],
+        central: ["c_moa"],
+        sectoralDocs: [
+          "申請農業用地作農業設施（林業設施）容許使用申請書及經營計畫書",
+          "土地登記謄本、地籍圖謄本（近 3 個月）及土地使用權同意書（非自有者）",
+          "設施配置圖（比例尺不小於 1/500）、建築平面／立面圖說及位置略圖",
+          "如屬國有林經營管理職工辦公室及宿舍，檢附林業主管機關核定計畫書件；涉及建築構造物者後續須申請建築執照"
+        ],
+        extraTip: "林業設施容許使用依《申請農業用地作農業設施容許使用審查辦法》辦理，山坡地範圍涉及開挖整地須併辦簡易水土保持申報或水土保持計畫。"
+      },
+      "1-4": {
+        primary: ["local_forest", "nt_agri_forest"],
+        co: ["nt_tour_dev", "nt_build", "nt_agri_slope"],
+        central: ["c_moa"],
+        sectoralDocs: [
+          "依《森林遊樂區設置管理辦法》核定之森林遊樂區計畫書及許可文件",
+          "森林遊樂設施興辦事業計畫書、設施配置圖與建築圖說",
+          "環境影響評估審查結論（達環評規模者）及水土保持計畫核定文件",
+          "土地權利證明文件及地籍圖謄本"
+        ],
+        extraTip: "本項限於依法核定之「森林遊樂區範圍內」設置（如奧萬大、合歡山、溪頭、杉林溪等），申設前請務必先確認土地是否位於核定區界內。"
+      },
+      "1-5": {
+        primary: ["nt_agri_crop"],
+        co: ["nt_agri_slope"],
+        central: ["c_moa"],
+        sectoralDocs: [
+          "單純從事農作物種植、耕作等農作使用，原則免向目的事業主管機關另行申請設施容許",
+          "若於山坡地涉及整地、開挖、修築農路或改變地形，應先向南投縣政府農業處山坡地管理科提出「簡易水土保持申報書」或水土保持計畫",
+          "如需申請農業相關補助、天然災害救助或農保資格，請洽所在地鄉鎮市公所或農會"
+        ],
+        extraTip: "位屬國土保育地區（國1、國2）者，僅限原編定註記之農牧、養殖、窯業、遊憩用地始可免經同意從事農作使用。"
+      },
+      "1-6": {
+        primary: ["local_irrigation", "nt_agri_crop"],
+        co: ["nt_pw_water"],
+        central: ["c_moa"],
+        sectoralDocs: [
+          "農田水利建造物設置或變更申請書、工程設計圖說及水理計算書",
+          "灌溉排水系統位置圖、地籍圖謄本及土地使用同意書",
+          "若位於農田水利事業區域內，須檢附農田水利署南投管理處同意文件"
+        ],
+        extraTip: "位於農田水利署灌區內之水圳、搭排及水利設施請逕洽「農田水利署南投管理處」；非屬灌區者請洽縣府農業處農務發展科或水利工程科。"
+      },
+      "1-7": {
+        primary: ["nt_agri_crop"],
+        co: ["nt_build", "nt_agri_slope"],
+        central: ["c_moa"],
+        sectoralDocs: [
+          "申請農業用地作農業設施容許使用申請書（填明申請項目如溫室、網室、農業資材室、農機具室、集貨包裝場等）",
+          "經營計畫書（載明設施名稱、設置目的、生產計畫、興建設施基地地號及面積、現耕農業用地及經營概況、廢棄物及廢污水處理計畫）",
+          "最近 3 個月內土地登記謄本及地籍圖謄本、申請人身分證明文件",
+          "設施配置圖（比例尺不得小於 1/500）、土地使用權同意書（土地非申請人單獨所有者）",
+          "取得農業設施容許使用同意書後，屬固定基礎或達一定規模之構造物，須再向建設處建築管理科申請建築執照（雜項／建造執照）"
+        ],
+        extraTip: "南投縣一般農作產銷設施容許使用，實務上請先送土地所在地「鄉（鎮、市）公所」農業課初審後轉報縣府；若屬大型「農產品批發市場」或「農產品製儲銷設施」，請直接洽縣府農業處行銷企劃科／農務發展科。"
+      },
+      "1-8": {
+        primary: ["nt_agri_livestock"],
+        co: ["nt_pw_water", "nt_build", "nt_agri_slope"],
+        central: ["c_moa", "c_fa"],
+        sectoralDocs: [
+          "申請農業用地作水產養殖設施容許使用申請書及經營計畫書",
+          "土地登記謄本、地籍圖謄本及土地使用同意書（非自有者）",
+          "養殖設施配置圖、進排水規劃及水權／合法用水來源證明文件（引用地表水或地下水須洽工務處水利工程科辦理水權）",
+          "涉及室內養殖場房或建築構造物者，取得容許後應向建設處申請建築執照"
+        ],
+        extraTip: "南投縣無海岸線，本項主要適用於陸上魚塭、室內水產養殖及水產品加工集運；引水及排放水請同步確認水利法與環保放流水規定。"
+      },
+      "1-9": {
+        primary: ["nt_agri_livestock"],
+        co: ["nt_epb", "nt_build", "nt_agri_slope"],
+        central: ["c_moa"],
+        sectoralDocs: [
+          "申請農業用地作畜牧設施容許使用申請書及畜牧場經營計畫書（含飼養種類、頭數規模、場舍配置）",
+          "土地登記謄本、地籍圖謄本及土地使用權同意書",
+          "畜牧場主要畜牧設施配置圖及建築設計圖說",
+          "廢水處理設施計畫書（依水污染防治法須向環保局申請排放許可／廢水管理計畫）及死廢畜禽處理計畫",
+          "興建完成取得使用執照後，達飼養規模者應依《畜牧法》申領「畜牧場登記證書」"
+        ],
+        extraTip: "新設畜牧場須留意畜牧法規及地方規定之區位與距離限制（距住宅、學校等），建議申設前先電洽農牧防疫科確認。"
+      },
+      "1-10": {
+        primary: ["nt_agri_crop"],
+        co: ["nt_epb", "nt_build"],
+        central: ["c_moa"],
+        sectoralDocs: [
+          "依《農業科技園區設置管理條例》核定設置或補助設立之園區核准文件",
+          "園區開發及使用計畫書（新設及擴大均須採國土計畫使用許可方式辦理）",
+          "環境影響評估、出流管制及水土保持等相關審查文件"
+        ],
+        extraTip: "本項僅限依法核定之農業科技園區範圍內使用，一般民間單筆農地不適用此項。"
+      },
+      "1-11": {
+        primary: ["nt_agri_crop", "nt_build"],
+        co: ["nt_agri_slope"],
+        central: ["c_moa", "c_nlma"],
+        sectoralDocs: [
+          "農民資格核定申請書（依《農業用地興建農舍辦法》檢附設籍及取得農地滿 2 年證明、農保或實際從事農業生產佐證文件、農業經營計畫書）",
+          "無自用農舍證明、財產歸戶清單及全國財產稅總歸戶財產查詢清單",
+          "土地登記謄本、地籍圖謄本（農地面積原則須達 0.25 公頃／756.25 坪以上，且為原編定農牧／養殖／鹽業用地）",
+          "取得農業處核發之興建農舍資格核定函後，委請建築師向建設處建築管理科申請建造執照"
+        ],
+        extraTip: "限於依第 3 條第 1 項規定註記之農牧、養殖、鹽業用地（並依農業發展條例規定辦理）；農舍申請審查請先洽土地所在地鄉鎮市公所或縣府農業處農務發展科。"
+      },
+      "1-12": {
+        primary: ["nt_agri_guide"],
+        co: ["nt_build", "nt_agri_slope", "nt_tour_ind"],
+        central: ["c_moa"],
+        sectoralDocs: [
+          "休閒農場籌設同意申請書及休閒農場經營計畫書（含農業經營、體驗活動、設施配置、財務與環境維護計畫）",
+          "土地登記謄本、地籍圖謄本及土地使用同意書（基地面積原則須達 1 公頃以上，依《休閒農業輔導管理辦法》）",
+          "休閒農業設施容許使用申請書及設施配置圖（比例尺 1/500 以上）",
+          "涉及建築物者須申辦建築執照；山坡地須併辦水土保持計畫；涉及餐飲／住宿須符觀光與衛生法規"
+        ],
+        extraTip: "休閒農業「體驗設施、安全及管理設施」可採農業設施容許方式辦理；若涉及「休閒農業遊憩設施」則應注意分區限制與特定目的事業用地條件。"
+      },
+      "1-13": {
+        primary: ["nt_animal", "nt_agri_livestock"],
+        co: ["nt_build", "nt_epb"],
+        central: ["c_moa"],
+        sectoralDocs: [
+          "動物保護收容或特定寵物業（繁殖、買賣、寄養）許可申請書及營運計畫書",
+          "專任人員資格證書、特約獸醫師或畜牧技師諮詢同意書",
+          "設施平面配置圖（含動物收容空間、隔離區、污水與排泄物處理設備）",
+          "土地登記謄本、地籍圖謄本及建物合法使用證明（使用農牧用地限 0.5 公頃以下並須依規定辦理）"
+        ],
+        extraTip: "申設犬貓繁殖、買賣、寄養業須向「南投縣家畜疾病防治所」取得特定寵物業許可證，並留意鄰避與噪音、污水管制。"
+      },
+      "1-14": {
+        primary: ["nt_animal", "nt_agri_livestock"],
+        co: ["nt_epb", "nt_build", "nt_agri_slope"],
+        central: ["c_moa"],
+        sectoralDocs: [
+          "寵物生命紀念業興辦事業計畫書（依農業部審查作業要點撰寫，含設施配置、骨灰灑葬或火化設備規格）",
+          "土地登記謄本、地籍圖謄本及土地使用權同意文件（國1、農1 禁止；國2 僅「寵物骨灰灑葬區」限原殯葬用地且 0.25 公頃以下，其餘寵物生命紀念設施於國2 禁止）",
+          "污染防治計畫書（含空氣污染防制設備、噪音與廢污水處理說明，須會辦環保局）",
+          "鄰近周邊環境現況說明、水土保持及建築執照申請文件"
+        ],
+        extraTip: "寵物生命紀念設施為應經申請同意項目，須先向家畜疾病防治所／農業處取得興辦事業計畫原則同意或核准文件，再向地政處辦理國土計畫應經申請同意。"
+      },
+      "1-15": {
+        primary: ["nt_agri_guide"],
+        co: ["nt_agri_slope", "nt_build"],
+        central: ["c_moa"],
+        sectoralDocs: [
+          "經核定之農村再生計畫或鄉村地區整體規劃文件（確認設置區位已明確指認）",
+          "農村再生設施設置計畫書、工程圖說及維護管理計畫",
+          "土地登記謄本、地籍圖謄本及土地所有權人同意書"
+        ],
+        extraTip: "農村再生設施須配合社區核定之農村再生計畫推動，中央指導單位為農業部農村發展及水土保持署。"
+      },
+      "1-16": {
+        primary: ["nt_agri_slope"],
+        co: ["nt_build"],
+        central: ["c_moa"],
+        sectoralDocs: [
+          "水土保持計畫書或簡易水土保持申報書（依水土保持技術規範由水保技師簽證）",
+          "基地位置圖、地形測量圖、設施配置及結構設計圖說",
+          "土地登記謄本、地籍圖謄本及土地使用同意書"
+        ],
+        extraTip: "南投縣大部分鄉鎮位屬公告山坡地範圍，任何水土保持設施或開挖整地請先洽縣府農業處「山坡地管理科」確認審查程序。"
+      },
+      "1-17": {
+        primary: ["c_moa", "nt_agri_crop"],
+        co: ["nt_build"],
+        central: ["c_moa"],
+        sectoralDocs: [
+          "農業部所屬試驗研究機構（如農業試驗所、茶及飲料作物改良場、畜產試驗所等）核定之興辦計畫書",
+          "土地登記謄本、地籍圖謄本（國1、國2、農1、農2 特定條件須為原依興辦事業計畫變更編定之特定目的事業用地）",
+          "試驗場地配置圖及建築設計圖說"
+        ],
+        extraTip: "本項係供農業部所屬試驗研究機構使用，一般民間研究機構請改查其他適用項目。"
+      },
+
+      // 2 住商
+      "2-1": {
+        primary: ["nt_build"],
+        co: ["nt_agri_slope"],
+        central: ["c_nlma"],
+        sectoralDocs: [
+          "建築執照（建造執照）申請書（須委請開業建築師設計監造）",
+          "土地登記謄本、地籍圖謄本及土地使用權同意書（須為原註記之甲、乙、丙建；原丁建或農4／城2-1／城3 申請同意者須先辦應經申請同意）",
+          "建築線指示（定）圖、建築配置圖、平立剖面圖及結構計算書",
+          "位於山坡地者須檢附水土保持計畫或簡易水土保持申報核准文件；鄰接未開闢道路者應檢附私設通路通行同意書"
+        ],
+        extraTip: "若原編定為「農牧用地」，原則禁止蓋一般住宅，僅能確認是否符合 1-11「農舍」資格；原甲／乙／丙建則可直接備齊建築圖說洽建設處建築管理科請領建照。"
+      },
+      "2-2": {
+        primary: ["nt_econ", "nt_build"],
+        co: ["nt_fire", "nt_health"],
+        central: ["c_moea"],
+        sectoralDocs: [
+          "商業登記或公司登記申請書（確認營業項目代碼符合零售業）",
+          "建築物使用執照（確認建物用途符合零售／店鋪使用；新建或變更用途須洽建設處建管／使管科辦理建照或變更使用執照）",
+          "土地登記謄本、房屋所有權證明或租賃契約",
+          "達一定面積者須辦理消防安全設備檢查（消防局）；兼售食品飲料者須辦理食品業者登錄（衛生局）"
+        ],
+        extraTip: "超商、一般商店於原甲／乙／丙建可免經國土主管機關同意使用，但建物仍須領有合法使用執照並完成商業登記；「特種零售設施」則僅限農4、城2-1、城3 應經申請同意。"
+      },
+      "2-3": {
+        primary: ["nt_econ", "nt_build"],
+        co: ["nt_fire", "nt_pw_traffic"],
+        central: ["c_moea"],
+        sectoralDocs: [
+          "批發設施興辦事業計畫／營運計畫書（說明營業規模、交通動線、裝卸貨停車空間規劃）",
+          "商業登記或公司登記文件、土地登記謄本及地籍圖謄本",
+          "建築執照或合法建物使用執照、消防安全設備審查文件",
+          "國1～農3 限原甲／乙／丙／丁建且均屬「應經申請同意」，須先取得建設處原則同意意見後向地政處申請同意"
+        ],
+        extraTip: "批發設施在全區皆屬「應經申請同意（① 或 ○）」，申設前務必先確認基地交通進出動線與停車裝卸空間，並留意附表五～七隔離綠帶／綠地留設規定。"
+      },
+      "2-4": {
+        primary: ["nt_econ", "nt_build"],
+        co: ["nt_fire", "nt_pw_traffic"],
+        central: ["c_moea"],
+        sectoralDocs: [
+          "倉儲設施興辦事業計畫／使用計畫書（載明儲放貨品性質、建築規模、大型車輛進出動線與消防規劃）",
+          "土地登記謄本、地籍圖謄本及土地使用同意書（國1～農3 限原甲／乙／丙／丁建）",
+          "商業／公司登記文件、建築配置圖及消防安全設備圖說（消防局）",
+          "涉及冷鏈或食品倉儲者另須符合衛生局食品良好衛生規範（GHP）"
+        ],
+        extraTip: "一般民間單獨設立「倉儲設施（2-4）」全區均須「應經申請同意」；若為合法工廠廠區內之「附屬倉庫」，則屬 5-3 工業設施範疇（限原丁建）。"
+      },
+      "2-5": {
+        primary: ["nt_econ", "nt_build"],
+        co: ["nt_fire"],
+        central: ["c_moea"],
+        sectoralDocs: [
+          "公司或商業設立登記文件（專門職業事務所如律師、會計師、建築師、地政士等附執業執照或開業證書）",
+          "合法建築物使用執照及土地／房屋使用權證明（新建或變更用途洽建設處建管／使管科）",
+          "消防安全設備檢修申報文件（達管制規模者）"
+        ],
+        extraTip: "原甲／乙／丙建作一般辦公室／事務所免經國土主管機關同意，但仍須符合建築法使用類組及商業登記規定。"
+      },
+      "2-6": {
+        primary: ["nt_econ", "nt_build"],
+        co: ["nt_fire", "nt_police"],
+        central: ["c_moea"],
+        sectoralDocs: [
+          "商業／公司登記申請書及各該特定行業許可文件（如電子遊戲場、視聽歌唱、特種服務業須符合自治條例距離與治安消防審查）",
+          "建築物使用執照（確認用途類組符合營業處所，必要時辦變更使用執照）及建築物公共安全檢查簽證",
+          "消防安全設備審查合格證明（消防局）及土地房屋權源證明"
+        ],
+        extraTip: "「特種服務設施」僅限於農4、城2-1、城3 採應經申請同意方式申設，且須嚴格符合南投縣特種行業管理、消防與警政安全規範。"
+      },
+      "2-7": {
+        primary: ["nt_econ", "nt_health"],
+        co: ["nt_build", "nt_fire", "nt_epb"],
+        central: ["c_moea", "c_mohw"],
+        sectoralDocs: [
+          "商業登記或公司登記申請書（建設處工商管理科）",
+          "食品業者登錄字號及食品良好衛生規範（GHP）相關資料（衛生局）",
+          "合法建築物使用執照（確認建物用途可作餐飲／店鋪使用；新建或違建不得作為合法營業場所）",
+          "消防安全設備檢查合格文件（消防局）及油煙異味、廢油脂截留設施規劃（環保局）"
+        ],
+        extraTip: "在農地（原農牧用地）開餐廳或景觀咖啡廳，於國1～農3 皆不符 2-7 條件（禁止使用）；須確認土地原編定為甲／乙／丙建（免經同意）或丁建（應經同意），或改依合法休閒農場（1-12）規定辦理。"
+      },
+
+      // 3 觀光
+      "3-1": {
+        primary: ["nt_tour_ind"],
+        co: ["nt_build", "nt_fire", "nt_health", "nt_epb"],
+        central: ["c_motc"],
+        sectoralDocs: [
+          "旅館業設立登記申請書、營業計畫書及資本額／公司商業登記證明",
+          "土地登記謄本、地籍圖謄本（國1～農3 限原丙建、遊憩用地免經同意，原丁建應經同意）",
+          "建築物使用執照（用途為旅館類組 B-4）、建築物公共安全檢查合格證明及消防安全設備查驗合格文件",
+          "責任保險投保證明及環境衛生、廢污水處理符合環保規定證明"
+        ],
+        extraTip: "「國際觀光旅館」由交通部觀光署受理核發執照；「一般旅館」及「一般觀光旅館」籌設審查請先洽南投縣政府觀光處觀光產業科。"
+      },
+      "3-2": {
+        primary: ["nt_tour_dev"],
+        co: ["nt_build", "nt_agri_slope"],
+        central: ["c_motc"],
+        sectoralDocs: [
+          "觀光遊憩管理服務設施設置計畫書（屬風景區管理服務設施者，須附位於觀光主管機關核定風景區計畫範圍證明）",
+          "土地登記謄本、地籍圖謄本及土地使用權同意書",
+          "建築設計圖說及水土保持計畫（山坡地範圍）"
+        ],
+        extraTip: "基地若位於日月潭國家風景區範圍內，請同步洽詢「交通部觀光署日月潭國家風景區管理處」。"
+      },
+      "3-3": {
+        primary: ["nt_tour_dev", "nt_tour_ind"],
+        co: ["nt_build", "nt_agri_slope", "nt_epb", "nt_fire"],
+        central: ["c_motc"],
+        sectoralDocs: [
+          "運動或遊憩設施興辦事業計畫書（含遊憩設施配置、安全管理、交通停車、排水與環境維護計畫）",
+          "土地登記謄本、地籍圖謄本及土地使用同意文件",
+          "建築執照申請書圖、水土保持計畫（山坡地）及環境影響評估文件（達環評規模之大型遊樂園、高爾夫球場、賽車場等）"
+        ],
+        extraTip: "本項細目眾多，若為「露營相關設施」請洽觀光處露營場輔導窗口；若為「球場／運動場館／游泳池／無動力飛行」請洽教育處運動發展科；「超輕型載具」請洽交通部民用航空局。"
+      },
+      "3-4": {
+        primary: ["nt_tour_dev"],
+        co: ["nt_agri_slope", "local_forest"],
+        central: ["c_motc"],
+        sectoralDocs: [
+          "戶外公共遊憩設施工程計畫書（含步道、自行車道、涼亭、公廁或山屋之路線／位置與面積圖說）",
+          "土地使用權同意書及公有地撥用或管理機關同意文件（公部門興辦為主）",
+          "水土保持審查文件（山坡地範圍）及環境敏感區位查詢結果"
+        ],
+        extraTip: "人行步道、涼亭、公廁多由縣府觀光處或鄉鎮市公所興辦；「山屋」位於國有林班地者請洽林業及自然保育署南投分署。"
+      },
+      "3-5": {
+        primary: ["nt_tour_dev", "nt_pw_water"],
+        co: ["local_wra_res", "nt_build"],
+        central: ["c_motc"],
+        sectoralDocs: [
+          "水岸遊憩設施興辦事業計畫書及水域管理機關同意文件（如水庫蓄水範圍管理機關、日月潭風景區管理處或河川管理機關）",
+          "土地登記謄本、地籍圖謄本及設施配置安全圖說",
+          "船艇停泊碼頭、船舶加油設施另須檢附航政／消防安全與防油污污染應變計畫"
+        ],
+        extraTip: "南投縣水岸遊憩設施主要涉及日月潭、鯉魚潭或河川水域，務必先取得該水庫／水域管理機關書面同意。"
+      },
+
+      // 4 礦業
+      "4-1": {
+        primary: ["c_gsmma"],
+        co: ["nt_pw_res", "nt_epb", "nt_agri_slope"],
+        central: ["c_gsmma", "c_moea"],
+        sectoralDocs: [
+          "依《礦業法》核定之礦業權執照、礦業用地核定文件或開採總量管制及區位不可替代性認定文件",
+          "礦場開發計畫書、礦場安全計畫、環境影響評估審查結論及水土保持計畫核定本",
+          "土地登記謄本、地籍圖謄本及土地使用權同意書（涉及原住民保留地須依原基法第 21 條完成諮商同意）"
+        ],
+        extraTip: "礦業探採與礦業用地核定屬中央「經濟部地質調查及礦業管理中心」直轄權責，申請前請先向該中心確認礦業權狀態。"
+      },
+      "4-2": {
+        primary: ["nt_pw_res"],
+        co: ["nt_epb", "nt_agri_slope", "local_wra_river"],
+        central: ["c_gsmma", "c_moea"],
+        sectoralDocs: [
+          "土石採取許可申請書及土石採取計畫書圖（技師簽證）",
+          "若位於國1，須檢附行政院核定土石資源開發計畫（土石採取專區）及中央主管機關審認區位不可替代性文件",
+          "土地登記謄本、地籍圖謄本、土地使用同意書、環境影響評估及水土保持計畫核准文件"
+        ],
+        extraTip: "南投縣陸上土石採取許可由工務處資源開發科受理；若位於濁水溪等河川區域內之疏濬採砂，則由第四河川分署或水利主管機關辦理。"
+      },
+      "4-3": {
+        primary: ["nt_econ", "nt_pw_res"],
+        co: ["nt_epb", "nt_build", "nt_agri_slope"],
+        central: ["c_moea"],
+        sectoralDocs: [
+          "砂土石碎解洗選加工廠興辦事業計畫書及工廠設立／登記申請文件（建設處工商管理科）",
+          "空氣污染防制（防塵灑水）、水污染防治（洗砂廢水沉澱回收）及噪音管制計畫（環保局）",
+          "土地登記謄本、地籍圖謄本、基地配置圖及鄰近道路運輸動線規劃"
+        ],
+        extraTip: "本項僅於「國2」及「農3」可採應經申請同意申設，其餘分區皆禁止使用，且須高度留意洗砂廢水與粉塵環保審查。"
+      },
+      "4-4": {
+        primary: ["nt_econ"],
+        co: ["nt_build"],
+        central: ["c_moea"],
+        sectoralDocs: [
+          "土地登記謄本（限依第 3 條第 1 項規定註記之原鹽業用地）",
+          "鹽業加工廠或設施設置計畫、工廠登記及建築執照申請文件"
+        ],
+        extraTip: "本項限原編定註記之「鹽業用地」使用；南投縣為內陸山縣，原則無傳統鹽田用地，若屬食鹽加工包裝請洽建設處工商管理科。"
+      },
+      "4-5": {
+        primary: ["nt_econ"],
+        co: ["nt_epb", "nt_build", "nt_agri_slope"],
+        central: ["c_moea"],
+        sectoralDocs: [
+          "土地登記謄本（限依第 3 條第 1 項規定註記之原窯業用地）",
+          "窯業製造工廠登記文件、建築執照及環保（空氣污染防制、廢棄物處理）相關許可文件",
+          "自用窯業原料取土另須檢附土石採取及水土保持計畫核定文件"
+        ],
+        extraTip: "限原編定註記之「窯業用地」（如磚窯、陶瓷窯等合法既有窯業用地）於合法範圍內免經國土主管機關同意使用。"
+      },
+      "4-6": {
+        primary: ["nt_pw_res"],
+        co: ["nt_epb", "nt_agri_slope", "nt_build"],
+        central: ["c_nlma"],
+        sectoralDocs: [
+          "營建剩餘土石方資源堆置處理場（土資場）設置申請書及設置計畫書（含基地位置、容量計算、進場管制、交通維持與營運管理）",
+          "符合「營建剩餘土石方處理方案」及地方自治法規有關收容處理場所設置地點規定之證明（如農2 非填埋型須附距交流道路權邊界 1 公里內之距離圖）",
+          "土地登記謄本、地籍圖謄本、水土保持計畫（山坡地）及環境影響評估審查文件"
+        ],
+        extraTip: "南投縣土資場設置審查窗口為工務處「資源開發科」，申請前建議先確認基地與交流道、水源保護區及環境敏感區之距離限制。"
+      },
+
+      // 5 工業
+      "5-1": {
+        primary: ["nt_econ", "nt_health"],
+        co: ["nt_pw_water", "nt_epb", "nt_build"],
+        central: ["c_moea", "c_mohw"],
+        sectoralDocs: [
+          "自然泉飲用水包裝工廠興辦事業計畫書及工廠設立許可／登記申請書（建設處工商管理科）",
+          "合法水源水權狀及水質檢驗合格報告（工務處水利工程科、環保局）",
+          "食品工廠衛生管理及包裝飲用水衛生許可文件（衛生局）",
+          "土地登記謄本、地籍圖謄本（本項僅限「農2」採應經申請同意使用）"
+        ],
+        extraTip: "本項全表僅於「農業發展地區第二類（農2）」容許應經申請同意使用，須同步取得水權、環保水質認定、食品衛生及工廠登記。"
+      },
+      "5-2": {
+        primary: ["nt_econ"],
+        co: ["nt_epb", "nt_build", "nt_fire"],
+        central: ["c_moea"],
+        sectoralDocs: [
+          "無公害性小型工業設施認定申請書及製程設備清單（動力含電熱不得超過 11.25 瓩，作業廠房最大基層面積：原甲建 ≤100㎡、原乙／丙建 ≤200㎡）",
+          "環保局審查符合環境保護法規管制標準之無公害證明文件",
+          "土地登記謄本（限原註記之甲、乙、丙建）、建築物合法使用執照及商業／工廠登記文件"
+        ],
+        extraTip: "雖屬免經國土主管機關同意（❶），但動力與廠房面積限制嚴格，且須先取得環保局無公害認定，申設前請先電洽建設處工商管理科與環保局。"
+      },
+      "5-3": {
+        primary: ["nt_econ"],
+        co: ["nt_epb", "nt_build", "nt_fire"],
+        central: ["c_moea"],
+        sectoralDocs: [
+          "工廠設立許可或工廠登記申請書（建設處工商管理科）",
+          "南投縣政府核發之「低污染事業認定文件」（申請建造執照或雜項執照必備）",
+          "土地登記謄本（限依第 3 條第 1 項註記之原丁種建築用地；部分細目僅限城2-2、城2-3 報編工業區／科學園區）",
+          "建築物使用執照（工業類組）、消防安全設備合格證明及環保（空污、水污、廢清）許可文件"
+        ],
+        extraTip: "非報編工業區之原「丁種建築用地」新建廠房，務必先向建設處申請「低污染事業認定文件」再請領建照；報編工業區（如南崗工業區、竹山工業區）請逕洽各該工業區服務中心。"
+      },
+      "5-4": {
+        primary: ["nt_econ"],
+        co: ["nt_build"],
+        central: ["c_moea"],
+        sectoralDocs: [
+          "報編工業區或科學園區管理機關同意設置文件",
+          "依《產業創新條例》或《科學園區設置管理條例》規定之工業社區使用計畫及建築執照文件"
+        ],
+        extraTip: "「工業社區」於一般陸域分區皆禁止使用（╳），僅限於「城2-2、城2-3 之報編工業區及科學園區範圍內」依工業主管機關法令申請使用。"
+      },
+      "5-5": {
+        primary: ["nt_econ"],
+        co: ["nt_epb", "nt_build", "nt_health"],
+        central: ["c_moea"],
+        sectoralDocs: [
+          "生物科技產業設施興辦事業計畫書（含研發／製程說明、生物安全及廢污水與廢棄物處理計畫）",
+          "土地登記謄本、地籍圖謄本（本項僅限「城2-1、城3」採應經申請同意使用）",
+          "工廠設立許可、環境影響評估（視規模）及建築執照申請文件"
+        ],
+        extraTip: "涉及藥品、醫療器材或生技食品製造者，另須符合衛生福利部／南投縣衛生局 GMP 與相關查驗登記規定。"
+      },
+      "5-6": {
+        primary: ["nt_econ"],
+        co: ["nt_land", "nt_epb", "nt_build", "nt_agri_slope"],
+        central: ["c_moea"],
+        sectoralDocs: [
+          "依《工廠管理輔導法》核發之「特定工廠登記核准文件」（附件一必備文件！）",
+          "工業主管機關核准之「特定工廠用地計畫書」（含廠區配置、隔離綠帶或設施留設規劃、太陽能屋頂設置規劃及回饋金繳納規劃）",
+          "土地登記謄本、地籍圖謄本、國土功能分區通知書及土地使用同意書（註：依附件一附註二，特定工業設施免附環境敏感地區查詢結果文件，但位於城2-3 仍須附劃設目的主管機關無妨礙意見）",
+          "已完成變更編定為特定目的事業用地者免經國土主管機關同意（❶）；僅取得特登尚未完成用地變更者須申請應經申請同意（②）"
+        ],
+        extraTip: "依本規則第 17 條，特定工業設施建蔽率上限為 70%、容積率上限為 180%。南投縣特登工廠用地計畫輔導窗口為「建設處工商管理科／產業發展科」。"
+      },
+
+      // 6 維生基礎公共設施
+      "6-1": {
+        primary: ["local_wra_res", "nt_pw_water"],
+        co: ["nt_agri_slope", "nt_build"],
+        central: ["c_moea"],
+        sectoralDocs: [
+          "水源保護或水庫管理機關核定之工程設置計畫書與配置圖",
+          "土地登記謄本、地籍圖謄本及公有土地撥用或同意使用文件",
+          "山坡地水土保持計畫及環境保護因應措施"
+        ],
+        extraTip: "涉及水庫集水區或蓄水範圍，請先向該水庫管理機關（如中區水資源分署或台灣電力公司）確認許可範圍。"
+      },
+      "6-2": {
+        primary: ["nt_pw_civil", "nt_pw_traffic"],
+        co: ["nt_agri_slope", "nt_epb"],
+        central: ["c_motc"],
+        sectoralDocs: [
+          "交通建設主管機關核定之路線／場站興辦計畫書及工程設計圖說",
+          "土地使用權取得證明（徵收、價購、撥用或土地使用同意書）",
+          "環境影響評估、水土保持計畫及出流管制計畫（依開發規模）"
+        ],
+        extraTip: "國道、省道、鐵路、機場、纜車等分別由交通部高公局、公路局、鐵道局、民航局或縣府工務處主辦；使用面積 660㎡ 以下多屬免經同意（❶）。"
+      },
+      "6-3": {
+        primary: ["c_cwa"],
+        co: ["nt_agri_slope"],
+        central: ["c_cwa"],
+        sectoralDocs: [
+          "中央氣象署核定之氣象／地震／雨量觀測站或雷達站設置計畫書",
+          "設施配置圖（面積 660㎡ 以下免經同意、2 公頃以下應經申請同意）",
+          "土地使用同意文件或公有地撥用證明"
+        ],
+        extraTip: "氣象、地震觀測設施屬中央氣象署直轄主管業務；另請留意觀測坪四周之氣象法限制建築範圍。"
+      },
+      "6-4": {
+        primary: ["c_ncc"],
+        co: ["nt_build"],
+        central: ["c_ncc"],
+        sectoralDocs: [
+          "國家通訊傳播委員會（NCC）核發之電信基地臺架設許可／電臺設置核准文件",
+          "設備配置圖、電磁波安全評估及結構安全證明（附掛於建物或獨立鐵塔須洽建管科確認雜項執照）",
+          "土地登記謄本及土地／建物所有權人使用同意書"
+        ],
+        extraTip: "行動電話基地臺、廣播電視電臺設置許可均由國家通訊傳播委員會（NCC）直轄審核；面積 660㎡ 以下免經同意、逾 660㎡ 至 2 公頃以下應經申請同意。"
+      },
+      "6-5": {
+        primary: ["local_water", "nt_pw_water"],
+        co: ["nt_agri_slope", "nt_build"],
+        central: ["c_moea"],
+        sectoralDocs: [
+          "自來水事業機關核定之取水、淨水、配水或貯水工程計畫書",
+          "水權登記證明、水質保護措施及用地取得／土地同意文件",
+          "設施面積配置圖（660㎡ 以下免經同意，逾 660㎡ 應經申請同意）"
+        ],
+        extraTip: "南投縣公共自來水工程主要為台灣自來水公司第四區管理處辦理，簡易自來水系統則請洽縣府工務處水利工程科及各鄉鎮市公所。"
+      },
+      "6-6": {
+        primary: ["nt_pw_water", "local_wra_river"],
+        co: ["nt_agri_slope"],
+        central: ["c_moea"],
+        sectoralDocs: [
+          "水利工程計畫書、水理分析及設施配置圖（河川區域、排水設施範圍或 660㎡ 以下免經同意）",
+          "河川公地使用許可或水利建造物核准文件（濁水溪等中央管河川洽第四河川分署；縣管河川及區域排水洽工務處水利工程科）",
+          "土地登記謄本及使用同意書"
+        ],
+        extraTip: "請先確認基地所鄰接水體屬「中央管河川（第四河川分署）」或「縣管河川／區域排水（工務處水利工程科）」。"
+      },
+      "6-7": {
+        primary: ["nt_pw_water", "local_wra_river", "local_wra_res"],
+        co: [],
+        central: ["c_moea"],
+        sectoralDocs: [
+          "水庫蓄水範圍管理機關、河川或排水管理機關依法核發之核准使用許可文件",
+          "核准設施配置圖說及管理機關規定之安全維護切結文件"
+        ],
+        extraTip: "凡經該管水庫、河川或區域排水管理機關依法核准設置之設施，於全陸域分區均免經國土計畫主管機關同意（●）。"
+      },
+      "6-8": {
+        primary: ["nt_pw_sewer", "nt_epb"],
+        co: ["nt_build", "nt_agri_slope"],
+        central: ["c_nlma", "c_moenv"],
+        sectoralDocs: [
+          "污水下水道系統或廢（污）水／再生水處理設施工程計畫書",
+          "水污染防治措施計畫及放流水排放許可（環保局）",
+          "設施配置圖（660㎡ 以下免經同意，逾 660㎡ 應經申請同意）及土地同意文件"
+        ],
+        extraTip: "公共污水下水道及水資源回收中心由工務處下水道科主管；事業專用廢水處理設施請同步洽詢環保局。"
+      },
+
+      // 7 一般性公共設施
+      "7-1": {
+        primary: ["nt_epb"],
+        co: ["nt_build", "nt_agri_slope", "nt_fire"],
+        central: ["c_moenv"],
+        sectoralDocs: [
+          "廢棄物清除處理設施興辦事業計畫書及資源回收業／廢棄物清除處理機構許可申請書",
+          "污染防治計畫（防滲漏、防塵、臭味、噪音及廢水收集處理設施設計）",
+          "土地登記謄本、地籍圖謄本（屬事業廢棄物者，於農2／農3 須附非農產業專區證明及距既有聚落／工業區等 1,500 公尺距離檢核圖）",
+          "環境影響評估審查文件（達規模者）及鄰近交通動線評估"
+        ],
+        extraTip: "廢棄物清除處理設施屬高關注鄰避設施，依附表五、附表六須留設隔離綠帶（≥1.5m）與 10% 綠地，申設前請務必先洽南投縣環保局確認許可條件。"
+      },
+      "7-2": {
+        primary: ["local_post"],
+        co: ["nt_build"],
+        central: ["c_motc"],
+        sectoralDocs: [
+          "中華郵政公司設置郵政局所或郵件處理場所之核定計畫文件",
+          "土地登記謄本、地籍圖謄本及建築執照申請文件"
+        ],
+        extraTip: "郵政設施由中華郵政股份有限公司南投郵局統籌規劃設置，中央主管機關為交通部。"
+      },
+      "7-3": {
+        primary: ["local_dmv", "nt_pw_traffic"],
+        co: ["nt_econ", "nt_build", "nt_epb"],
+        central: ["c_motc"],
+        sectoralDocs: [
+          "汽車運輸業籌設申請書、場站／停車場設置計畫書或駕訓班籌設申請書（南投監理站）",
+          "土地登記謄本、地籍圖謄本及土地使用同意書（留意備註用地類別與 2 公頃上限）",
+          "基地出入口交通動線圖、停車格位配置圖及建築物合法使用證明"
+        ],
+        extraTip: "公路客運、遊覽車、貨運停車場及駕訓班請洽「南投監理站」；市區客運場站洽工務處「交通工程及管理所」；汽車修理業另洽建設處「工商管理科」。"
+      },
+      "7-4": {
+        primary: ["nt_pw_traffic"],
+        co: ["nt_build", "nt_agri_slope"],
+        central: ["c_motc"],
+        sectoralDocs: [
+          "停車場設置申請書及停車場營運管理計畫（含停車格位數、動線標線、收費方式、出入口視距與交通安全規劃）",
+          "土地登記謄本、地籍圖謄本及土地使用權同意書（國1～農3 限原乙／丙建、交通、遊憩用地且 2 公頃以下）",
+          "基地配置圖及排水鋪面說明（立體停車場須向建設處申請建築執照）",
+          "完工後向工務處交通工程及管理所申領「停車場登記證」始得對外營業收費"
+        ],
+        extraTip: "停車場全區皆屬應經申請同意（① 或 ○）；收費營業前務必向工務處「交通工程及管理所」取得停車場登記證。"
+      },
+      "7-5": {
+        primary: ["nt_civil"],
+        co: ["nt_build", "nt_agri_slope"],
+        central: ["c_nlma"],
+        sectoralDocs: [
+          "興辦行政機關廳舍或村里集會所之計畫書及預算／核定公文",
+          "土地登記謄本、地籍圖謄本及公有地撥用或土地使用同意書",
+          "建築設計圖說及無障礙空間規劃（建築管理科）"
+        ],
+        extraTip: "鄉鎮市公所、村里辦公處及集會所地方窗口為民政處「自治行政科／自治事業科」；各級政府機關廳舍由各興辦機關提報。"
+      },
+      "7-6": {
+        primary: ["nt_culture"],
+        co: ["nt_build", "nt_fire"],
+        central: ["c_moc"],
+        sectoralDocs: [
+          "博物館、藝文展演場所或文化設施設立／興辦事業計畫書（含典藏展示、營運管理及財務規劃）",
+          "土地登記謄本、地籍圖謄本（國1～農3 博物館限原特定目的事業用地；其他限甲乙丙建、遊憩、特目）",
+          "建築執照（公共集會／文化類組）及消防安全設備審查文件（電影放映場所另須符合電影片映演業管理規範）"
+        ],
+        extraTip: "私人或法人籌設私立博物館、藝文展演空間，請先洽南投縣政府文化局確認興辦事業審查標準。"
+      },
+      "7-7": {
+        primary: ["nt_edu"],
+        co: ["nt_build", "nt_fire", "nt_culture"],
+        central: ["c_edu"],
+        sectoralDocs: [
+          "學校、幼兒園或兒童課後照顧服務中心籌設申請書及設校／營運計畫書",
+          "土地登記謄本、地籍圖謄本及土地使用權證明（留意國1～農3 用地類別限制；圖書館、幼兒園、課後照顧及其他教育設施並有 2 公頃上限，學校無 2 公頃上限）",
+          "建築物使用執照（文教類組 D-3／D-4／F-3）、室內裝修合格證明及消防安全設備檢查合格文件",
+          "師資／教保人員名冊、設施設備清冊及收退費規定"
+        ],
+        extraTip: "學校請洽教育處國教科／學管科、幼兒園洽幼教科、兒童課後照顧服務中心洽社教科；公立圖書館另洽文化局。"
+      },
+      "7-8": {
+        primary: ["nt_health"],
+        co: ["nt_build", "nt_fire", "nt_epb"],
+        central: ["c_mohw"],
+        sectoralDocs: [
+          "醫療機構／護理機構／精神復健機構籌設許可申請書及計畫書（含科別、床數、人員配置）",
+          "醫事人員證書及執業執照影本、負責人資格證明",
+          "土地登記謄本、建築物使用執照（醫療照護類組 F-1／G-3）、無障礙設施及消防安全審查合格文件",
+          "醫療廢棄物委託清除處理合約及污水處理規劃（環保局）"
+        ],
+        extraTip: "診所、醫院、護理之家、產後護理機構（月子中心）設立前務必先向南投縣衛生局確認醫療區域床數管制及空間設置標準。"
+      },
+      "7-9": {
+        primary: ["nt_social"],
+        co: ["nt_health", "nt_build", "nt_fire"],
+        central: ["c_mohw"],
+        sectoralDocs: [
+          "社會福利機構或長期照顧服務機構籌設許可申請書及營運計畫書（含服務對象、規模床數、照護人力配置）",
+          "土地登記謄本、地籍圖謄本及土地建物合法使用權證明（國1、農1～農3 限甲乙丙建、遊憩、特目且 2 公頃以下；國2 限 2 公頃以下）",
+          "建築物平面配置圖（須符合長期照顧服務機構設立標準或各類社福機構樓地板面積與無障礙規定）",
+          "建築物使用執照（F-1／F-2／F-3 類組）及消防安全設備會勘合格文件"
+        ],
+        extraTip: "住宿式長照機構、日照中心、安養院、托嬰中心及社區活動中心請先洽「南投縣政府社會及勞動局（社會福利科）」；住宿式長照及居家護理類並請與「衛生局」長照窗口確認分工。"
+      },
+      "7-10": {
+        primary: ["nt_police", "nt_fire"],
+        co: ["nt_build"],
+        central: ["c_nlma", "c_oac"],
+        sectoralDocs: [
+          "警政、消防或安全設施主管機關核定之廳舍興建計畫書",
+          "土地登記謄本、公有土地撥用或租用同意文件",
+          "建築設計圖說（面積 660㎡ 以下免經同意，逾 660㎡ 至 2 公頃以下應經申請同意；國1 逾 660㎡ 並限特定用地類別）"
+        ],
+        extraTip: "警政設施由南投縣警察局辦理、消防設施由南投縣消防局辦理；南投縣為內陸縣市無海防設施需求。"
+      },
+      "7-11": {
+        primary: ["nt_civil"],
+        co: ["nt_epb", "nt_agri_slope", "nt_build"],
+        central: ["c_nlma"],
+        sectoralDocs: [
+          "殯葬設施設置申請書及興辦事業計畫書（依《殯葬管理條例》含基地位置、設施配置、營運管理、財務及回饋計畫）",
+          "土地登記謄本、地籍圖謄本（限依第 3 條第 1 項註記之原「殯葬用地」；其中殯儀館、火化場、骨灰（骸）存放設施及禮廳靈堂於國1、農1、農4非、城2-1 禁止使用）",
+          "環境影響評估（達規模者）、水土保持計畫（山坡地）及建築執照申請文件",
+          "符合《殯葬管理條例》第 8～10 條與住宅、學校、醫院、飲用水源等法定禁止距離之檢核證明"
+        ],
+        extraTip: "殯葬設施於可容許之分區皆限原「殯葬用地」且為應經申請同意（①；部分分區為 ╳ 禁止），並須依附表五、六留設隔離綠帶與 10% 綠地；窗口為民政處「宗教禮俗科」。"
+      },
+
+      // 8 能源
+      "8-1": {
+        primary: ["nt_econ"],
+        co: ["nt_fire", "nt_epb", "nt_build"],
+        central: ["c_energy", "c_moea"],
+        sectoralDocs: [
+          "加油站／加氣站／加氫站籌建申請書及興建營運計畫書（依《加油站設置管理規則》等）",
+          "基地臨接道路寬度、面寬及距學校／醫院／住宅安全距離檢核圖說",
+          "土地登記謄本、地籍圖謄本（國1、農1 石油／液化石油氣逾 660㎡ 限特定用地；加氫站限特目）",
+          "消防安全設備審查（消防局）、地下儲槽防漏與土壤地下水污染防制規劃（環保局）及建照"
+        ],
+        extraTip: "加油站、液化石油氣加氣站及加氫站之地方受理窗口為南投縣政府建設處（公用能源／工商管理相關科室），天然氣與大型油氣設施並涉經濟部能源署。"
+      },
+      "8-2": {
+        primary: ["c_energy", "nt_econ"],
+        co: ["nt_agri_slope", "nt_fire"],
+        central: ["c_energy", "c_moea"],
+        sectoralDocs: [
+          "電業籌設許可或輸配電／變電所／儲能系統設置計畫書（台電或民間電業／儲能業者）",
+          "電網併聯審查意見書、消防安全防護計畫（併網型儲能系統須嚴格符合消防安全指引）",
+          "土地登記謄本、地籍圖謄本及土地使用同意書（660㎡ 以下免經同意，逾 660㎡ 應經申請同意）"
+        ],
+        extraTip: "輸配電與變電所主要由台灣電力公司申辦；民間「併網型儲能系統」請先確認經濟部能源署與內政部消防署安全距離規範並洽縣府建設處。"
+      },
+      "8-3": {
+        primary: ["nt_econ", "c_energy"],
+        co: ["nt_agri_crop", "nt_agri_slope", "nt_epb"],
+        central: ["c_energy", "c_moea"],
+        sectoralDocs: [
+          "再生能源發電設備同意備案申請書及設置計畫書（裝置容量 2,000 瓩以下太陽光電多由縣府建設處受理；逾 2,000 瓩或風能／地熱等由經濟部能源署受理）",
+          "台電併聯審查意見書、發電設備配置圖及機電技師簽證文件",
+          "土地登記謄本、地籍圖謄本及土地使用權同意書（地面型太陽光電於原甲乙丙丁建或面積 ≤660㎡ 免經同意；非屬前開建築用地且逾 660㎡ 者，於國1、農1 禁止，於國2、農2、農3 限達一定規模申請使用許可，於農4、城2-1、城3 應經申請同意）",
+          "山坡地範圍須併辦水土保持計畫；涉及農電共生／漁電共生者須附農業處同意結合農業經營證明"
+        ],
+        extraTip: "南投縣 2,000 瓩（2MW）以下太陽光電設備認定窗口為縣府建設處；地熱發電（如溫泉區）請同步洽經濟部能源署與工務處水利工程科（水權）。"
+      },
+
+      // 9 特殊
+      "9-1": {
+        primary: ["nt_civil"],
+        co: ["nt_build", "nt_fire", "nt_agri_slope"],
+        central: ["c_nlma"],
+        sectoralDocs: [
+          "宗教建築（寺廟、教會／堂）興辦事業計畫書（含宗教組織章程、信徒名冊、財務計畫、建築規模）",
+          "土地登記謄本、地籍圖謄本及土地所有權或贈與／同意使用證明（國1～農3 限原甲乙丙建、遊憩、特目免經同意；農4、城2-1、城3 其餘土地可採應經申請同意）",
+          "建築執照設計圖說（建築管理科）、消防安全設備審查（消防局）及山坡地水土保持計畫",
+          "完工取得使用執照後向民政處宗教禮俗科辦理寺廟登記（教會依財團法人或人民團體規定辦理）"
+        ],
+        extraTip: "寺廟與宗教建築地方主管窗口為南投縣政府民政處「宗教禮俗科」，若原屬既有未登記寺廟申請補辦合法化，請向該科洽詢宗教輔導專案。"
+      },
+      "9-2": {
+        primary: ["nt_pw_traffic", "c_mpb"],
+        co: ["nt_build", "nt_epb"],
+        central: ["c_motc", "c_mpb"],
+        sectoralDocs: [
+          "貨櫃集散站經營業籌設許可申請書及營運計畫書（含貨櫃儲放容量、聯外道路交通影響評估）",
+          "土地登記謄本、地籍圖謄本（本項僅限「城2-1」採應經申請同意使用）",
+          "基地配置圖、地磅及裝卸機具規劃與噪音防制計畫"
+        ],
+        extraTip: "貨櫃集散站全表僅於「城鄉發展地區第二類之一（城2-1）」容許應經申請同意使用。"
+      },
+      "9-3": {
+        primary: ["nt_social", "c_mol"],
+        co: ["nt_build", "nt_fire"],
+        central: ["c_mol"],
+        sectoralDocs: [
+          "職業安全衛生教育訓練單位或技術士技能檢定術科測試場地評鑑／籌設申請書（勞動部職安署／勞動力發展署技能檢定中心）",
+          "術科場地平面配置圖、機具設備清冊及安全衛生防護計畫",
+          "土地登記謄本、地籍圖謄本（國1～農3 限原甲乙丙丁建、遊憩、特定目的事業用地且 ≤2 公頃（屬應經申請同意）；農4 ≤3 公頃）及合法建物證明"
+        ],
+        extraTip: "術科場地資格評鑑由勞動部（職安署／技檢中心）核定，地方勞工業務諮詢可洽縣府社會及勞動局「勞工行政科」。"
+      },
+      "9-4": {
+        primary: ["nt_tour_dev", "nt_pw_water"],
+        co: ["nt_agri_slope", "c_gsmma"],
+        central: ["c_motc", "c_moea"],
+        sectoralDocs: [
+          "溫泉開發許可申請書及溫泉開發及使用計畫書（由應用地質技師／水利技師等簽證，向觀光處提出）",
+          "溫泉水權登記申請書（工務處水利工程科）",
+          "土地登記謄本、地籍圖謄本（國1～農4 面積限 10㎡ 以下；城2-1、城3 限 30㎡ 以下）及土地使用同意書",
+          "水土保持申報文件（山坡地）及溫泉取供事業經營許可文件"
+        ],
+        extraTip: "南投縣溫泉區（如東埔、廬山／福興、北港溪、埔里等）鑿井與儲槽均須依《溫泉法》取得開發許可與水權，且面積限制極嚴（10㎡／30㎡ 以下）。"
+      },
+      "9-5": {
+        primary: ["c_mnd"],
+        co: ["nt_civil"],
+        central: ["c_mnd"],
+        sectoralDocs: [
+          "國防部核定之軍事設施興建或使用計畫文件",
+          "用地取得／公有地撥用文件及安全管制說明（面積 660㎡ 以下免經同意，逾 660㎡ 應經申請同意）"
+        ],
+        extraTip: "國防設施屬國防部直轄權責，一般民間不適用；民眾若涉及軍事禁限建或要塞堡壘地帶查詢，可透過環境敏感地區單一窗口確認。"
+      },
+      "9-6": {
+        primary: ["c_moea", "nt_econ"],
+        co: ["nt_build"],
+        central: ["c_moea"],
+        sectoralDocs: [
+          "電磁波相容（EMC）檢測實驗室興辦事業計畫書及經濟部標準檢驗局指定／認證計畫",
+          "土地登記謄本、地籍圖謄本（僅限國2、城2-1 ≤2 公頃，及農3 限原丁建／特目且 ≤2 公頃）",
+          "測試場地屏蔽室建築圖說及周邊電磁干擾距離評估"
+        ],
+        extraTip: "本項限於國2、農3、城2-1 採應經申請同意申設，主管法規為經濟部標準檢驗局商品檢驗指定試驗室相關規定。"
+      },
+      "9-7": {
+        primary: ["c_gsmma"],
+        co: ["nt_fire", "nt_police"],
+        central: ["c_gsmma", "c_moea"],
+        sectoralDocs: [
+          "依《事業用爆炸物管理條例》向經濟部地質調查及礦業管理中心申請火藥庫設置核准文件",
+          "火藥庫構造安全設計圖、防爆堤及與周圍民宅／道路安全距離測量圖",
+          "土地登記謄本、地籍圖謄本（限國2、農3 且面積 1 公頃以下）及警政／消防安全通報計畫"
+        ],
+        extraTip: "事業用爆炸物火藥庫屬高度管制設施，由經濟部地質調查及礦業管理中心直轄審查，僅限國2、農3 且面積 1 公頃以下。"
+      },
+
+      // 10 其他
+      "10-1": {
+        primary: ["nt_build", "nt_land"],
+        co: ["nt_agri_slope"],
+        central: ["c_nlma"],
+        sectoralDocs: [
+          "建築線指示（定）申請書及私設通路設置圖說（須證實基地屬原甲／乙／丙／丁建未面臨建築線，或集村農舍出入必要）",
+          "私設通路土地所有權人出具之「土地使用權同意書」（或通行權證明）",
+          "土地登記謄本、地籍圖謄本（山坡地開闢通路另須向農業處山坡地管理科辦水保申報）"
+        ],
+        extraTip: "袋地申請私設通路免經國土主管機關同意（❶），但須符合建築法私設通路寬度規定，實務上係併同建造執照向建設處建築管理科申請審查。"
+      },
+      "10-2": {
+        primary: ["nt_urban", "nt_land"],
+        co: ["nt_agri_forest"],
+        central: ["c_nlma"],
+        sectoralDocs: [
+          "依國土計畫應經申請同意使用計畫書或使用許可計畫核准之綠地配置圖說（附表六綠地留設）",
+          "如屬公私部門單獨闢建景觀綠地，檢附綠美化植栽配置圖及土地使用同意書"
+        ],
+        extraTip: "多為配合主體開發案依附表六規劃留設之 10% 綠地，應隨主體案件一併向目的事業主管機關及地政處提報。"
+      },
+      "10-3": {
+        primary: ["nt_land", "nt_econ"],
+        co: ["nt_agri_crop"],
+        central: ["c_nlma"],
+        sectoralDocs: [
+          "依本規則附表五（隔離綠帶或設施，寬度至少 1.5 公尺）於使用計畫書中載明之隔離綠帶／隔離設施配置圖說",
+          "若以道路、平面停車場、水道、公園、滯洪池等開放性設施作為隔離設施者，檢附相關設計圖說"
+        ],
+        extraTip: "隔離綠帶與隔離設施係附隨主體興辦事業（依附表五或特登工廠規定）所留設，請隨主體申請案件一併審查。"
+      },
+
+      // 附表二：海洋資源地區（南投縣無海域轄區，提供中央主管機關）
+      "海1": { primary: ["c_oac"], co: [], central: ["c_oac"], isMarine: true, sectoralDocs: ["依各類海域保護（育、留）區劃設法令（如野生動物保育法、漁業法、海岸管理法等）規定辦理。"] },
+      "海2": { primary: ["c_fa"], co: ["c_oac"], central: ["c_fa", "c_moa"], isMarine: true, sectoralDocs: ["漁業權（定置、區劃、專用）核准申請書、海域坐標（WGS84）範圍圖及漁業經營計畫書（漁業署／臨海縣市政府）。"] },
+      "海3": { primary: ["c_energy"], co: ["c_mpb", "c_fa", "c_moenv"], central: ["c_energy", "c_moea"], isMarine: true, sectoralDocs: ["離岸風電／海洋能籌設許可申請書、環境影響評估核定本、航安評估及漁業協調意見文件。"] },
+      "海4": { primary: ["c_gsmma"], co: ["c_oac", "c_moenv"], central: ["c_gsmma", "c_moea"], isMarine: true, sectoralDocs: ["海域礦業權執照、探採礦開發計畫書、環評審查結論及海洋污染防治計畫。"] },
+      "海5": { primary: ["c_gsmma"], co: ["c_oac", "c_moenv"], central: ["c_gsmma", "c_moea"], isMarine: true, sectoralDocs: ["海域土石採取許可申請書、海域生態影響評估及航行安全因應措施。"] },
+      "海6": { primary: ["c_moea"], co: ["c_moenv"], central: ["c_moea"], isMarine: true, sectoralDocs: ["深層海水取水或海水淡化設施工程計畫書、取排水管線布設坐標圖及環評文件（經濟部水利署／產發署）。"] },
+      "海7": { primary: ["c_motc", "c_oac"], co: [], central: ["c_motc", "c_oac"], isMarine: true, sectoralDocs: ["水域遊憩活動營運計畫或海上平台設置安全規範文件（交通部觀光署／海洋委員會）。"] },
+      "海8": { primary: ["c_mpb"], co: ["c_oac"], central: ["c_mpb", "c_motc"], isMarine: true, sectoralDocs: ["商港／漁港港區建設計畫、航道疏濬工程計畫及船舶航行安全評估文件。"] },
+      "海9": { primary: ["c_motc", "c_energy", "c_ncc"], co: ["c_mpb", "c_oac"], central: ["c_motc", "c_moea"], isMarine: true, sectoralDocs: ["海底電纜／輸油氣管線／海堤／跨海橋樑路線坐標圖（WGS84）、目的事業主管機關核定文件及航安協調文件。"] },
+      "海10": { primary: ["c_oac", "c_cwa"], co: ["c_moc"], central: ["c_oac"], isMarine: true, sectoralDocs: ["海洋科學研究或水下文化資產調查計畫書、浮標／儀器布放坐標圖及使用期間規劃。"] },
+      "海11": { primary: ["c_moenv"], co: ["c_oac"], central: ["c_moenv"], isMarine: true, sectoralDocs: ["海洋放流管線或海洋棄置許可申請書（依海洋污染防治法）、水質監測與環評審查文件。"] },
+      "海12": { primary: ["c_mnd"], co: ["c_oac"], central: ["c_mnd"], isMarine: true, sectoralDocs: ["國防部核定之軍事用海範圍坐標及航行管制公告文件。"] },
+      "海13": { primary: ["c_cip"], co: ["c_oac"], central: ["c_cip"], isMarine: true, sectoralDocs: ["原住民族傳統海域範圍認定及依原住民族基本法辦理之部落諮商與使用計畫文件。"] }
+    };
+
+    // 細目特例覆寫（同項次下不同細目對應不同承辦局處）
+    function resolveSubItemGuide(row) {
+      const base = ITEM_GUIDE_RULES[row.no] || {
+        primary: ["nt_land"],
+        co: [],
+        central: ["c_nlma"],
+        sectoralDocs: ["目的事業主管機關規定之興辦事業計畫書或原則同意文件", "土地登記謄本、地籍圖謄本及土地使用同意書"],
+        extraTip: ""
+      };
+      const guide = {
+        primary: [...base.primary],
+        co: [...base.co],
+        central: [...base.central],
+        sectoralDocs: [...base.sectoralDocs],
+        extraTip: base.extraTip || "",
+        isMarine: Boolean(base.isMarine)
+      };
+
+      const sub = row.sub;
+      // 1-7 農產品批發市場 / 製儲銷設施
+      if (row.no === "1-7" && (sub === "農產品批發市場" || sub === "農產品製儲銷設施")) {
+        guide.primary = ["nt_agri_market", "nt_agri_crop"];
+        guide.sectoralDocs = sub === "農產品批發市場"
+          ? [
+              "依《農產品市場交易法》提送之農產品批發市場籌設／設立計畫書（含交易設施配置、動線、營運管理及財務計畫）",
+              "最近 3 個月內土地登記謄本、地籍圖謄本及土地使用權同意書",
+              "基地配置圖、建築設計圖說（建築管理科）、廢污水與廢棄物處理規劃（環保局）及交通動線評估",
+              "位於農1～農4 者須先取得農業處原則同意／興辦事業核准，再向地政處申請國土計畫使用同意"
+            ]
+          : [
+              "農產品製儲銷設施興辦事業計畫書／營運計畫書（含冷鏈、加工、分級包裝、儲運設施配置與面積）",
+              "最近 3 個月內土地登記謄本、地籍圖謄本及土地使用權同意書",
+              "設施配置圖、建築執照申請書圖及環保、消防相關檢核文件",
+              "位於農1～農4 者須先取得農業處原則同意／興辦事業核准，再向地政處申請國土計畫使用同意"
+            ];
+        guide.extraTip = "農產品批發市場及農產品製儲銷設施於農1～農4 屬應經申請同意（○）、城2-1 及城3 免經同意（●），建議先洽縣府農業處行銷企劃科及農務發展科確認興辦事業審查規定。";
+      }
+      // 1-11 農舍作民宿
+      if (row.no === "1-11" && sub === "民宿") {
+        guide.primary = ["nt_tour_ind", "nt_agri_crop"];
+        guide.co = ["nt_build", "nt_fire"];
+        guide.central = ["c_motc", "c_moa"];
+        guide.sectoralDocs = [
+          "民宿設立登記申請書（向南投縣政府觀光處觀光產業科提出）",
+          "已領有合法「農舍使用執照」影本及土地登記謄本（限原註記農牧、林業、養殖、鹽業用地，且須位於民宿管理辦法第 4 條但書規定之休閒農業區、觀光地區、原住民族地區、偏遠地區等）",
+          "農舍建物平面配置圖（客房數原則 8 間以下，依民宿管理辦法）、消防安全設備檢修及責任保險證明",
+          "原為林業用地者，須檢附 102 年 9 月 21 日修正生效前取得農舍使用執照之證明文件"
+        ];
+        guide.extraTip = "農舍申請經營民宿須同時符合農業發展條例之農舍使用規範與民宿管理辦法區位條件，登記窗口為觀光處「觀光產業科」。";
+      }
+      // 2-1 住宅作民宿
+      if (row.no === "2-1" && sub === "民宿") {
+        guide.primary = ["nt_tour_ind"];
+        guide.co = ["nt_build", "nt_fire"];
+        guide.central = ["c_motc"];
+        guide.sectoralDocs = [
+          "民宿設立登記申請書及基本資料表（觀光處觀光產業科）",
+          "土地登記謄本、合法住宅使用執照影本（原甲、乙、丙建免經國土主管機關同意）",
+          "房間配置圖（原則客房數 8 間以下、面積上限依民宿管理辦法）、消防安全設備檢查及公共意外責任險保單",
+          "申請人身分證明及房屋所有權或租賃使用同意文件"
+        ];
+        guide.extraTip = "民宿登記窗口為南投縣政府觀光處「觀光產業科」；若建物尚未興建，須先向建設處建築管理科請領住宅建造執照及使用執照。";
+      }
+      // 2-5 農(漁)團體辦公廳舍
+      if (row.no === "2-5" && sub.includes("農(漁)團體")) {
+        guide.primary = ["nt_agri_guide", "nt_build"];
+        guide.central = ["c_moa"];
+        guide.sectoralDocs = [
+          "農會／漁會理事會決議及興辦辦公廳舍計畫書（農業處農民輔導科核備）",
+          "土地登記謄本、地籍圖謄本及建築執照申請書圖"
+        ];
+        extraTipNote(guide, "各鄉鎮市農會興建辦公廳舍或相關設施，請先洽農業處「農民輔導科」核備再辦理建照。");
+      }
+      // 2-6 金融保險 / 健身服務
+      if (row.no === "2-6" && sub === "金融保險設施") {
+        guide.primary = ["nt_econ", "nt_build"];
+        guide.extraTip = "銀行、保險、證券及信用合作社分支機構設立，須先取得中央「金融監督管理委員會（02-8968-0899）」核准函，再辦理建物使用與商業登記。";
+      }
+      if (row.no === "2-6" && sub === "健身服務設施") {
+        guide.primary = ["nt_edu", "nt_econ"];
+        guide.co = ["nt_build", "nt_fire"];
+        guide.central = ["c_edu", "c_moea"];
+        guide.extraTip = "健身房、運動中心等營業場所除商業登記與建管消防外，亦須符合教育部體育署／縣府教育處（運動發展科）之定型化契約與安全管理規範。";
+      }
+      // 3-1 國際觀光旅館（中央觀光署主管）
+      if (row.no === "3-1" && sub === "國際觀光旅館") {
+        guide.primary = ["c_motc", "nt_tour_ind"];
+        guide.extraTip = "國際觀光旅館之籌設與營業執照由「交通部觀光署」受理核發，地方建管、消防、衛生及土地使用配合事項請洽南投縣政府相關局處。";
+      }
+      // 3-3 露營相關設施
+      if (row.no === "3-3" && sub === "露營相關設施") {
+        guide.primary = ["nt_tour_ind", "nt_tour_dev"];
+        guide.co = ["nt_agri_crop", "nt_agri_forest", "nt_agri_slope", "nt_epb"];
+        guide.central = ["c_motc"];
+        guide.sectoralDocs = [
+          "露營場申請文件（依《露營場管理要點》及縣府公告流程向觀光處提出，請先電洽確認現行申請程序與表單）",
+          "土地登記謄本、地籍圖謄本及土地使用同意書（農牧／林業用地限面積未達 1 公頃、非位於 19 種環境敏感地區，且相關露營設施合計不得超過基地面積 10% 且 ≤660㎡；林業用地限設營位及衛生設施，依露營場管理要點辦理）",
+          "露營場配置圖、建築物／設施面積檢核表、廢污水處理（須設建築物污水處理設施）及水土保持檢核文件",
+          "依縣府程序取得露營場登記證後，始得合法營業（是否分階段辦理，請以觀光處最新規定為準）"
+        ];
+        guide.extraTip = "南投縣為露營場申設熱區！原「農牧用地／林業用地」屬 3-3 條件 ②（應經申請同意），務必先確認未落入土石流潛勢溪流、水庫集水區等 19 項敏感區，並洽觀光處「觀光永續科／觀光產業科」輔導申請。";
+      }
+      // 3-3 體育運動場館 / 高爾夫球場 / 無動力飛行
+      if (row.no === "3-3" && (sub === "球場" || sub === "溜冰場" || sub === "游泳池" || sub === "綜合運動場" || sub === "運動場館及其附屬設施" || sub === "無動力飛行運動相關設施" || sub.includes("高爾夫球場"))) {
+        guide.primary = ["nt_edu"];
+        guide.co = ["nt_build", "nt_agri_slope", "nt_fire"];
+        guide.central = ["c_edu"];
+        if (sub.includes("高爾夫球場")) {
+          guide.co = ["nt_tour_dev", "nt_build", "nt_agri_slope", "nt_epb"];
+          guide.extraTip = "高爾夫球場全表僅限「城2-1、城3」採應經申請同意申設，須依《高爾夫球場管理規則》經縣府核轉教育部體育署審查，並留意環評與水保規定。";
+        } else if (sub === "無動力飛行運動相關設施") {
+          guide.sectoralDocs = [
+            "依《無動力飛行運動及其經營管理辦法》提送之場地設置申請書及安全營運管理計畫（教育處運動發展科／體育保健科）",
+            "起飛場、降落場土地登記謄本、地籍圖謄本及土地使用同意書（農1 限原丁建；國1/國2/農2/農3 之農牧／林業用地須符辦法規範）",
+            "空域協調文件、專業人員證照及公共意外責任險證明"
+          ];
+          guide.extraTip = "南投縣埔里虎頭山等區為無動力飛行運動（飛行傘）重點場域，場地核准窗口為教育處「運動發展科／體育保健科」，並須符空域與保險規定。";
+        }
+      }
+      // 3-3 大型特定遊憩（僅限城2-1、城3）
+      if (row.no === "3-3" && (sub === "賽車場" || sub === "遊樂園及主題樂園" || sub === "水族館" || sub === "動物園")) {
+        guide.extraTip = `「${sub}」於國1～農4 皆禁止使用（╳），僅限於「城2-1、城3」採應經申請同意申設（達一定規模並須辦使用許可與環境影響評估）。`;
+      }
+      // 3-3 超輕型載具起降場
+      if (row.no === "3-3" && sub === "超輕型載具起降場") {
+        guide.primary = ["c_caa", "nt_tour_dev"];
+        guide.central = ["c_caa", "c_motc"];
+        guide.sectoralDocs = [
+          "依《超輕型載具管理辦法》向交通部民用航空局申請活動場地（起降場）核准計畫書",
+          "空域協調同意文件、飛航安全管理計畫、跑道及設施配置圖",
+          "土地登記謄本、地籍圖謄本及土地使用權同意書"
+        ];
+        guide.extraTip = "超輕型載具起降場涉及空域與飛安，須先經「交通部民用航空局」會商相關機關核准活動場地。";
+      }
+      // 3-4 山屋
+      if (row.no === "3-4" && sub === "山屋") {
+        guide.primary = ["local_forest", "nt_agri_forest"];
+        guide.co = ["nt_tour_dev", "nt_agri_slope"];
+        guide.central = ["c_moa"];
+        guide.extraTip = "山屋僅限於國1、國2 設置（660㎡ 以下免經同意、逾 660㎡ 應經同意）；位於國有林地者由林業及自然保育署南投分署主管。";
+      }
+      // 5-3 汽車修理業 / 加油站
+      if (row.no === "5-3" && sub === "汽車修理業") {
+        guide.primary = ["nt_econ", "local_dmv"];
+        guide.co = ["nt_epb", "nt_build"];
+      }
+      if (row.no === "5-3" && sub === "加油站及汽車加氣站") {
+        guide.primary = ["nt_econ"];
+        guide.co = ["nt_fire", "nt_epb"];
+        guide.central = ["c_energy", "c_moea"];
+      }
+      // 6-2 航空／港埠細目分流
+      if (row.no === "6-2" && (sub === "飛行場" || sub === "民用機場" || sub.includes("助導航"))) {
+        guide.primary = ["c_caa"];
+        guide.co = ["nt_pw_traffic", "nt_agri_slope"];
+        guide.central = ["c_caa", "c_motc"];
+        guide.extraTip = "飛行場、民用機場及助導航設施涉及空域與飛安，中央主管機關為「交通部民用航空局」。";
+      } else if (row.no === "6-2" && (sub.includes("港灣") || sub === "商港")) {
+        guide.primary = ["c_mpb"];
+        guide.co = ["nt_pw_water"];
+        guide.central = ["c_mpb", "c_motc"];
+        guide.extraTip = "商港及港灣設施中央主管機關為交通部航港局（南投縣為內陸縣市無商港海岸線）。";
+      }
+      // 7-3 汽車修理業
+      if (row.no === "7-3" && sub === "汽車修理業") {
+        guide.primary = ["nt_econ", "local_dmv"];
+        guide.co = ["nt_epb", "nt_build", "nt_fire"];
+        guide.central = ["c_moea", "c_motc"];
+        guide.sectoralDocs = [
+          "商業登記或工廠登記申請書（建設處工商管理科；從事車體烤漆／鈑金等達規模者須辦工廠登記）",
+          "土地登記謄本、地籍圖謄本（國1～農3 限原乙／丙建、交通、遊憩用地且 2 公頃以下）",
+          "廢機油／廢零件貯存及油水分離設施規劃（環保局）與合法建物使用執照"
+        ];
+      }
+      // 7-7 圖書館
+      if (row.no === "7-7" && sub === "圖書館") {
+        guide.primary = ["nt_culture", "nt_edu"];
+        guide.central = ["c_edu", "c_moc"];
+      }
+      // 7-9 長期照顧服務機構
+      if (row.no === "7-9" && sub === "長期照顧服務機構") {
+        guide.primary = ["nt_social", "nt_health"];
+        guide.co = ["nt_build", "nt_fire"];
+        guide.central = ["c_mohw"];
+        guide.extraTip = "長期照顧服務機構（日照中心、小規模多機能、住宿式長照機構）於南投縣依機構類型分由「社會及勞動局」及「衛生局」受理籌設許可，申設前請先電洽確認承辦單位。";
+      }
+      // 7-10 個別安全設施
+      if (row.no === "7-10" && sub === "警政設施") {
+        guide.primary = ["nt_police"];
+        guide.central = ["c_nlma"];
+      } else if (row.no === "7-10" && sub === "消防設施") {
+        guide.primary = ["nt_fire"];
+        guide.central = ["c_nlma"];
+      } else if (row.no === "7-10" && sub.includes("海防")) {
+        guide.primary = ["c_oac"];
+        guide.central = ["c_oac"];
+        guide.extraTip = "南投縣為內陸縣市無海岸線，本項僅適用於臨海地區之海巡／岸巡安全設施。";
+      }
+
+      return guide;
+    }
+
+    function extraTipNote(guide, txt) {
+      guide.extraTip = txt;
+    }
+
+    // 依據 113年11月規則附表五、附表六、附表七，自動判定應經申請同意時是否須留設隔離綠帶／綠地／必要性服務設施
+    function getAttachmentReminders(row) {
+      if (row._tableType !== "land") return [];
+      const pills = [];
+      const isZhuShangOrGuanGuang = row.gNo === 2 || row.gNo === 3;
+      const greenItems = new Set(["1-14", "4-1", "4-3", "4-6", "7-1", "7-11"]);
+
+      // 附表五（隔離綠帶或設施 >= 1.5m）
+      if (isZhuShangOrGuanGuang) {
+        pills.push("附表五：國1～農3 申請同意應留設 ≥1.5m 隔離綠帶（農4／城2-1／城3 面積達 2 公頃以上適用）");
+      } else if (greenItems.has(row.no) || row.no === "5-6" || row.gNo === 6 || row.gNo === 7 || row.gNo === 8 || ["1-3","1-4","1-7","1-8","1-9","1-12","1-13","1-15","1-16","1-17","5-1","9-3","9-5","9-6","9-7"].includes(row.no)) {
+        pills.push("附表五：屬應經申請同意案件時，依所在分區可能須於邊界留設 ≥1.5m 隔離綠帶或隔離設施（線狀設施除外）");
+      }
+
+      // 附表六（綠地 10%）
+      if (isZhuShangOrGuanGuang) {
+        pills.push("附表六：國1～農3 面積達 1 公頃（農4／城2-1／城3 達 2 公頃）應規劃全區 10% 綠地");
+      } else if (greenItems.has(row.no)) {
+        pills.push("附表六：應經申請同意時，原則應規劃全區 10% 土地作為綠地");
+      }
+
+      // 附表七（必要性服務設施 30%）
+      if (isZhuShangOrGuanGuang) {
+        pills.push("附表七：國1～農3 面積達 1 公頃（農4／城2-1／城3 達 2 公頃）應規劃全區 30% 必要性服務設施（含綠地）");
+      }
+
+      return pills;
+    }
+
+    // 依 113年11月規則第 21 條、附件一／附件三整理國土計畫「應經申請同意」法定應備書件
+    function getStatutoryDocs(row) {
+      if (row._tableType === "marine") {
+        return [
+          "應經申請同意申請書及使用計畫書（附件三，含 WGS84 坐標範圍圖 .SHP 檔、立體使用情形及預計使用期間）",
+          "申請人（自然人身分證影本；法人附負責人身分證及設立登記文件）清冊",
+          "受理申請日往前起算最近 1 年內之「環境敏感地區查詢結果文件」",
+          "申請使用項目（細目）之目的事業主管機關原則同意或支持意見文件",
+          "國土功能分區通知書、土地權利證明文件或公有地同意文件",
+          "涉環境敏感地區者之主管機關意見文件；涉既有海域許可者之相容使用同意文件；涉原住民族海域者之原基法第 21 條諮商完成證明"
+        ];
+      }
+      const docs = [
+        "應經申請同意申請書及使用計畫書（附件一：含申請範圍圖 .SHP 檔／TWD97 坐標系統、位置圖 1/5000、套繪環境敏感區圖 1/1200 及現況照片）",
+        "申請人清冊（自然人附身分證影本；法人附負責人身分證影本及設立登記文件）",
+        "最近 3 個月內核發之「土地登記謄本」及「地籍圖謄本」（可檢附 PDF 電子謄本）",
+        "「國土功能分區通知書」（可檢附 PDF）",
+        "「土地使用同意書」或公有土地申請同意證明文件（申請人為土地所有權人者免附）",
+        "受理申請日往前起算最近 1 年內之「環境敏感地區查詢結果文件」（至內政部環境敏感地區單一窗口查詢平台申請；屬 5-6 特定工業設施者依附件一附註二免附）",
+        "申請使用項目（細目）之「目的事業主管機關原則同意或支持意見文件」（以興辦事業計畫核准文件取代者併同檢附）",
+        "其他特定文件：位於環境敏感地區附各該主管機關無違反意見；位於供家用或公共給水之水庫集水區附水保／環保／水利同意文件；屬原住民族土地者附依原基法第 21 條完成諮商證明文件；屬 5-6 特定工業設施者附「特定工廠登記核准文件」；位於城2-3 者附劃設目的主管機關無妨礙意見"
+      ];
+      return docs;
+    }
+
+    // =========================================================================
+    // 4-E. 詳情彈窗渲染（點擊細目顯示南投縣窗口、電話、地址、應備資料與免責聲明）
+    // =========================================================================
+    function renderAgencyCardHtml(agencyKey, overrideRole) {
+      const a = AGENCY_DIR[agencyKey];
+      if (!a) return "";
+      const telHref = `tel:${a.phone.replace(/[^0-9+]/g, "")}`;
+      const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.addr)}`;
+      return `
+        <div class="agency-card">
+          <div class="agency-card-head">
+            <span class="agency-name">${escapeHtml(a.name)}</span>
+            <span class="agency-role-tag">${escapeHtml(overrideRole || a.role)}</span>
+          </div>
+          <div class="agency-info-grid">
+            <div class="agency-info-item"><strong>專線／電話：</strong><a href="${telHref}">${escapeHtml(a.phone)}</a></div>
+            <div class="agency-info-item"><strong>分機／備用：</strong>${escapeHtml(a.ext)}</div>
+            <div class="agency-info-item" style="grid-column: 1 / -1;">
+              <strong>機關地址：</strong>
+              <a href="${mapHref}" target="_blank" rel="noopener noreferrer" title="在 Google 地圖開啟位置">${escapeHtml(a.addr)} ↗</a>
+            </div>
+          </div>
+          <div class="agency-duty"><strong>承辦業務：</strong>${escapeHtml(a.duty)}</div>
+        </div>
+      `;
+    }
+
+    let lastFocusEl = null;
+
+    function openDetailModal(rowId, contextSource) {
+      const row = ROW_BY_ID[rowId];
+      if (!row) return;
+
+      const guide = resolveSubItemGuide(row);
+      const isLand = row._tableType === "land";
+      const modalEl = document.getElementById("detailModal");
+      const titleEl = document.getElementById("modalTitle");
+      const metaEl = document.getElementById("modalMeta");
+      const bodyEl = document.getElementById("modalBody");
+
+      titleEl.textContent = `${row.sub}（南投縣申辦窗口與應備資料指引）`;
+      metaEl.textContent = isLand
+        ? `附表一（陸域部分）｜群組 ${row.gNo} ${row.gName}｜項次 ${row.no}：${row.cat}`
+        : `附表二（海洋資源地區）｜項次 ${row.dispNo}：${row.cat}`;
+
+      // 區塊 1：當前分區管制狀態與申辦流程提醒
+      let zoneChipsHtml = "";
+      let flowClass = "";
+      let flowText = "";
+      let isCurrentMode1AllExempt = false;
+
+      if (contextSource === "mode1" && selectedZoneIds.length > 0) {
+        const activeZones = [];
+        const selObjs = selectedZoneIds.map(id => ZONE_LOOKUP[id]).filter(Boolean);
+        if (isLand && selObjs.filter(z => z.table === "land").length === 0 && selectedZoneIds.includes("城2-3")) {
+          activeZones.push(
+            { label: "城2-3 非山坡地（比照農2）", activeIdx: 3 },
+            { label: "城2-3 山坡地（比照農3）", activeIdx: 4 }
+          );
+        } else {
+          selObjs.filter(z => z.table === row._tableType).forEach(z => activeZones.push(z));
+        }
+
+        if (activeZones.length > 0) {
+          const statuses = activeZones.map(z => {
+            const sym = row.vals[z.activeIdx];
+            const info = classifySymbol(sym);
+            return { label: z.label, sym, info };
+          });
+          zoneChipsHtml = `
+            <div class="modal-zone-chips">
+              ${statuses.map(s => `
+                <span class="modal-zone-chip">
+                  <span>${escapeHtml(s.label)}</span>
+                  <span class="sym-pill ${s.info.cssPill}">${escapeHtml(s.sym)}</span>
+                  <span style="font-size:0.8rem; color:#475569;">${escapeHtml(s.info.shortLabel)}</span>
+                </span>
+              `).join("")}
+            </div>
+          `;
+          const allForbidden = statuses.every(s => s.info.type === "forbidden");
+          const allExempt = statuses.every(s => s.info.type === "exempt");
+          isCurrentMode1AllExempt = allExempt;
+          if (guide.isMarine) {
+            flowClass = "is-forbidden";
+            flowText = "<strong>※ 南投縣轄區提醒：</strong>南投縣為臺灣唯一內陸縣市，<strong>無海洋資源地區管轄海域</strong>；海域應經申請同意案件係由中央國土計畫主管機關（內政部）受理。以下為本海域項目之中央目的事業主管機關聯絡窗口，供跨縣市案件參考。";
+          } else if (allForbidden) {
+            flowClass = "is-forbidden";
+            flowText = "<strong>目前所選分區管制狀態：禁止使用（╳）。</strong>以下提供之目的事業主管機關窗口，供您確認是否有既有合法權利保障（第 33 條）、其他適用分區或替代方案參考。";
+          } else if (allExempt) {
+            flowClass = "is-exempt";
+            flowText = "<strong>申辦流程提醒（免經國土計畫主管機關同意 ●／❶）：</strong>本項於目前所選分區符合條件時，<strong>免向南投縣政府地政處申請使用同意</strong>；但仍請直接向下方「南投縣目的事業主管機關」確認並辦理相關容許、設立登記或建築執照。";
+          } else {
+            flowClass = "is-consent";
+            flowText = "<strong>申辦流程提醒（涉及應經申請同意 ○／①／② 或複合條件）：</strong>建議實務辦理順序為：① 先洽下方<strong>「目的事業主管機關」</strong>確認事業法令規範並取得「原則同意或支持意見文件」（或興辦事業計畫核准）→ ② 備齊附件一書件向<strong>「國土計畫主管機關（南投縣政府地政處地用管理科）」</strong>申請使用同意（達一定規模或性質特殊者改申請使用許可）→ ③ 核准後再依規定申辦建築執照或設立登記。";
+          }
+        }
+      } else {
+        // 分頁 2 開啟彈窗：自動摘要各可容許分區，方便檢視與單獨列印
+        const zoneList = isLand ? LAND_ZONES : MARINE_ZONES;
+        const allowedChips = zoneList
+          .map(z => ({ short: z.short, sym: row.vals[z.idx], info: classifySymbol(row.vals[z.idx]) }))
+          .filter(x => x.info.type !== "forbidden");
+        if (allowedChips.length > 0) {
+          zoneChipsHtml = `
+            <div style="font-size:0.82rem; font-weight:700; color:#475569; margin-bottom:5px;">本細目可容許使用分區一覽（未列出者為 ╳ 禁止）：</div>
+            <div class="modal-zone-chips">
+              ${allowedChips.map(s => `
+                <span class="modal-zone-chip">
+                  <span>${escapeHtml(s.short)}</span>
+                  <span class="sym-pill ${s.info.cssPill}" style="padding:1px 6px; font-size:0.8rem;">${escapeHtml(s.sym)}</span>
+                </span>
+              `).join("")}
+            </div>
+          `;
+        } else {
+          zoneChipsHtml = `<div style="font-size:0.84rem; font-weight:700; color:#991b1b; margin-bottom:8px;">本附表各分區均為 ╳ 禁止使用（請留意備註是否限城2-2／城2-3報編工業區或科學園區）。</div>`;
+        }
+      }
+
+      if (!flowText) {
+        if (guide.isMarine) {
+          flowClass = "is-forbidden";
+          flowText = "<strong>※ 南投縣轄區提醒：</strong>南投縣為臺灣唯一內陸縣市，<strong>無海洋資源地區管轄海域</strong>；下列為本海域項目之中央目的事業主管機關聯絡窗口，供跨縣市案件查詢參考。";
+        } else {
+          flowClass = "is-consent";
+          flowText = "<strong>實務申辦流程提醒：</strong>若您的土地位於「免經同意（●／❶）」分區且符合備註用地條件，請逕洽下方<strong>南投縣目的事業主管機關</strong>申辦容許、登記或建照；若屬「應經申請同意（○／①／②）」，請先向<strong>目的事業主管機關</strong>取得原則同意／支持意見，再向<strong>南投縣政府地政處（地用管理科）</strong>申請國土計畫使用同意。";
+        }
+      }
+
+      const remarkBlock = row.note
+        ? `<div class="remark-box" style="margin-top:8px;"><strong>本細目法定備註條件：</strong>${escapeHtml(row.note)}</div>`
+        : "";
+
+      const extraTipHtml = guide.extraTip
+        ? `<div class="rule-note" style="margin:10px 0 0;"><strong>南投縣實務小叮嚀：</strong>${escapeHtml(guide.extraTip)}</div>`
+        : "";
+
+      // 區塊 2：南投縣目的事業主管機關（及常見會辦單位；排除與下方國土計畫主管機關重複之 nt_land）
+      const primaryHtml = guide.primary.map(k => renderAgencyCardHtml(k)).join("");
+      const coUnique = guide.co.filter(k => !guide.primary.includes(k) && !(isLand && k === "nt_land"));
+      const coHtml = coUnique.length > 0
+        ? `
+          <div style="margin-top:10px;">
+            <div style="font-size:0.86rem; font-weight:700; color:#475569; margin-bottom:6px;">常見會辦／關聯單位（視是否涉及建照、山坡地水保、環保、消防或原民土地而定）：</div>
+            ${coUnique.map(k => renderAgencyCardHtml(k, "常見會辦／關聯單位")).join("")}
+          </div>
+        `
+        : "";
+
+      // 區塊 3：國土計畫主管機關（南投縣地政處地用管理科，僅陸域項目顯示；若主窗口已列 nt_land 則免重複卡片）
+      const landAlreadyInPrimary = guide.primary.includes("nt_land");
+      const landAdminSubtitle = isCurrentMode1AllExempt
+        ? "南投縣國土計畫主管機關（本項符合條件免經同意，僅供用地註記諮詢）"
+        : "南投縣「應經申請同意」受理窗口（依本規則第 21 條）";
+      const landAdminSection = isLand
+        ? (landAlreadyInPrimary
+            ? `
+              <div class="modal-section is-landuse">
+                <div style="font-size:0.84rem; color:#334155;">
+                  <strong>※ 國土計畫主管機關與原民土地提醒：</strong>本細目之國土計畫主管機關窗口同上方「南投縣政府地政處（地用管理科）」。若基地涉原住民族土地且須依《原住民族基本法》第 21 條辦理諮商同意，請併洽 <strong>南投縣政府原住民族行政局（049-2222106 轉原民局）</strong> 或土地所在地鄉公所。
+                </div>
+              </div>
+            `
+            : `
+              <div class="modal-section is-landuse">
+                <h3 class="modal-section-title">
+                  <span class="section-step-tag is-blue">國土計畫主管機關</span>
+                  ${landAdminSubtitle}
+                </h3>
+                ${renderAgencyCardHtml("nt_land")}
+                <div style="margin-top:8px; font-size:0.83rem; color:#334155;">
+                  ※ 若基地涉原住民族土地且須依《原住民族基本法》第 21 條辦理諮商同意，可併洽 <strong>南投縣政府原住民族行政局（049-2222106 轉原民局）</strong> 或土地所在地鄉公所。
+                </div>
+              </div>
+            `)
+        : "";
+
+      // 區塊 4：中央目的事業主管機關
+      const centralUnique = guide.central.filter(k => !guide.primary.includes(k));
+      const centralSection = centralUnique.length > 0
+        ? `
+          <div class="modal-section">
+            <h3 class="modal-section-title">
+              <span class="section-step-tag is-slate">中央主管機關</span>
+              全國通案法規／中央核定窗口參考
+            </h3>
+            ${centralUnique.map(k => renderAgencyCardHtml(k)).join("")}
+          </div>
+        `
+        : "";
+
+      // 區塊 5：應備資料清單（目的事業主管機關 ＋ 國土計畫附件一／三 ＋ 附表五～七）
+      const attachPills = getAttachmentReminders(row);
+      const attachHtml = attachPills.length > 0
+        ? `
+          <div style="margin-top:10px; padding-top:8px; border-top:1px dashed #cbd5e1;">
+            <div style="font-size:0.85rem; font-weight:700; color:#92400e;">※ 土地使用規劃留設提醒（依本規則第 23 條及附表五～附表七）：</div>
+            <div class="attach-pills">
+              ${attachPills.map(p => `<span class="attach-pill">${escapeHtml(p)}</span>`).join("")}
+            </div>
+          </div>
+        `
+        : "";
+
+      const statutoryDocs = getStatutoryDocs(row);
+
+      bodyEl.innerHTML = `
+        <div class="modal-section">
+          ${zoneChipsHtml}
+          <div class="flow-banner ${flowClass}">${flowText}</div>
+          ${remarkBlock}
+          ${extraTipHtml}
+        </div>
+
+        <div class="modal-section is-highlight">
+          <h3 class="modal-section-title">
+            <span class="section-step-tag">目的事業主管機關</span>
+            ${guide.isMarine ? "中央主管機關聯絡窗口" : "南投縣主要受理／諮詢窗口"}
+          </h3>
+          ${primaryHtml}
+          ${coHtml}
+        </div>
+
+        ${landAdminSection}
+
+        <div class="modal-section">
+          <h3 class="modal-section-title">
+            <span class="section-step-tag is-blue">應備資料清單</span>
+            申辦常見檢附文件參考（請先電洽承辦單位確認最新表單）
+          </h3>
+          <div class="doc-subhead">一、向「目的事業主管機關」申請原則同意／興辦事業／容許或登記常見文件：</div>
+          <ul class="doc-list">
+            ${guide.sectoralDocs.map(d => `<li>${escapeHtml(d)}</li>`).join("")}
+          </ul>
+
+          <div class="doc-subhead">二、如屬「應經申請同意」案件，向國土計畫主管機關（${isLand ? "南投縣政府地政處" : "中央主管機關內政部"}）檢附之法定書件（依 113 年 11 月規則第 21 條、${isLand ? "附件一" : "附件三"}）：</div>
+          <ul class="doc-list">
+            ${statutoryDocs.map(d => `<li>${escapeHtml(d)}</li>`).join("")}
+          </ul>
+          ${attachHtml}
+        </div>
+
+        ${centralSection}
+
+        <div class="modal-disclaimer">
+          <strong>※ 重要免責聲明（以目的事業主管機關為準）：</strong><br/>
+          本視窗所列之目的事業主管機關、南投縣政府各局處聯絡窗口、電話、分機、地址及應備資料清單，係依現行公開資訊及《國土計畫土地使用管制規則（草案）》附件彙整，<strong>僅供民眾前期查詢參考</strong>（聯絡資訊整理時間：民國 115 年 12 月，機關人事與電話可能異動，撥打前建議先至各機關官網確認）。實際申辦之管轄權責、適用法規、申請表單、應備書件及審查標準，仍可能因個案區位（如是否位於都市計畫、國家公園、風景特定區、國有林班地、山坡地、原住民族土地或環境敏感地區）、開發規模及法令修正而異，<strong>一切實際規定、受理單位與應備資料請務必以各該目的事業主管機關及南投縣政府最新正式公告與承辦窗口回覆為主</strong>。
+        </div>
+      `;
+
+      if (!modalEl.classList.contains("open")) lastFocusEl = document.activeElement;
+      modalEl.classList.add("open");
+      document.body.classList.add("modal-open");
+      bodyEl.scrollTop = 0;
+      document.getElementById("modalCloseTopBtn").focus();
+    }
+
+    function closeDetailModal() {
+      const modalEl = document.getElementById("detailModal");
+      modalEl.classList.remove("open");
+      document.body.classList.remove("modal-open");
+      document.body.classList.remove("printing-modal");
+      if (lastFocusEl && typeof lastFocusEl.focus === "function") {
+        lastFocusEl.focus();
+        lastFocusEl = null;
+      }
+    }
+
+    function printModalGuide() {
+      document.body.classList.add("printing-modal");
+      window.print();
+    }
+
+    // =========================================================================
     // 5. 初始化介面與狀態（預設單選切換，可開啟複選比較）
     // =========================================================================
-    let selectedZoneIds = ["農1"];
+    let selectedZoneIds = [];
     let isMultiSelectMode = false;
     let m1Filter = "allowed";
     let m1SearchQuery = "";
@@ -2261,7 +4601,7 @@
       toggleLabelEl.classList.toggle("is-on", isMultiSelectMode);
       stepTitleEl.textContent = isMultiSelectMode
         ? "步驟 1：請點選您的國土功能分區分類（複選比較模式：可點選多個分區，再點一次取消）"
-        : "步驟 1：請點選您的國土功能分區分類（單選模式：點擊按鈕直接切換分區）";
+        : "步驟 1：請點選您的國土功能分區分類（單選模式：點擊按鈕切換分區，再點一次可取消）";
 
       const groupsEl = document.getElementById("zoneGroups");
       groupsEl.querySelectorAll(".zone-btn").forEach(b => {
@@ -2284,7 +4624,7 @@
         barEl.innerHTML = `
           <strong style="color:#1e3a8a;">目前檢視分區${isMultiSelectMode ? `（已複選 ${selectedZoneIds.length} 個）` : ""}：</strong>
           ${tagsHtml}
-          ${isMultiSelectMode ? `<button type="button" class="btn-ghost" id="clearZonesBtn" style="margin-left:auto; padding:3px 10px; font-size:0.82rem;">清除重選</button>` : ""}
+          <button type="button" class="btn-ghost" id="clearZonesBtn" style="margin-left:auto; padding:3px 10px; font-size:0.82rem;">清除重選</button>
         `;
       }
 
@@ -2401,7 +4741,7 @@
         if (!btn) return;
         const id = btn.dataset.zone;
         if (!isMultiSelectMode) {
-          selectedZoneIds = [id];
+          selectedZoneIds = selectedZoneIds.includes(id) ? [] : [id];
         } else {
           if (selectedZoneIds.includes(id)) {
             selectedZoneIds = selectedZoneIds.filter(x => x !== id);
@@ -2452,7 +4792,7 @@
     }
 
     // =========================================================================
-    // 6. Mode 1 渲染（依土地分區查容許使用：支援單選／複選／白話篩選／RWD卡片）
+    // 6. Mode 1 渲染（依土地分區查容許使用：點選使用細目可開啟南投縣窗口指引）
     // =========================================================================
     function renderTableSection(zones, dataset, tableTitle, q, isLandTable) {
       if (zones.length === 0) return "";
@@ -2469,7 +4809,6 @@
         `;
       }
 
-      // 若為單一分區
       if (zones.length === 1) {
         const zone = zones[0];
         const idx = zone.activeIdx;
@@ -2501,7 +4840,7 @@
 
         let html = `
           <div class="summary-banner">
-            <h2>${escapeHtml(tableTitle)}：${escapeHtml(zone.group)} － ${escapeHtml(zone.label)} <span style="font-size:0.88rem; font-weight:600; color:#334155;">（目前顯示 ${filteredRows.length} 筆細目）</span></h2>
+            <h2>${escapeHtml(tableTitle)}：${escapeHtml(zone.group)} － ${escapeHtml(zone.label)} <span style="font-size:0.88rem; font-weight:600; color:#334155;">（目前顯示 ${filteredRows.length} 筆細目｜點擊「使用細目」查南投縣申辦窗口）</span></h2>
             <div class="summary-stats">
               <span class="stat-badge sym-exempt">免經同意 ●/❶：${exemptCount} 項</span>
               <span class="stat-badge sym-conditional">複合條件：${condCount} 項</span>
@@ -2524,7 +4863,7 @@
                   ${isLandTable ? `<th class="col-group">群組</th>` : ""}
                   <th class="col-no">項次</th>
                   <th class="col-cat">使用項目</th>
-                  <th class="col-sub">使用細目</th>
+                  <th class="col-sub">使用細目（點選查窗口）</th>
                   <th class="col-status">是否應經申請同意使用</th>
                   <th class="col-note">備註</th>
                 </tr>
@@ -2548,7 +4887,12 @@
                       ${isLandTable ? `<td class="col-group" data-label="群組">${row.gNo} ${escapeHtml(row.gName)}</td>` : ""}
                       <td class="col-no" data-label="項次">${escapeHtml(row.dispNo || row.no)}</td>
                       <td class="col-cat" data-label="使用項目">${highlightText(row.cat, q)}</td>
-                      <td class="col-sub" data-label="使用細目">${highlightText(row.sub, q)}${synBadge}</td>
+                      <td class="col-sub" data-label="使用細目（點選查窗口）">
+                        <button type="button" class="sub-detail-btn" data-open-detail="${escapeHtml(row._rowId)}" data-detail-source="mode1" title="點此查看目的事業主管機關、聯絡電話、地址與應備資料">
+                          <span>${highlightText(row.sub, q)}${synBadge}</span>
+                          <span class="sub-guide-pill">申辦窗口與文件 ▸</span>
+                        </button>
+                      </td>
                       <td class="col-status" data-label="是否應經申請同意使用">
                         <div class="status-box">
                           <span class="sym-pill ${info.cssPill}">${escapeHtml(sym)}</span>
@@ -2605,7 +4949,7 @@
       const wideScrollClass = zones.length >= 3 ? "is-wide-scroll" : "";
       let html = `
         <div class="summary-banner">
-          <h2>${escapeHtml(tableTitle)}（${zones.length} 欄對照）：${escapeHtml(titleLabels)} <span style="font-size:0.88rem; font-weight:600; color:#334155;">（目前顯示 ${filteredRows.length} 筆細目）</span></h2>
+          <h2>${escapeHtml(tableTitle)}（${zones.length} 欄對照）：${escapeHtml(titleLabels)} <span style="font-size:0.88rem; font-weight:600; color:#334155;">（目前顯示 ${filteredRows.length} 筆細目｜點擊細目查南投縣窗口）</span></h2>
           <div class="summary-stats">
             <span class="stat-badge sym-exempt">全部皆可容許（交集）：${allAllowedCount} 項</span>
             <span class="stat-badge sym-conditional">部分可容許：${partialAllowedCount} 項</span>
@@ -2626,7 +4970,7 @@
                 ${isLandTable ? `<th class="col-group">群組</th>` : ""}
                 <th class="col-no">項次</th>
                 <th class="col-cat">使用項目</th>
-                <th class="col-sub">使用細目</th>
+                <th class="col-sub">使用細目（點選查窗口）</th>
                 <th class="col-combined">綜合判定</th>
                 ${zones.map(z => `<th class="col-zone-multi">${escapeHtml(z.label)}</th>`).join("")}
                 <th class="col-note">備註</th>
@@ -2667,7 +5011,12 @@
                     ${isLandTable ? `<td class="col-group" data-label="群組">${row.gNo} ${escapeHtml(row.gName)}</td>` : ""}
                     <td class="col-no" data-label="項次">${escapeHtml(row.dispNo || row.no)}</td>
                     <td class="col-cat" data-label="使用項目">${highlightText(row.cat, q)}</td>
-                    <td class="col-sub" data-label="使用細目">${highlightText(row.sub, q)}${synBadge}</td>
+                    <td class="col-sub" data-label="使用細目（點選查窗口）">
+                      <button type="button" class="sub-detail-btn" data-open-detail="${escapeHtml(row._rowId)}" data-detail-source="mode1" title="點此查看目的事業主管機關、聯絡電話、地址與應備資料">
+                        <span>${highlightText(row.sub, q)}${synBadge}</span>
+                        <span class="sub-guide-pill">申辦窗口與文件 ▸</span>
+                      </button>
+                    </td>
                     <td class="col-combined" data-label="綜合判定">${combinedBadge}</td>
                     ${infos.map(x => `
                       <td class="col-zone-multi" data-label="${escapeHtml(x.zone.label)}">
@@ -2742,7 +5091,6 @@
       const q = m1SearchQuery.trim().toLowerCase();
       let landHtml = renderTableSection(landZones, OFFICIAL_LAND_DATA, "附表一（陸域部分）", q, true);
 
-      // 若單獨檢視「城2-3」（未同時混選其他附表一陸域分區），自動展開第 7 條第 2 項開發前可申請之容許項目對照表
       if (landZones.length === 0 && selectedZoneIds.includes("城2-3")) {
         const c23Dataset = OFFICIAL_LAND_DATA.filter(r => r.gNo === 6 || r.gNo === 7 || r.no === "5-6");
         const c23CompareZones = [
@@ -2758,7 +5106,7 @@
     }
 
     // =========================================================================
-    // 7. Mode 2 渲染（依使用項目查適用分區：支援白話詞庫、相關度排序與防鎖死提示）
+    // 7. Mode 2 渲染（依使用項目查適用分區：點選卡片標題或按鈕查南投縣窗口）
     // =========================================================================
     function renderMode2() {
       const output = document.getElementById("m2Output");
@@ -2784,7 +5132,7 @@
           <div class="empty-state">
             請在上方從「使用項目」下拉選單中選擇，<br/>
             或直接輸入日常白話／細目關鍵字（如「餐廳」、「咖啡廳」、「超商」、「倉庫」、「工廠」、「魚塭」、「養雞」、「宮廟」、「診所」、「長照」、「露營」、「太陽能」），<br/>
-            系統將自動對應法規項目，列出可使用的功能分區、是否應經申請同意使用及完整備註。
+            系統將自動對應法規項目，列出可使用的功能分區與備註；<strong>點擊任一細目即可查看南投縣目的事業主管機關、聯絡電話、地址與應備資料</strong>。
           </div>
         `;
         return;
@@ -2804,7 +5152,6 @@
         }
       });
 
-      // 若有關鍵字，將最核心符合的主項目排在附屬項目之前
       if (q) {
         scored.sort((a, b) => (b.score - a.score) || (a.row.origIdx - b.row.origIdx));
       }
@@ -2833,7 +5180,7 @@
 
       const headerSummary = `
         <div class="summary-banner">
-          <h2>查詢結果：共找到 ${matched.length} 筆細目</h2>
+          <h2>查詢結果：共找到 ${matched.length} 筆細目 <span style="font-size:0.86rem; font-weight:600; color:#334155;">（點選各細目卡片即可查看南投縣目的事業主管機關與應備資料）</span></h2>
           <div class="summary-stats">
             <span class="stat-badge sym-exempt">● / ❶ 免經同意</span>
             <span class="stat-badge sym-conditional">❶/○、❶/② 複合條件</span>
@@ -2910,8 +5257,15 @@
         return `
           <div class="use-result-card">
             <div class="use-result-header">
-              <div class="use-result-title">${highlightText(row.sub, q)}${synBadge}</div>
-              <div class="use-result-cat">${catBadge}</div>
+              <button type="button" class="use-result-title-btn" data-open-detail="${escapeHtml(row._rowId)}" data-detail-source="mode2" title="點擊查看南投縣目的事業主管機關與應備資料">
+                ${highlightText(row.sub, q)}${synBadge}
+              </button>
+              <div class="use-result-header-right">
+                <div class="use-result-cat">${catBadge}</div>
+                <button type="button" class="card-guide-btn no-print" data-open-detail="${escapeHtml(row._rowId)}" data-detail-source="mode2">
+                  查南投縣窗口與文件 ▸
+                </button>
+              </div>
             </div>
             ${zoneCards
               ? `<div class="zone-grid">${zoneCards}</div>`
@@ -2937,6 +5291,11 @@
     });
 
     document.getElementById("m1Output").addEventListener("click", (e) => {
+      const detailBtn = e.target.closest("[data-open-detail]");
+      if (detailBtn) {
+        openDetailModal(detailBtn.dataset.openDetail, detailBtn.dataset.detailSource || "mode1");
+        return;
+      }
       const quickBtn = e.target.closest("[data-quick-zones]");
       if (!quickBtn) return;
       const ids = quickBtn.dataset.quickZones.split(",").filter(Boolean);
@@ -3011,6 +5370,11 @@
     });
 
     document.getElementById("m2Output").addEventListener("click", (e) => {
+      const detailBtn = e.target.closest("[data-open-detail]");
+      if (detailBtn) {
+        openDetailModal(detailBtn.dataset.openDetail, detailBtn.dataset.detailSource || "mode2");
+        return;
+      }
       if (e.target.id === "m2SearchGlobalBtn") {
         m2CatFilter = "";
         document.getElementById("m2CatSelect").value = "";
@@ -3038,6 +5402,22 @@
 
     document.getElementById("m2ShowForbidden").addEventListener("change", renderMode2);
     document.getElementById("m2ShowSpecial").addEventListener("change", renderMode2);
+
+    // 詳情彈窗關閉與列印事件
+    document.getElementById("modalCloseTopBtn").addEventListener("click", closeDetailModal);
+    document.getElementById("modalCloseBottomBtn").addEventListener("click", closeDetailModal);
+    document.getElementById("modalPrintBtn").addEventListener("click", printModalGuide);
+    document.getElementById("detailModal").addEventListener("click", (e) => {
+      if (e.target.id === "detailModal") closeDetailModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && document.getElementById("detailModal").classList.contains("open")) {
+        closeDetailModal();
+      }
+    });
+    window.addEventListener("afterprint", () => {
+      document.body.classList.remove("printing-modal");
+    });
 
     // 回到頂端按鈕
     const backToTopBtn = document.getElementById("backToTopBtn");
